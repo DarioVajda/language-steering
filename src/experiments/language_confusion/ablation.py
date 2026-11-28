@@ -2,6 +2,7 @@
 our method (instruction + steering, one layer, prompt-only: instruction_steer of summary_prompt.json) against
   tokens:  instruction_steer      one layer, all-token (summary.json);
   layers:  every_steer_prompt     every block but the last, prompt-only (recover.py, LCB_ARM=every_steer_prompt);
+  both:    every_steer            every block but the last, all-token (recover.py, LCB_ARM=every_steer);
   baseline: recover               ReCoVeR as published (recover.py);
 each at its setting chosen on dev, per language (test) and shared over the languages (test_universal); 197 test
 prompts per language. Per comparison: the mean LPR difference ours - other over the six languages, with a 95%
@@ -23,7 +24,7 @@ import generate as lcb
 
 OURS = "ours"
 OTHERS = {"instruction_steer": "tokens: all-token", "every_steer_prompt": "layers: every layer",
-          "recover": "baseline: ReCoVeR"}
+          "every_steer": "both: every layer, all-token", "recover": "baseline: ReCoVeR"}
 SHOWN = ("instruction", OURS) + tuple(OTHERS)
 N_BOOT, SEED = 2000, 0
 
@@ -39,6 +40,7 @@ def rows(L, setting):
            OURS: [r for r in prompt if r["cond"] == "instruction_steer"],
            "instruction_steer": [r for r in orig if r["cond"] == "instruction_steer"],
            "every_steer_prompt": load(G / "every_steer_prompt" / f"{L}_{setting}.jsonl"),
+           "every_steer": load(G / "every_steer" / f"{L}_{setting}.jsonl"),
            "recover": load(G / "recover" / f"{L}_{setting}.jsonl")}
     ids = [r["id"] for r in out["instruction"]]
     assert all([r["id"] for r in v] == ids for v in out.values()), (L, setting)

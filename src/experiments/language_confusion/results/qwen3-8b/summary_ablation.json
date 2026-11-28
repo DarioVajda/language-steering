@@ -9,6 +9,7 @@
     "ours": 0.9589646464646465,
     "instruction_steer": 0.9743418549388698,
     "every_steer_prompt": 0.9692234848484849,
+    "every_steer": 0.9895833333333334,
     "recover": 0.95864898989899
    },
    "zh": {
@@ -16,6 +17,7 @@
     "ours": 0.8979463478064225,
     "instruction_steer": 0.9166666666666666,
     "every_steer_prompt": 0.8876945763606212,
+    "every_steer": 0.9233637682798129,
     "recover": 0.8981041760892507
    },
    "ru": {
@@ -23,6 +25,7 @@
     "ours": 1.0,
     "instruction_steer": 1.0,
     "every_steer_prompt": 1.0,
+    "every_steer": 0.9949494949494949,
     "recover": 1.0
    },
    "hi": {
@@ -30,6 +33,7 @@
     "ours": 0.9486233604703754,
     "instruction_steer": 0.9841968067774519,
     "every_steer_prompt": 0.9745071988542137,
+    "every_steer": 0.9895731508634734,
     "recover": 0.9949494949494949
    },
    "tr": {
@@ -37,6 +41,7 @@
     "ours": 0.9587610497324223,
     "instruction_steer": 0.9681020733652312,
     "every_steer_prompt": 0.9630172694688824,
+    "every_steer": 0.9785995548707414,
     "recover": 0.9563667970447632
    },
    "ar": {
@@ -44,6 +49,7 @@
     "ours": 0.9894179894179894,
     "instruction_steer": 0.9947916666666666,
     "every_steer_prompt": 0.9788204626914304,
+    "every_steer": 1.0,
     "recover": 1.0
    }
   },
@@ -67,6 +73,11 @@
     0.9622104987039388,
     0.95141921737157,
     0.9725207221131894
+   ],
+   "every_steer": [
+    0.9793448837161426,
+    0.9700785482387488,
+    0.9869210674808836
    ],
    "recover": [
     0.9680115763304165,
@@ -195,6 +206,66 @@
      }
     ]
    },
+   "ours-every_steer": {
+    "what": "both: every layer, all-token",
+    "diff_ci": [
+     -0.02039265140083324,
+     -0.033200392207787276,
+     -0.007635107712416859
+    ],
+    "langs_better_worse": [
+     0,
+     1
+    ],
+    "langs_better_worse_holm": [
+     0,
+     0
+    ],
+    "per_lang": [
+     {
+      "lang": "ja",
+      "better": 1,
+      "worse": 7,
+      "p": 0.0703125,
+      "p_holm": 0.3515625
+     },
+     {
+      "lang": "zh",
+      "better": 11,
+      "worse": 16,
+      "p": 0.44206833839416504,
+      "p_holm": 1.0
+     },
+     {
+      "lang": "ru",
+      "better": 1,
+      "worse": 0,
+      "p": 1.0,
+      "p_holm": 1.0
+     },
+     {
+      "lang": "hi",
+      "better": 1,
+      "worse": 8,
+      "p": 0.0390625,
+      "p_holm": 0.234375
+     },
+     {
+      "lang": "tr",
+      "better": 3,
+      "worse": 7,
+      "p": 0.34375,
+      "p_holm": 1.0
+     },
+     {
+      "lang": "ar",
+      "better": 0,
+      "worse": 2,
+      "p": 0.5,
+      "p_holm": 1.0
+     }
+    ]
+   },
    "ours-recover": {
     "what": "baseline: ReCoVeR",
     "diff_ci": [
@@ -264,6 +335,7 @@
     "ours": 0.9478114478114478,
     "instruction_steer": 0.9487058080808081,
     "every_steer_prompt": 0.9433396464646465,
+    "every_steer": 0.9739583333333334,
     "recover": 0.95864898989899
    },
    "zh": {
@@ -271,6 +343,7 @@
     "ours": 0.8562796811397558,
     "instruction_steer": 0.8922715965626414,
     "every_steer_prompt": 0.8876945763606212,
+    "every_steer": 0.8880785466606361,
     "recover": 0.8981041760892507
    },
    "ru": {
@@ -278,6 +351,7 @@
     "ours": 0.9949494949494949,
     "instruction_steer": 0.9949494949494949,
     "every_steer_prompt": 1.0,
+    "every_steer": 0.9949494949494949,
     "recover": 0.973505547276039
    },
    "hi": {
@@ -285,6 +359,7 @@
     "ours": 0.9899743705713856,
     "instruction_steer": 0.989247311827957,
     "every_steer_prompt": 0.9586184424894103,
+    "every_steer": 0.9895731508634734,
     "recover": 0.9730915714522271
    },
    "tr": {
@@ -292,6 +367,7 @@
     "ours": 0.9504273504273505,
     "instruction_steer": 0.9681020733652312,
     "every_steer_prompt": 0.9630172694688824,
+    "every_steer": 0.9785995548707414,
     "recover": 0.9563667970447632
    },
    "ar": {
@@ -299,6 +375,7 @@
     "ours": 0.972657610588645,
     "instruction_steer": 0.9949494949494949,
     "every_steer_prompt": 0.9733077039047188,
+    "every_steer": 1.0,
     "recover": 0.9895731508634734
    }
   },
@@ -322,6 +399,11 @@
     0.9543296064480465,
     0.9420130608225652,
     0.9656716592429152
+   ],
+   "every_steer": [
+    0.9708598467796131,
+    0.9606421158493796,
+    0.9794709571512464
    ],
    "recover": [
     0.9582150387707906,
@@ -447,6 +529,66 @@
       "worse": 1,
       "p": 1.0,
       "p_holm": 1.0
+     }
+    ]
+   },
+   "ours-every_steer": {
+    "what": "both: every layer, all-token",
+    "diff_ci": [
+     -0.018843187531599748,
+     -0.031602826520722646,
+     -0.005675059373810659
+    ],
+    "langs_better_worse": [
+     0,
+     1
+    ],
+    "langs_better_worse_holm": [
+     0,
+     0
+    ],
+    "per_lang": [
+     {
+      "lang": "ja",
+      "better": 2,
+      "worse": 7,
+      "p": 0.1796875,
+      "p_holm": 0.71875
+     },
+     {
+      "lang": "zh",
+      "better": 14,
+      "worse": 20,
+      "p": 0.39152830513194203,
+      "p_holm": 1.0
+     },
+     {
+      "lang": "ru",
+      "better": 1,
+      "worse": 1,
+      "p": 1.0,
+      "p_holm": 1.0
+     },
+     {
+      "lang": "hi",
+      "better": 2,
+      "worse": 2,
+      "p": 1.0,
+      "p_holm": 1.0
+     },
+     {
+      "lang": "tr",
+      "better": 0,
+      "worse": 6,
+      "p": 0.03125,
+      "p_holm": 0.1875
+     },
+     {
+      "lang": "ar",
+      "better": 0,
+      "worse": 5,
+      "p": 0.0625,
+      "p_holm": 0.3125
      }
     ]
    },
