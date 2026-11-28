@@ -48,6 +48,11 @@ slurm/submit.sh -J mgsm_xl_tables -c 4 --mem 16G --gres=none --constraint= -- \
 slurm/submit.sh -J native-tests -c 4 --mem 16G --gres=none --constraint= -- bash -c 'for m in llama-3.1-8b qwen3-8b qwen3-32b gemma3-12b; do XL_MODEL=$m python src/experiments/mgsm_crosslingual/native_tests.py; done'
 # layer and alpha sensitivity, all models and LCB, from the stored dev grids (CPU, seconds)
 python src/experiments/mgsm_crosslingual/sensitivity.py
+# generation speed of the arms, all four models one after the other on one GPU (1 h; ours ran on a B300)
+slurm/submit.sh -J speed -t 02:00:00 --gres gpu:1 --gres-flags=disable-binding -c 8 --mem 96G \
+  --constraint GPU_BRD:B300 -- bash src/experiments/mgsm_crosslingual/speed.sh
+# the paper's per-pair figure and table (paper/figures/winner_map.tex, per_language_table.tex; CPU, seconds)
+python src/experiments/mgsm_crosslingual/paper_per_pair.py
 
 # Qwen3-8B: the same with qwen3-8b and without HF_HUB_CACHE (shared cache)
 # Qwen3-32B: one worker per GPU, on B200/B300
@@ -665,9 +670,24 @@ Ours − the other arm: mean success difference [95% CI]; held-out pairs where o
 
 * **Prompt-only is better than all-token** in both models: clearly in Llama (+.031, mostly through the in-T rate, .963 against .928), slightly in Qwen3-8B (+.007, CI just above 0). It never steers the answer itself.
 * **Steering every layer gains nothing:** a tie in Llama, and in Qwen3-8B slightly worse (−.008): more answers in T (.965 against .945) but lower accuracy (.721 against .741). One layer is enough, and the smaller intervention.
-* **Both choices together account for the gap to ReCoVeR.** Llama, every layer *and* all-token steering with our vector (`XL_ARM=every_steer`, α = 0.05): success 0.585 (accuracy .588, in T .991, 10.8% of the answers at the token limit), close to ReCoVeR's 0.567 (.579, .959, 7.6%) and −.049 [−.057, −.041] below our method. Steering every block at every generated token costs the maths, with or without ReCoVeR's normalisation. Qwen3-8B's run of this arm was stopped before test, as not needed for the ablation; its partial test files in `generations/every_steer/` are not used.
+* **Both choices together account for the gap to ReCoVeR.** Llama, every layer *and* all-token steering with our vector (`XL_ARM=every_steer`, α = 0.05): success 0.585 (accuracy .588, in T .991, 10.8% of the answers at the token limit), close to ReCoVeR's 0.567 (.579, .959, 7.6%) and −.049 [−.057, −.041] below our method. Qwen3-8B (α = 0.05): success 0.646 [.618, .671] (accuracy .657, in T .967, 14.1% at the token limit), close to ReCoVeR's 0.661 (.747, .860, 4.2%) and −.065 [−.073, −.058] below our method (31 / 6 pairs [19 / 3]). Steering every block at every generated token costs the maths, with or without ReCoVeR's normalisation.
 
 The new arms ran on B200 GPUs, our original arms on B200 and B300 (`run.sh` above); comparisons are paired over items, not over runs.
+
+## Generation speed
+
+`speed.py` (run by `speed.sh`) times the instruction alone, prompt-only steering at one layer (our method), all-token steering at one layer and ReCoVeR, each at its chosen setting, through the code of the experiments (`Model.generate`). Every row generates exactly 512 tokens (EOS disabled), so the arms do the same work but for the steering; prompts: the instruction prompts of the first de→ja test items, batch 1, 16 and 128; each time the median of 3 runs after a warm-up, one B300 for all models (`results/<model>/speed.json`).
+
+Decode time per generated token without steering (ms), and the change with our method / ReCoVeR:
+
+| | batch 1 | batch 16 | batch 128 |
+|---|---|---|---|
+| Llama-3.1-8B | 11.5 (+0.2% / +8.3%) | 12.3 (0.0% / +13.6%) | 17.4 (−1.0% / +9.1%) |
+| Qwen3-8B | 15.3 (+0.2% / +11.2%) | 16.7 (+0.4% / +11.5%) | 21.1 (+0.8% / +8.5%) |
+| Qwen3-32B | 47.0 (+0.5% / +10.4%) | 51.0 (+0.1% / +11.0%) | 51.8 (0.0% / +12.1%) |
+| Gemma-3-12B | 50.4 (+0.2% / +9.2%) | 54.5 (0.0% / +8.8%) | 54.1 (+0.7% / +9.6%) |
+
+Our method decodes as fast as the unsteered model (it adds nothing after the prompt); ReCoVeR is 10.3% slower on average, since it changes every block at every token. Prefill: ReCoVeR +9–20%, ours at most +1.3%.
 
 ## Tests against the native question (test)
 

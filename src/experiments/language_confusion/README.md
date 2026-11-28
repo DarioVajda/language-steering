@@ -44,7 +44,7 @@ Each language run does everything in one job: vectors, the dev grid, selection, 
 | `analyse.py` | The LCB metrics (port of the official scorer), extra measures, selection rule, McNemar test, tables |
 | `run.sh` | One job per model: every run below through a claim queue, then the tables |
 | `recover.py`, `recover.sh` | The ReCoVeR baseline: dev grid over α, per-language and shared selection, test, comparison with our arms; several models in one job |
-| `ablation.py` | Our method against all-token steering, every-layer steering (`recover.py` with `LCB_ARM=every_steer_prompt`, run by `../mgsm_crosslingual/every_layer.sh`) and ReCoVeR -> `results/<model>/summary_ablation.json` |
+| `ablation.py` | Our method against all-token steering, every-layer steering (`recover.py` with `LCB_ARM=every_steer_prompt`, run by `../mgsm_crosslingual/every_layer.sh`), both (`LCB_ARM=every_steer`) and ReCoVeR -> `results/<model>/summary_ablation.json` |
 | `results/<model>/summary.json`, `summary_prompt.json`, `summary_pilot.json`, `summary_recover.json`, `summary_every_steer*.json`, `summary_ablation.json` | Every number below (the per-item generations in `results/<model>/generations/` are not committed) |
 
 ## Setup
@@ -315,6 +315,7 @@ Mean LPR over the six languages [95% CI; prompts resampled within language and s
 | **Ours: one layer, prompt-only** | **.956** [.945, .967] / **.960** [.948, .970] | **.959** [.947, .969] / **.952** [.940, .963] |
 | Tokens: one layer, all-token | .974 / .976 | .973 / .965 |
 | Layers: every layer, prompt-only | .965 / .959 | .962 / .954 |
+| Both: every layer, all-token | .985 [.978, .991] / .985 | .979 [.970, .987] / .971 |
 | ReCoVeR | .985 / .975 | .968 / .958 |
 
 Ours − the other arm, mean LPR difference [95% CI]; per-language / shared settings:
@@ -323,13 +324,15 @@ Ours − the other arm, mean LPR difference [95% CI]; per-language / shared sett
 |---|---|---|
 | all-token (tokens) | −.018 [−.031, −.005] / −.016 [−.029, −.004] | −.014 [−.028, −.001] / −.013 [−.026, +.001] |
 | every layer (layers) | −.008 [−.021, +.004] / +.001 [−.012, +.014] | −.003 [−.017, +.010] / −.002 [−.017, +.012] |
+| both | −.028 [−.041, −.017] / −.025 [−.037, −.013] | −.020 [−.033, −.008] / −.019 [−.032, −.006] |
 | ReCoVeR | −.029 [−.042, −.017] / −.015 [−.028, −.002] | −.009 [−.022, +.004] / −.006 [−.020, +.008] |
 
-After Holm over the six languages, no language differs significantly between our method and the every-layer or all-token arm; ReCoVeR is better in one (Llama zh, per-language α).
+After Holm over the six languages, no language differs significantly between our method and the every-layer, all-token or both arm; ReCoVeR is better in one (Llama zh, per-language α).
 
 * **Every layer gains nothing here either:** within .01 of one layer, no CI excluding 0.
+* **Both (every layer, all-token) keeps the language best,** .020–.028 above our method (per-language α 0.05–0.1, shared 0.05), as high as ReCoVeR; on MGSM the same arm loses .049 and .065 success to our method ([../mgsm_crosslingual/](../mgsm_crosslingual/)).
 * **Prompt-only costs a little language fidelity:** .013–.018 below all-token on average, significant pooled over the languages but in no single language. LCB scores only the language, so this is the price of not steering the answer; on MGSM prompt-only is the better choice (+.031 and +.007 success).
-* The arms come from different jobs and GPU types (our two arms as described above; ReCoVeR on B300, the every-layer arm on B200), so the comparisons are paired over prompts, not over runs; across these files the instruction runs differ by up to .003 in mean LPR.
+* The arms come from different jobs and GPU types (our two arms as described above; ReCoVeR on B300, the every-layer and both arms on B200), so the comparisons are paired over prompts, not over runs; across these files the instruction runs differ by up to .003 in mean LPR.
 
 ## Sensitivity to layer and α (dev)
 
