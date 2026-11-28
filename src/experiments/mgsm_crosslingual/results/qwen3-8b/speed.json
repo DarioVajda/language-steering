@@ -1,0 +1,105 @@
+{
+ "model": "qwen3-8b",
+ "gpu": "NVIDIA B300 SXM6 AC",
+ "n_new": 512,
+ "reps": 3,
+ "pair": "de-ja",
+ "results": [
+  {
+   "arm": "instruction",
+   "batch": 1,
+   "prefill_s": 0.0172181548550725,
+   "total_s": 7.841841397807002,
+   "decode_ms_per_step": 15.312374252352113,
+   "decode_tokens_per_s": 65.30665875322316
+  },
+  {
+   "arm": "pols",
+   "batch": 1,
+   "prefill_s": 0.016155283898115158,
+   "total_s": 7.8575928043574095,
+   "decode_ms_per_step": 15.345278905008403,
+   "decode_tokens_per_s": 65.16662265901334
+  },
+  {
+   "arm": "single_layer_all_tokens",
+   "batch": 1,
+   "prefill_s": 0.016109432093799114,
+   "total_s": 7.871775965206325,
+   "decode_ms_per_step": 15.373124330944277,
+   "decode_tokens_per_s": 65.04858599153579
+  },
+  {
+   "arm": "recover",
+   "batch": 1,
+   "prefill_s": 0.01965090911835432,
+   "total_s": 8.722670527175069,
+   "decode_ms_per_step": 17.031349546099246,
+   "decode_tokens_per_s": 58.71525314498837
+  },
+  {
+   "arm": "instruction",
+   "batch": 16,
+   "prefill_s": 0.060624437406659126,
+   "total_s": 8.572393249720335,
+   "decode_ms_per_step": 16.657081824488603,
+   "decode_tokens_per_s": 960.5524045921065
+  },
+  {
+   "arm": "pols",
+   "batch": 16,
+   "prefill_s": 0.060934362933039665,
+   "total_s": 8.605747279711068,
+   "decode_ms_per_step": 16.721747390955045,
+   "decode_tokens_per_s": 956.8378008541473
+  },
+  {
+   "arm": "single_layer_all_tokens",
+   "batch": 16,
+   "prefill_s": 0.06099526956677437,
+   "total_s": 8.56695390958339,
+   "decode_ms_per_step": 16.645711624298663,
+   "decode_tokens_per_s": 961.2085299281479
+  },
+  {
+   "arm": "recover",
+   "batch": 16,
+   "prefill_s": 0.06905205175280571,
+   "total_s": 9.561777513474226,
+   "decode_ms_per_step": 18.576762156010606,
+   "decode_tokens_per_s": 861.2911047484729
+  },
+  {
+   "arm": "instruction",
+   "batch": 128,
+   "prefill_s": 0.5141897164285183,
+   "total_s": 11.28760649356991,
+   "decode_ms_per_step": 21.08300739166613,
+   "decode_tokens_per_s": 6071.2401045116985
+  },
+  {
+   "arm": "pols",
+   "batch": 128,
+   "prefill_s": 0.5159476343542337,
+   "total_s": 11.37523646093905,
+   "decode_ms_per_step": 21.251054455156197,
+   "decode_tokens_per_s": 6023.230530518124
+  },
+  {
+   "arm": "single_layer_all_tokens",
+   "batch": 128,
+   "prefill_s": 0.5161281656473875,
+   "total_s": 11.378573887981474,
+   "decode_ms_per_step": 21.25723233333481,
+   "decode_tokens_per_s": 6021.480030552948
+  },
+  {
+   "arm": "recover",
+   "batch": 128,
+   "prefill_s": 0.5904802875593305,
+   "total_s": 12.277966238558292,
+   "decode_ms_per_step": 22.87179246770834,
+   "decode_tokens_per_s": 5596.41314430067
+  }
+ ]
+}
