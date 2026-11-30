@@ -58,12 +58,12 @@ def table():
     lines += [
         "    \\bottomrule",
         "  \\end{tabular*}",
-        "  \\caption{\\textcolor{gray}{\\textbf{[DRAFT]}} Forced start in Llama-3.1-8B (\\%): the first $k$ tokens of"
-        f" the answer are taken from the answer to the native question (in $T$) or to the source question (in $S$),"
-        f" and the rest is generated; {d['n_items']} test items per pair. The in-$T$ rate is judged on the generated"
-        " part only, accuracy on the whole answer. Largest half-width of the 95\\% bootstrap intervals (over items):"
-        f" success {h['failing', 'success']}, in $T$ {h['failing', 'in_lang']}, accuracy"
-        f" {h['failing', 'accuracy']} on the failing pairs; {h['held_out', 'success']}, {h['held_out', 'in_lang']}"
+        "  \\caption{Forced start in Llama-3.1-8B (\\%): the first \\(k\\) tokens of the answer are drawn from the"
+        " response to the native question (in \\(T\\)) or the source question (in \\(S\\)), with the remainder generated;"
+        f" {d['n_items']} test items per pair. The in-\\(T\\) rate is evaluated solely on the generated portion, while"
+        " accuracy is assessed on the entire answer. Maximum half-width of the 95\\% bootstrap intervals (over items):"
+        f" success {h['failing', 'success']}, in-\\(T\\) {h['failing', 'in_lang']}, and accuracy"
+        f" {h['failing', 'accuracy']} on the failing pairs; {h['held_out', 'success']}, {h['held_out', 'in_lang']},"
         f" and {h['held_out', 'accuracy']} on all held-out pairs.}}",
         "  \\label{tab:forced-start}",
         "\\end{table}",

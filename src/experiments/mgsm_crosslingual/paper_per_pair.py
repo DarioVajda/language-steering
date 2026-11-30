@@ -165,9 +165,9 @@ def per_language_table():
         *block("target", arms4),
         "    \\bottomrule",
         "  \\end{tabular}",
-        "  \\caption{\\textcolor{gray}{\\textbf{[DRAFT]}} MGSM success (\\%) by source language (top) and by target"
-        " language (bottom), each a mean over its 9 held-out pairs. Bold: best of the three methods. Nat.: the"
-        " question asked in $T$, for reference.}",
+        "  \\caption{MGSM success (\\%) by source language (top) and target language (bottom), each averaged over its"
+        " 9 held-out pairs. Bold indicates the best of the three methods. Nat. refers to the question asked in \\(T\\),"
+        " provided for reference.}",
         "  \\label{tab:per-language}",
         "\\end{table*}",
     ]
