@@ -101,7 +101,7 @@ def winner_map():
         "  \\tikz{\\draw[gray!60] (0,0) rectangle (0.25,0.25); \\draw[wmDev, line width=0.4pt] (0.04,0.04) -- (0.21,0.21)"
         " (0.04,0.21) -- (0.21,0.04);} dev pair \\quad",
         "  \\tikz\\fill[gray!55] (0,0) rectangle (0.25,0.25); $S = T$}",
-        "  \\caption{The method with the higher MGSM success on each pair (rows: source \\(S\\), columns: target \\(T\\)), determined by an exact McNemar test over the pair's 200 test items (\\(p < 0.05\\)). Dev pairs, which are used to select the settings, are excluded from this comparison.}",
+        "  \\caption{The method with the higher MGSM success on each pair (rows: source \\(S\\), columns: target \\(T\\)), determined by an exact McNemar test over the pair's 200 test items (\\(p < 0.05\\)\\add{, uncorrected}). Dev pairs, which are used to select the settings, are excluded from this comparison.}",
         "  \\label{fig:winner-map}",
         "\\end{figure*}",
     ]
