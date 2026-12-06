@@ -29,6 +29,11 @@ src/experiments/mgsm_steering/results/generations/
 # cross-lingual MGSM experiment: per-item generations, vectors, claims (regenerable); results/*.json are kept
 src/experiments/mgsm_crosslingual/results/*/generations/
 
+# LAPE neurons: the recordings, masks and claims (regenerable); results/<model>/neurons.json is kept
+src/experiments/lape/results/*/activations/
+src/experiments/lape/results/*/masks/
+src/experiments/lape/results/*/claims/
+
 # Related-work notes (local only)
 /LITERATURE.md
 /docs/related_work/

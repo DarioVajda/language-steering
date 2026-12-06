@@ -131,7 +131,7 @@ class Model:
 
     @torch.inference_mode()
     def generate(self, texts, layer=None, vecs=None, prompt_only=False, system=None, prefix=None, recover=None,
-                 return_ids=False):
+                 return_ids=False, lape=None):
         """Greedy chat responses [(text, n_tokens, capped)]. texts[i] is the user message, system[i] (if given) a
         system message before it. With a layer, row i adds vecs[i] to the output of that block (1-indexed) from
         the start of its user message onward, and at every generated token unless prompt_only. With a tuple of
@@ -146,7 +146,11 @@ class Model:
         difference r_T - r_S of the mean hidden states (index 0: the embeddings), and every block j adds
         alpha * vecs[i][j] / |vecs[i][j]| to its output at every position but the first token of the prompt, and
         at every generated token unless prompt_only; with restore_norm, each output is then rescaled to the norm
-        of the block's unsteered output, at every position (see recover_hook)."""
+        of the block's unsteered output, at every position (see recover_hook).
+        With lape (and no layer), the LAPE neuron intervention of CLaS-Bench (../lape/neurons.py): vecs[i] is the
+        pair (S, T) of row i, lape(pairs) gives (keep, add) [n_layers, len(pairs), inter] and every MLP's
+        activation act(gate) of row i becomes act * keep[:, k] + add[:, k], k the index of its pair, at every
+        position (prompt and generated tokens)."""
         tok = self.tok
         ps = chat(tok, texts, system)
         forced, prefix = prefix is not None, prefix or [[] for _ in texts]
@@ -154,10 +158,16 @@ class Model:
         pre = [len(tok(p[:p.index(t)], add_special_tokens=False).input_ids) for p, t in zip(ps, texts)]
         order = sorted(range(len(texts)), key=lambda i: (len(ids[i]), i))
         out = [None] * len(texts)
+        if lape:
+            assert not layer and not recover and not prompt_only
+            pairs = sorted(set(vecs))
+            tables = lape(pairs)
         with sdpa_kernel([SDPBackend.FLASH_ATTENTION, SDPBackend.EFFICIENT_ATTENTION, SDPBackend.MATH]):
             for s in range(0, len(order), MAX_BATCH):
                 b = order[s:s + MAX_BATCH]
-                if recover:  # [B, n_layers + 1, d], float32 as in ReCoVeR
+                if lape:  # [B]: the index of each row's pair
+                    v = torch.tensor([pairs.index(vecs[i]) for i in b], device="cuda")
+                elif recover:  # [B, n_layers + 1, d], float32 as in ReCoVeR
                     v = torch.stack([vecs[i] for i in b]).to("cuda", torch.float32)
                     v = v / torch.linalg.norm(v, dim=-1, keepdim=True) * recover["alpha"]
                 else:
@@ -165,7 +175,7 @@ class Model:
                     v = v[:, None] if layer and not isinstance(layer, tuple) else v  # [B, 1 or len(layers), d]
                 for i, (row, k, d) in zip(b, self._batch([ids[i] for i in b], [pre[i] for i in b],
                                                        [len(prefix[i]) for i in b], layer, v, prompt_only,
-                                                       recover)):
+                                                       recover, tables if lape else None)):
                     text = tok.decode(prefix[i] + row[:k], skip_special_tokens=True).strip()
                     out[i] = (text, k, not d) + ((tok.decode(row[:k], skip_special_tokens=True).strip(),)
                                                  if forced else ()) + ((row[:k],) if return_ids else ())
@@ -194,7 +204,17 @@ class Model:
 
         return [b.register_forward_hook(functools.partial(hook, j)) for j, b in enumerate(self.blocks)]
 
-    def _batch(self, ids, pre, forced, layer, vec, prompt_only, recover=None):
+    def lape_hooks(self, st, keep, add):
+        """Forward hooks on every MLP's activation function for LAPE (see generate): st["vec"] [B] is each row's
+        index into keep and add [n_layers, K, inter] (bf16). Llama, Qwen3 and Gemma 3 compute their MLP as
+        down_proj(act_fn(gate_proj(x)) * up_proj(x)), each block with its own act_fn module."""
+        def hook(j, mod, args, o):
+            k = st["vec"]
+            return o * keep[j].index_select(0, k)[:, None] + add[j].index_select(0, k)[:, None]
+
+        return [b.mlp.act_fn.register_forward_hook(functools.partial(hook, j)) for j, b in enumerate(self.blocks)]
+
+    def _batch(self, ids, pre, forced, layer, vec, prompt_only, recover=None, lape=None):
         """[(generated token ids, n_tokens, finished)]; the last forced[i] tokens of ids[i] are a forced start of
         the answer, which takes forced[i] of the MAX_NEW answer tokens of row i."""
         n = max(map(len, ids))
@@ -217,7 +237,9 @@ class Model:
                 h = h + v
             return (h, *o[1:]) if isinstance(o, tuple) else h
 
-        if recover:
+        if lape:
+            handles = self.lape_hooks(st, *lape)
+        elif recover:
             first = torch.tensor([n - len(r) + 1 for r in ids], device="cuda")[:, None]  # after each row's first token
             handles = self.recover_hooks(st, first, stop, prompt_only, recover["restore_norm"])
         else:
