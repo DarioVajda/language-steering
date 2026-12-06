@@ -19,6 +19,11 @@ The arms are those of ../mgsm_steering (en -> T) one-to-one, with English replac
   instruction_target        the S question + "\n\n" + "Answer in <T>." written in T (TARGET[T]; for T = en the
                             instruction_en prompt)
   instruction_first         INSTRUCTION[S][T] + "\n\n" + the S question (the instruction before the question)
+  instruction_prefill       the instruction prompt, with the answer started by COT[T] ("Let's think step by step." in
+                            T, forced as a prefix: the model continues it); scored with the language judged on the
+                            continuation only (prompt_variants.py), so that the forced phrase cannot count as being in T
+  instruction_steer_prompt_prefill         instruction_steer_prompt at its chosen setting, with the forced start of
+                                           instruction_prefill (not steered: it is part of the answer), scored like it
   instruction_steer_prompt_random          controls for instruction_steer_prompt, at its chosen setting: per item,
   instruction_steer_prompt_wrong           a random direction of the norm of alpha * v_(S->T)(l), resp.
                                            alpha * v_(S->U)(l) for a language U != S, T drawn uniformly
@@ -43,10 +48,11 @@ Stages (each skips work whose output already exists):
             and the instruction variant chosen on dev if it is not the instruction (-> chosen_instruction.json);
             a unit is one arm on one pair, or for source and native (which depend only on S, resp. T) one
             language -> .../test/<unit>.jsonl
-  prompts   the two prompt variants PROMPT_ARMS (instruction_target, instruction_first) on the test items of all
-            110 pairs, untuned and compared directly with the instruction (prompt_variants.py); run separately,
-            after test -> .../test/<unit>.jsonl
-The two variants are prompt baselines without steering. instruction_en was chosen on dev for Llama, so instruction
+  prompts   the prompt variants PROMPT_ARMS (instruction_target, instruction_first, instruction_prefill,
+            instruction_steer_prompt_prefill; --arms limits them) on the test items of all 110 pairs, untuned and
+            compared directly with the instruction (prompt_variants.py); run separately, after test
+            -> .../test/<unit>.jsonl
+The variants but the last are prompt baselines without steering. instruction_en was chosen on dev for Llama, so instruction
 + prompt-only steering is also tuned and tested with it (instruction_en_steer_prompt), for every model.
 Workers share a stage through claim files, as in ../mgsm_steering.
 
@@ -130,7 +136,29 @@ INSTRUCTION_ARMS = ("instruction", "instruction_en", "instruction_system")  # th
 SELF_NAME = {"en": "English", "bn": "বাংলা", "de": "Deutsch", "es": "español", "fr": "français", "ja": "日本語",
              "ru": "русском языке", "sw": "Kiswahili", "te": "తెలుగు", "th": "ไทย", "zh": "中文"}
 TARGET = {t: TEMPLATE[t].format(n) for t, n in SELF_NAME.items()}
-PROMPT_ARMS = ("instruction_target", "instruction_first")
+# "Let's think step by step." as in MMLU-ProX's validation cot_content (checked in ../mmlu_prox/pilot.py, check_cot):
+# the end of the MMLU-ProX prompt in S, and the forced start of the answer in T of instruction_prefill.
+COT = {"en": "Let's think step by step.", "bn": "আসুন ধাপে ধাপে চিন্তা করি।", "de": "Denken wir Schritt für Schritt nach.",
+       "es": "Pensemos paso a paso.", "fr": "Réfléchissons étape par étape.", "ja": "一歩一歩考えていきましょう。",
+       "ru": "Давайте подумаем шаг за шагом.", "sw": "Hebu tufikiria hatua kwa hatua.", "te": "దశలవారీగా ఆలోచిద్దాం.",
+       "th": "มาคิดทีละขั้นตอนกัน", "zh": "让我们一步一步地思考。"}
+PROMPT_ARMS = ("instruction_target", "instruction_first", "instruction_prefill", "instruction_steer_prompt_prefill")
+PREFILL_ARMS = ("instruction_prefill", "instruction_steer_prompt_prefill")
+STEERED_PROMPT_ARMS = ("instruction_steer_prompt_prefill",)  # at the setting of instruction_steer_prompt, prompt only
+
+
+def forced(arm, tgt):
+    """The forced start of the answer (text), or None."""
+    return COT[tgt] if arm in PREFILL_ARMS else None
+
+
+def continuation(r):
+    """The part of a row's response the model generated: without the forced start, if any."""
+    f = r.get("forced")
+    if not f:
+        return r["response"]
+    assert r["response"].startswith(f), (r["id"], r["response"][:80])
+    return r["response"][len(f):]
 
 
 def prompt(arm, row, src, tgt):
@@ -154,8 +182,9 @@ def system(arm, src, tgt):
     return INSTRUCTION[src][tgt] if arm == "instruction_system" else None
 
 
-def units(stage):
-    """{unit name: (arm, layer, alpha, [(row, src, tgt)])} of a stage (src is None for native, tgt for source)."""
+def units(stage, arms=PROMPT_ARMS):
+    """{unit name: (arm, layer, alpha, [(row, src, tgt)])} of a stage (src is None for native, tgt for source);
+    arms: those of the prompts stage."""
     sp = split()
     if stage == "dev":
         items = lambda: [(r, s, t) for s, t in TUNE for r in sp["dev"]]
@@ -165,9 +194,11 @@ def units(stage):
                 for a in ALPHAS:
                     u[f"{arm}_L{l}_a{a}"] = (arm, l, a, items())
         return u
-    if stage == "prompts":
-        return {f"{arm}_{KEY[p]}": (arm, None, None, [(r, *p) for r in sp["test"]]) for arm in PROMPT_ARMS for p in PAIRS}
     chosen = json.loads((GEN / "chosen.json").read_text())
+    if stage == "prompts":
+        setting = lambda arm: ((chosen["instruction_steer_prompt"]["layer"], chosen["instruction_steer_prompt"]["alpha"])
+                               if arm in STEERED_PROMPT_ARMS else (None, None))
+        return {f"{arm}_{KEY[p]}": (arm, *setting(arm), [(r, *p) for r in sp["test"]]) for arm in arms for p in PAIRS}
     u = {}
     for L in LANGS:
         u[f"source_{L}"] = ("source", None, None, [(r, L, None) for r in sp["test"]])
@@ -201,16 +232,19 @@ def vector(arm, mu, layer, alpha, row, src, tgt):
 
 def run_unit(M, mu, arm, layer, alpha, items):
     texts = [prompt(arm, r, s, t) for r, s, t in items]
-    po = arm.endswith("_prompt") or arm in CONTROL_ARMS
+    po = arm.endswith("_prompt") or arm in CONTROL_ARMS or arm in STEERED_PROMPT_ARMS
     vs = [vector(arm, mu, layer, alpha, r, s, t) for r, s, t in items] if layer else [(None, None)] * len(items)
     v = [x for x, _ in vs] if layer else None
-    res = M.generate(texts, layer, v, po, [system(arm, s, t) for _, s, t in items])
+    fs = [forced(arm, t) for _, _, t in items]
+    prefix = [M.tok(f, add_special_tokens=False).input_ids for f in fs] if arm in PREFILL_ARMS else None
+    res = M.generate(texts, layer, v, po, [system(arm, s, t) for _, s, t in items], prefix=prefix)
     task = MGSM()
+    # with a forced start: response = the forced start + the continuation, n_tokens counts the continuation
     # lang: the language the answer is wanted in (S for the source reference, else T)
     return [dict(id=r["id"], src=s, tgt=t, lang=s if arm == "source" else t, arm=arm, layer=layer, alpha=alpha,
                  prompt_only=po, answer=r["answer"], pred=task.parse(out), system=system(arm, s, t), wrong_target=u,
-                 input=x, response=out, n_tokens=k, capped=c)
-            for (r, s, t), x, (_, u), (out, k, c) in zip(items, texts, vs, res)]
+                 input=x, response=out, n_tokens=k, capped=c) | ({"forced": f} if f else {})
+            for (r, s, t), x, (_, u), (out, k, c, *_), f in zip(items, texts, vs, res, fs)]
 
 
 def claim(stage, name):
@@ -226,7 +260,10 @@ def claim(stage, name):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("stage", choices=("vectors", "dev", "test", "prompts"))
+    ap.add_argument("--arms", default=",".join(PROMPT_ARMS), help="prompts: comma-separated arms of PROMPT_ARMS")
     args = ap.parse_args()
+    arms = tuple(args.arms.split(","))
+    assert set(arms) <= set(PROMPT_ARMS), arms
     GEN.mkdir(parents=True, exist_ok=True)
     M = Model(MODELS[MODEL]["hf"])
     if args.stage == "vectors":
@@ -239,7 +276,7 @@ def main():
     mu = torch.load(GEN / "vectors.pt")
     out = GEN / ("test" if args.stage == "prompts" else args.stage)
     out.mkdir(exist_ok=True)
-    for name, (arm, layer, alpha, items) in units(args.stage).items():
+    for name, (arm, layer, alpha, items) in units(args.stage, arms).items():
         if (out / f"{name}.jsonl").exists() or not claim(args.stage, name):
             continue
         rows = run_unit(M, mu, arm, layer, alpha, items)

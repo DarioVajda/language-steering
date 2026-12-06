@@ -1,15 +1,20 @@
-"""Two more prompt baselines against the default instruction, on test: the instruction written in T
-(instruction_target) and the instruction before the question (instruction_first); see generate_pairs.py.
+"""More prompt baselines against the default instruction, on test: the instruction written in T
+(instruction_target), the instruction before the question (instruction_first) and the instruction with the answer
+started by "Let's think step by step." in T (instruction_prefill), and that start added to instruction + prompt-only
+steering (instruction_steer_prompt_prefill); see generate_pairs.py. The language of the prefilled arms is judged on
+the continuation only (the forced start removed), their correctness on the whole answer.
 
 They have no settings, so they are not selected on dev: each is compared directly with the instruction, by the
 measures of analyse_pairs.py (an exact McNemar test on per-item success within each pair; means over the tuning,
 held-out and all pairs; held-out pairs significantly better / worse, uncorrected and Holm-corrected), and with the failure counts of
 robustness.py (held-out pairs with success below 0.10 and 0.30). The instruction and
 instruction + prompt-only steering are listed for reference, from the same test files. Waits until every unit of
-the prompts stage exists (helper jobs may still be running some).
+the prompts stage exists for the arms compared (--arms, default all; helper jobs may still be running some).
 
-Usage: XL_MODEL=<model> python src/experiments/mgsm_crosslingual/prompt_variants.py   # -> results/<model>/prompt_variants.json
+Usage: XL_MODEL=<model> python src/experiments/mgsm_crosslingual/prompt_variants.py [--arms a,b]
+       # -> results/<model>/prompt_variants.json
 """
+import argparse
 import json
 import sys
 import time
@@ -19,21 +24,22 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "mgsm_steering"))
 from analyse import load, mcnemar, score, success  # noqa: E402
 from analyse_pairs import COLS, HELD, better_worse, correct  # noqa: E402
-from generate_pairs import GEN, KEY, PAIRS, PROMPT_ARMS, RES, TUNE, units  # noqa: E402
+from generate_pairs import GEN, KEY, PAIRS, PROMPT_ARMS, RES, TUNE, continuation, units  # noqa: E402
 from robustness import THRESHOLDS  # noqa: E402
 
-ARMS = ("instruction",) + PROMPT_ARMS + ("instruction_steer_prompt",)
 
 
-def main():
+def main(prompt_arms):
+    ARMS = ("instruction",) + prompt_arms + ("instruction_steer_prompt",)
     T = GEN / "test"
-    while missing := [n for n in units("prompts") if not (T / f"{n}.jsonl").exists()]:  # helper jobs may still run
+    while missing := [n for n in units("prompts", prompt_arms) if not (T / f"{n}.jsonl").exists()]:  # helper jobs may still run
         print(f"waiting for {len(missing)} units", flush=True)
         time.sleep(30)
     test = {}
     for p in PAIRS:
         k = KEY[p]
-        rows = {arm: load(T / f"{arm}_{k}.jsonl") for arm in ARMS}
+        # the language judged on what the model generated (without a forced start), the answer on all of it
+        rows = {arm: [dict(r, response=continuation(r)) for r in load(T / f"{arm}_{k}.jsonl")] for arm in ARMS}
         base = [success(r) for r in rows["instruction"]]
         test[k] = {}
         for arm in ARMS:
@@ -64,4 +70,8 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--arms", default=",".join(PROMPT_ARMS), help="comma-separated arms of PROMPT_ARMS")
+    a = tuple(ap.parse_args().arms.split(","))
+    assert set(a) <= set(PROMPT_ARMS), a
+    main(a)
