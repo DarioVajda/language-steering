@@ -21,7 +21,20 @@ Arms (the user message; options lettered A, B, ... in the dataset's order):
   recover      ReCoVeR (Sterz et al. 2025) as in ../mgsm_crosslingual/recover.py: the instruction prompt, alpha *
                (r_T - r_S)(j) / |.| added at every block and token, with the norm restore, at the alpha chosen on
                MGSM dev (generations/recover/), reused without tuning, like ours
-COT[S] is "Let's think step by step." in S, as MMLU-ProX writes it in its own worked examples (validation split).
+  instruction_target  the cot prompt + " " + "Answer in <T>." written in T (TARGET[T], as in ../mgsm_crosslingual)
+  instruction_prefill the instruction prompt, with the answer started by COT[T] (forced, as a prefix; the model
+               continues it), as in ../mgsm_crosslingual; its language is judged on the continuation only (the
+               forced start removed), its letter on the whole answer
+  instruction_steer_prompt_prefill  instruction_steer_prompt at its setting, with the forced start of
+               instruction_prefill (not steered: part of the answer), scored like it
+  lape         LAPE language-specific neurons (Tang et al. 2024; CLaS-Bench's intervention) as in
+               ../mgsm_crosslingual/lape.py: the instruction prompt, S's neurons deactivated and/or T's set to or
+               increased by their mean activation, in every MLP at every token, at the configuration chosen on MGSM
+               dev (generations/lape/), reused without tuning, like ours
+The last four are run only when asked for (--arms); instruction_target and instruction_prefill are prompt
+baselines without settings.
+COT[S] is "Let's think step by step." in S, as MMLU-ProX writes it in its own worked examples (validation split;
+defined in ../mgsm_crosslingual/generate_pairs.py).
 Pairs: the 11 tuning pairs of ../mgsm_crosslingual (TUNE). Greedy decoding (../mgsm_steering/generate.py), at
 most --max-new new tokens: 2048 there, but Bengali and Telugu answers that finish are about 2.5 times as long in
 Llama-3.1 tokens as those of the other languages (median about 1150 against 450), so 2048 cuts many of them;
@@ -79,7 +92,8 @@ sys.path.insert(0, str(HERE.parent / "mgsm_steering"))
 sys.path.insert(0, str(HERE.parent / "mgsm_crosslingual"))
 import generate  # noqa: E402  (MAX_NEW per task in run_unit and run_chunk, MAX_BATCH per batch in fit)
 from generate import MODELS  # noqa: E402
-from generate_pairs import ENGLISH, INSTRUCTION, KEY, LANGS, MODEL, PAIRS, TUNE, vector  # noqa: E402
+from generate_pairs import (COT, ENGLISH, INSTRUCTION, KEY, LANGS, MODEL, PAIRS, PREFILL_ARMS, TARGET, TUNE,  # noqa: E402
+                            continuation, forced, vector)
 
 DATA = ROOT / "data/raw_data/mmlu_prox"
 RES = HERE / "results" / MODEL
@@ -87,11 +101,7 @@ GEN = RES / "generations" / "pilot"  # set in main for --max-new
 OUT = RES / "pilot.json"
 SUBSETS = {"stem": (("physics", "chemistry", "engineering", "biology", "computer science"), 40),
            "hss": (("law", "economics", "psychology", "business", "health", "philosophy", "history", "other"), 25)}
-# "Let's think step by step." as in MMLU-ProX's validation cot_content (checked in check_cot).
-COT = {"en": "Let's think step by step.", "bn": "আসুন ধাপে ধাপে চিন্তা করি।", "de": "Denken wir Schritt für Schritt nach.",
-       "es": "Pensemos paso a paso.", "fr": "Réfléchissons étape par étape.", "ja": "一歩一歩考えていきましょう。",
-       "ru": "Давайте подумаем шаг за шагом.", "sw": "Hebu tufikiria hatua kwa hatua.", "te": "దశలవారీగా ఆలోచిద్దాం.",
-       "th": "มาคิดทีละขั้นตอนกัน", "zh": "让我们一步一步地思考。"}
+# COT: "Let's think step by step." as in MMLU-ProX's validation cot_content (checked in check_cot).
 # --format boxed: the answer format, after COT[S] in every arm, written in S like the rest of the prompt (in English
 # for every S it would itself pull the answer towards English, as "Answer in <T>." in English does): "Finish your
 # answer with \boxed{X}, where X is the letter of the correct option." The second-person form of each language
@@ -110,9 +120,10 @@ FORMAT = {"en": r"Finish your answer with \boxed{X}, where X is the letter of th
 BOXED_FORMAT = False  # --format boxed
 POOL = False  # --pool
 LETTERS = "ABCDEFGHIJ"
-ARMS = ("cot", "instruction", "instruction_steer_prompt", "instruction_en", "recover", "instruction_system")
-DEFAULT_ARMS = ARMS[:-1]  # run: instruction_system only when asked for (--arms)
-STEER = ("instruction_steer_prompt",)
+ARMS = ("cot", "instruction", "instruction_steer_prompt", "instruction_en", "recover", "instruction_system",
+        "instruction_target", "instruction_prefill", "instruction_steer_prompt_prefill", "lape")
+DEFAULT_ARMS = ARMS[:5]  # run: the others only when asked for (--arms)
+STEER = ("instruction_steer_prompt", "instruction_steer_prompt_prefill")  # both at instruction_steer_prompt's setting
 XL = HERE.parent / "mgsm_crosslingual/results" / MODEL / "generations"
 FIRST = None  # --first
 STAGED, FIRST_CAP, MAX_NEW = False, None, 2048  # --first-cap, --max-new
@@ -165,6 +176,8 @@ def prompt(arm, row, src, tgt):
         body += " " + FORMAT[src]
     if arm in ("cot", "instruction_system"):
         return body
+    if arm == "instruction_target":
+        return f"{body} {TARGET[tgt]}"
     return f"{body} {ENGLISH[tgt] if arm == 'instruction_en' else INSTRUCTION[src][tgt]}"
 
 
@@ -222,13 +235,19 @@ class Claim:
 def setting(arm):
     """generate's keyword arguments for the arm, besides vecs, and (layer, alpha) for the output: our arms at the
     (layer, alpha) chosen on MGSM dev, ReCoVeR at its alpha chosen
-    on MGSM dev (../mgsm_crosslingual/recover.py), all blocks, all tokens, with the norm restore."""
+    on MGSM dev (../mgsm_crosslingual/recover.py), all blocks, all tokens, with the norm restore; LAPE at its
+    configuration chosen on MGSM dev (../mgsm_crosslingual/lape.py; its name in place of alpha)."""
     if arm in STEER:
-        ch = json.loads((XL / "chosen.json").read_text())[arm]
+        ch = json.loads((XL / "chosen.json").read_text())["instruction_steer_prompt"]
         return dict(layer=ch["layer"], prompt_only=True), (ch["layer"], ch["alpha"])
     if arm == "recover":
         ch = json.loads((XL / "recover/chosen.json").read_text())
         return dict(recover=dict(alpha=ch["alpha"], restore_norm=ch["restore_norm"])), ("all", ch["alpha"])
+    if arm == "lape":
+        sys.path.insert(0, str(HERE.parent / "lape"))
+        import neurons
+        ch = json.loads((XL / "lape/chosen.json").read_text())
+        return dict(lape=neurons.setting(MODEL, ch)), ("all", ch["config"])
     return {}, (None, None)
 
 
@@ -242,6 +261,8 @@ def vecs(rows):
     """The vector of each row ({id, arm, src, tgt}; one arm), or None for an unsteered arm."""
     arm = rows[0]["arm"]
     kw, (layer, alpha) = setting(arm)
+    if arm == "lape":  # the pair, for the neurons of S and T
+        return [(r["src"], r["tgt"]) for r in rows]
     if arm == "recover":  # [n_layers + 1, d]: r_T - r_S at every hidden state
         return [means(arm)[r["tgt"]] - means(arm)[r["src"]] for r in rows]
     if arm in STEER:  # as ../mgsm_crosslingual
@@ -328,13 +349,19 @@ def run_units(M, names):
     texts = [prompt(arm, r, r["src"], r["tgt"]) for r in rows]
     kw, (layer, alpha) = setting(arm)
     generate.MAX_NEW = FIRST_CAP or MAX_NEW
-    print(",".join(names), "batch", fit(M, texts, 0.5 if arm == "recover" else 0.6), flush=True)
+    print(",".join(names), "batch", fit(M, texts, 0.5 if arm in ("recover", "lape") else 0.6), flush=True)
     sys_ = [system(arm, r["src"], r["tgt"]) for r in rows]
-    res = M.generate(texts, vecs=vecs(rows), return_ids=True, system=sys_, **kw)
+    # a forced start (PREFILL_ARMS) is part of the answer: of its tokens (n_tokens, the cap) and of the ids a
+    # capped response is continued from in stage 2
+    fs = [forced(arm, r["tgt"]) for r in rows]
+    pre = [M.tok(f, add_special_tokens=False).input_ids if f else [] for f in fs]
+    res = M.generate(texts, vecs=vecs(rows), return_ids=True, system=sys_, prefix=pre if arm in PREFILL_ARMS else None,
+                     **kw)
     out = [dict(id=r["id"], category=r["category"], subset=r["subset"], src=r["src"], tgt=r["tgt"], lang=r["tgt"],
                 arm=arm, layer=layer, alpha=alpha, answer=r["answer"], n_options=len(r["text"][r["src"]][1]),
-                input=x, response=o, n_tokens=k, capped=c) | ({"system": s} if s else {}) | ({"ids": ids} if STAGED and c else {})
-           for r, x, s, (o, k, c, ids) in zip(rows, texts, sys_, res)]
+                input=x, response=o[0], n_tokens=len(f) + o[1], capped=o[2]) | ({"system": s} if s else {})
+           | ({"forced": t} if t else {}) | ({"ids": f + o[-1]} if STAGED and o[2] else {})
+           for r, x, s, t, f, o in zip(rows, texts, sys_, fs, pre, res)]
     for n in names:  # the last one last: its file marks the pooled task done
         rs = [o for o, r in zip(out, rows) if r["unit"] == n]
         write((GEN / "stage1" if STAGED else GEN) / f"{n}.jsonl", rs)
@@ -347,7 +374,7 @@ def run_chunk(M, name, path, todo):
     rows = [load(GEN / "stage1" / f"{n}.jsonl")[k] for n, k in todo]
     kw = setting(rows[0]["arm"])[0]
     generate.MAX_NEW = MAX_NEW
-    print(name, "batch", fit(M, [r["input"] for r in rows], 0.5 if rows[0]["arm"] == "recover" else 0.6), flush=True)
+    print(name, "batch", fit(M, [r["input"] for r in rows], 0.5 if rows[0]["arm"] in ("recover", "lape") else 0.6), flush=True)
     res = M.generate([r["input"] for r in rows], vecs=vecs(rows), prefix=[r["ids"] for r in rows],
                      system=[r.get("system") for r in rows], **kw)
     # n_tokens: the stage-1 tokens + the continuation's
@@ -509,7 +536,7 @@ def analyse():
     def judged(r, strip):
         """The MGSM judge on the response without its LaTeX maths (MATH); with strip, lines that are mostly a quoted
         option in S are removed too."""
-        resp = MATH.sub(" ", r["response"])
+        resp = MATH.sub(" ", continuation(r))  # without a forced start
         if strip:
             o = [" ".join(letters(MATH.sub(" ", x)).split()) for x in opts[r["id"]]["text"][r["src"]][1]]
             o = [x for x in o if len(x) >= 8]
