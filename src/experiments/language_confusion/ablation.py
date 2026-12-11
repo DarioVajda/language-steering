@@ -6,7 +6,8 @@ our method (instruction + steering, one layer, prompt-only: instruction_steer of
   baseline: recover               ReCoVeR as published (recover.py);
 each at its setting chosen on dev, per language (test) and shared over the languages (test_universal); 197 test
 prompts per language. Per comparison: the mean LPR difference ours - other over the six languages, with a 95%
-bootstrap CI (prompts resampled within each language and source, the same prompts for every arm; LPR as in
+bootstrap CI (prompts resampled within each source, the same resampled prompts for every language and arm, as
+every language has the same test prompts; LPR as in
 analyse.score, the mean over sources of the line-level pass rate), and the languages significantly better/worse
 for ours (McNemar on line-level passes, p < .05, and after Holm over the six languages).
 Our two arms come from different test files (all-token and prompt-only jobs), so their comparison is paired over
@@ -63,16 +64,22 @@ def main():
         res = out[setting] = {"per_lang": {}, "mean_lpr": {}, "comparisons": {}}
         boot_lpr = {a: [] for a in SHOWN}
         cmp = {b: [] for b in OTHERS}
+        ids0 = src0 = idx = None
         for L in lcb.LANGS:
             by = rows(L, setting)
+            ids = [r["id"] for r in by["instruction"]]
             src = np.array([r["source"] for r in by["instruction"]])
             ps = {a: np.array([np.nan if (x := analyse.passes(r)) is None else float(x) for r in v])
                   for a, v in by.items()}
             n = len(src)
-            # stratified bootstrap: resample within each source, the same draw for every arm
-            strata = [np.flatnonzero(src == s) for s in data.SOURCES]
-            idx = np.concatenate([np.arange(n)[None]] + [np.concatenate(
-                [rng.choice(g, len(g)) for g in strata])[None] for _ in range(N_BOOT)])
+            if idx is None:
+                # stratified bootstrap: resample prompts within each source; every language has the same prompts,
+                # so one draw is applied to every language and every arm alike
+                ids0, src0 = ids, src
+                strata = [np.flatnonzero(src == s) for s in data.SOURCES]
+                idx = np.concatenate([np.arange(n)[None]] + [np.concatenate(
+                    [rng.choice(g, len(g)) for g in strata])[None] for _ in range(N_BOOT)])
+            assert ids == ids0 and (src == src0).all(), (L, setting)
             res["per_lang"][L] = {a: float(lpr(ps[a], src, idx[:1])[0]) for a in SHOWN}
             for a in SHOWN:
                 boot_lpr[a].append(lpr(ps[a], src, idx))
