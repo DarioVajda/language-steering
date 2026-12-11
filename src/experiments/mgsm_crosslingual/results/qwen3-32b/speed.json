@@ -8,98 +8,122 @@
   {
    "arm": "instruction",
    "batch": 1,
-   "prefill_s": 0.049182760529220104,
-   "total_s": 24.052453293465078,
-   "decode_ms_per_step": 46.9731321583872,
-   "decode_tokens_per_s": 21.28876559962261
+   "prefill_s": 0.048878410016186535,
+   "total_s": 23.784649947017897,
+   "decode_ms_per_step": 46.4496507573419,
+   "decode_tokens_per_s": 21.528687163313894
   },
   {
    "arm": "pols",
    "batch": 1,
-   "prefill_s": 0.049010745249688625,
-   "total_s": 24.164560829289258,
-   "decode_ms_per_step": 47.19285730731814,
-   "decode_tokens_per_s": 21.189647269883174
+   "prefill_s": 0.0485769989900291,
+   "total_s": 23.717440554057248,
+   "decode_ms_per_step": 46.318715371951505,
+   "decode_tokens_per_s": 21.589545218811363
   },
   {
    "arm": "single_layer_all_tokens",
    "batch": 1,
-   "prefill_s": 0.048902967013418674,
-   "total_s": 24.182004091329873,
-   "decode_ms_per_step": 47.227203765785625,
-   "decode_tokens_per_s": 21.174236885997118
+   "prefill_s": 0.04790796700399369,
+   "total_s": 23.627387001994066,
+   "decode_ms_per_step": 46.14379458902167,
+   "decode_tokens_per_s": 21.671386345801647
   },
   {
    "arm": "recover",
    "batch": 1,
-   "prefill_s": 0.058933147229254246,
-   "total_s": 26.5471515301615,
-   "decode_ms_per_step": 51.83604380221574,
-   "decode_tokens_per_s": 19.291595705404795
+   "prefill_s": 0.0588585989899002,
+   "total_s": 26.56528417899972,
+   "decode_ms_per_step": 51.871674324872444,
+   "decode_tokens_per_s": 19.2783443568256
+  },
+  {
+   "arm": "lape",
+   "batch": 1,
+   "prefill_s": 0.05626357300207019,
+   "total_s": 25.760190278990194,
+   "decode_ms_per_step": 50.30122643050514,
+   "decode_tokens_per_s": 19.880230979687422
   },
   {
    "arm": "instruction",
    "batch": 16,
-   "prefill_s": 0.19518668204545975,
-   "total_s": 26.255217973142862,
-   "decode_ms_per_step": 50.99810428786185,
-   "decode_tokens_per_s": 313.73715206524236
+   "prefill_s": 0.19599506800295785,
+   "total_s": 25.9995071819867,
+   "decode_ms_per_step": 50.49610981210126,
+   "decode_tokens_per_s": 316.85609167789084
   },
   {
    "arm": "pols",
    "batch": 16,
-   "prefill_s": 0.19641910586506128,
-   "total_s": 26.269848412834108,
-   "decode_ms_per_step": 51.024323497004005,
-   "decode_tokens_per_s": 313.5759360129385
+   "prefill_s": 0.19706585997482762,
+   "total_s": 26.149938368005678,
+   "decode_ms_per_step": 50.78840021141066,
+   "decode_tokens_per_s": 315.0325651802135
   },
   {
    "arm": "single_layer_all_tokens",
    "batch": 16,
-   "prefill_s": 0.19649233482778072,
-   "total_s": 26.41824770439416,
-   "decode_ms_per_step": 51.314589764317766,
-   "decode_tokens_per_s": 311.8021614025607
+   "prefill_s": 0.19712767499731854,
+   "total_s": 26.17130216996884,
+   "decode_ms_per_step": 50.83008707430827,
+   "decode_tokens_per_s": 314.7742001033694
   },
   {
    "arm": "recover",
    "batch": 16,
-   "prefill_s": 0.21214005630463362,
-   "total_s": 29.13385233655572,
-   "decode_ms_per_step": 56.59826277935633,
-   "decode_tokens_per_s": 282.6941890844721
+   "prefill_s": 0.21250626898836344,
+   "total_s": 29.12757872598013,
+   "decode_ms_per_step": 56.58526899606999,
+   "decode_tokens_per_s": 282.7591046905025
+  },
+  {
+   "arm": "lape",
+   "batch": 16,
+   "prefill_s": 0.2205352010205388,
+   "total_s": 28.224642339977436,
+   "decode_ms_per_step": 54.80255800187259,
+   "decode_tokens_per_s": 291.9571746897888
   },
   {
    "arm": "instruction",
    "batch": 128,
-   "prefill_s": 1.7998775215819478,
-   "total_s": 28.27516765706241,
-   "decode_ms_per_step": 51.81074390504983,
-   "decode_tokens_per_s": 2470.5300552058707
+   "prefill_s": 1.8129153269692324,
+   "total_s": 24.422033169015776,
+   "decode_ms_per_step": 44.244849005961925,
+   "decode_tokens_per_s": 2892.9921307393815
   },
   {
    "arm": "pols",
    "batch": 128,
-   "prefill_s": 1.8094510240480304,
-   "total_s": 28.293067136779428,
-   "decode_ms_per_step": 51.82703740260548,
-   "decode_tokens_per_s": 2469.753364554948
+   "prefill_s": 1.7982096149935387,
+   "total_s": 24.424547370988876,
+   "decode_ms_per_step": 44.278547467701244,
+   "decode_tokens_per_s": 2890.7904012291488
   },
   {
    "arm": "single_layer_all_tokens",
    "batch": 128,
-   "prefill_s": 1.8099463423714042,
-   "total_s": 28.468990326859057,
-   "decode_ms_per_step": 52.17034047844942,
-   "decode_tokens_per_s": 2453.5013347837817
+   "prefill_s": 1.8009578989585862,
+   "total_s": 24.42278810602147,
+   "decode_ms_per_step": 44.26972643260839,
+   "decode_tokens_per_s": 2891.3664102906496
   },
   {
    "arm": "recover",
    "batch": 128,
-   "prefill_s": 1.9692001109942794,
-   "total_s": 31.639316653832793,
-   "decode_ms_per_step": 58.06285037737479,
-   "decode_tokens_per_s": 2204.5076872401955
+   "prefill_s": 1.9590454919962212,
+   "total_s": 26.40451781899901,
+   "decode_ms_per_step": 47.83849770450644,
+   "decode_tokens_per_s": 2675.669306980396
+  },
+  {
+   "arm": "lape",
+   "batch": 128,
+   "prefill_s": 1.9890355949755758,
+   "total_s": 25.281571186962537,
+   "decode_ms_per_step": 45.58226143245981,
+   "decode_tokens_per_s": 2808.109908931576
   }
  ]
 }

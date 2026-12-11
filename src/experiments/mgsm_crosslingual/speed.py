@@ -1,22 +1,28 @@
 """Generation speed of the steering methods: the instruction alone (no steering), prompt-only steering at one layer
 (instruction_steer_prompt, POLS), the same at every token (instruction_steer), and ReCoVeR (all blocks, every
-token, restore_norm), each at its dev-chosen setting, through the same code as the experiments (Model.generate).
+token, restore_norm) and LAPE (lape.py: every MLP's activation at every token), each at its dev-chosen setting,
+through the same code as the experiments (Model.generate).
 
 Every row generates exactly N_NEW tokens (EOS is disabled), so all arms do the same work but for the steering.
 Prefill time is the time of a call with 1 new token; decode time per step is (t(N_NEW) - t(1)) / (N_NEW - 1).
 Prompts: the instruction prompts of the first test items of PAIR, at several batch sizes; each timing is the
 median of REPS runs after a warm-up run, with CUDA synchronised.
 
-Usage: XL_MODEL=<model> python speed.py   ->  results/<model>/speed.json
+Usage: XL_MODEL=<model> python speed.py [out]   ->  results/<model>/<out> (default speed.json)
 """
 import json
 import statistics
+import sys
 import time
+from pathlib import Path
 
 import torch
 
 from generate_pairs import GEN, MODEL, RES, prompt, split  # puts ../mgsm_steering on sys.path
 import generate as base  # noqa: E402  (../mgsm_steering/generate.py)
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "lape"))
+import neurons  # noqa: E402  (../lape/neurons.py)
 
 N_NEW, REPS, BATCHES, PAIR = 512, 3, (1, 16, 128), ("de", "ja")
 
@@ -40,6 +46,7 @@ def main():
     s, t = PAIR
     pols = json.loads((GEN / "chosen.json").read_text())
     rec = json.loads((GEN / "recover" / "chosen.json").read_text())
+    lape = neurons.setting(MODEL, json.loads((GEN / "lape" / "chosen.json").read_text()))
     mu, mu_rec = torch.load(GEN / "vectors.pt"), torch.load(GEN / "recover" / "vectors.pt")
     test = split()["test"]
     out = dict(model=MODEL, gpu=torch.cuda.get_device_name(), n_new=N_NEW, reps=REPS, pair=f"{s}-{t}", results=[])
@@ -56,6 +63,7 @@ def main():
             "single_layer_all_tokens": steer("instruction_steer", False),
             "recover": dict(vecs=[mu_rec[t] - mu_rec[s]] * bs,
                             recover=dict(alpha=rec["alpha"], restore_norm=rec["restore_norm"])),
+            "lape": dict(vecs=[(s, t)] * bs, lape=lape),
         }
         for arm, kw in arms.items():
             t1, tn = timed(M, 1, texts=texts, **kw), timed(M, N_NEW, texts=texts, **kw)
@@ -64,7 +72,7 @@ def main():
                      decode_tokens_per_s=bs / step)
             out["results"].append(r)
             print(json.dumps(r), flush=True)
-    (RES / "speed.json").write_text(json.dumps(out, indent=1) + "\n")
+    (RES / (sys.argv[1] if len(sys.argv) > 1 else "speed.json")).write_text(json.dumps(out, indent=1) + "\n")
 
 
 if __name__ == "__main__":
