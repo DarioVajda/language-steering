@@ -1,0 +1,378 @@
+{
+ "chosen": {
+  "layer": 24,
+  "alpha": 6,
+  "mean_success": 0.7345454545454545,
+  "pols": {
+   "layer": 24,
+   "alpha": 1,
+   "mean_success_pols": 0.7381818181818183,
+   "mean_success_last": 0.6963636363636364
+  },
+  "grid": [
+   {
+    "layer": 12,
+    "alpha": 0.25,
+    "mean_success": 0.7127272727272728
+   },
+   {
+    "layer": 12,
+    "alpha": 0.5,
+    "mean_success": 0.7127272727272728
+   },
+   {
+    "layer": 12,
+    "alpha": 1,
+    "mean_success": 0.7054545454545454
+   },
+   {
+    "layer": 12,
+    "alpha": 2,
+    "mean_success": 0.7254545454545455
+   },
+   {
+    "layer": 12,
+    "alpha": 3,
+    "mean_success": 0.7109090909090908
+   },
+   {
+    "layer": 12,
+    "alpha": 6,
+    "mean_success": 0.7036363636363636
+   },
+   {
+    "layer": 12,
+    "alpha": 12,
+    "mean_success": 0.6527272727272727
+   },
+   {
+    "layer": 18,
+    "alpha": 0.25,
+    "mean_success": 0.7090909090909091
+   },
+   {
+    "layer": 18,
+    "alpha": 0.5,
+    "mean_success": 0.7145454545454545
+   },
+   {
+    "layer": 18,
+    "alpha": 1,
+    "mean_success": 0.709090909090909
+   },
+   {
+    "layer": 18,
+    "alpha": 2,
+    "mean_success": 0.7236363636363637
+   },
+   {
+    "layer": 18,
+    "alpha": 3,
+    "mean_success": 0.7200000000000001
+   },
+   {
+    "layer": 18,
+    "alpha": 6,
+    "mean_success": 0.7272727272727273
+   },
+   {
+    "layer": 18,
+    "alpha": 12,
+    "mean_success": 0.6799999999999999
+   },
+   {
+    "layer": 24,
+    "alpha": 0.25,
+    "mean_success": 0.7127272727272728
+   },
+   {
+    "layer": 24,
+    "alpha": 0.5,
+    "mean_success": 0.7054545454545454
+   },
+   {
+    "layer": 24,
+    "alpha": 1,
+    "mean_success": 0.6963636363636364
+   },
+   {
+    "layer": 24,
+    "alpha": 2,
+    "mean_success": 0.7127272727272728
+   },
+   {
+    "layer": 24,
+    "alpha": 3,
+    "mean_success": 0.7272727272727273
+   },
+   {
+    "layer": 24,
+    "alpha": 6,
+    "mean_success": 0.7345454545454545
+   },
+   {
+    "layer": 24,
+    "alpha": 12,
+    "mean_success": 0.7018181818181818
+   },
+   {
+    "layer": 30,
+    "alpha": 0.25,
+    "mean_success": 0.7090909090909091
+   },
+   {
+    "layer": 30,
+    "alpha": 0.5,
+    "mean_success": 0.7090909090909091
+   },
+   {
+    "layer": 30,
+    "alpha": 1,
+    "mean_success": 0.7127272727272727
+   },
+   {
+    "layer": 30,
+    "alpha": 2,
+    "mean_success": 0.6872727272727274
+   },
+   {
+    "layer": 30,
+    "alpha": 3,
+    "mean_success": 0.6763636363636363
+   },
+   {
+    "layer": 30,
+    "alpha": 6,
+    "mean_success": 0.6527272727272728
+   },
+   {
+    "layer": 30,
+    "alpha": 12,
+    "mean_success": 0.6636363636363637
+   },
+   {
+    "layer": 36,
+    "alpha": 0.25,
+    "mean_success": 0.7054545454545453
+   },
+   {
+    "layer": 36,
+    "alpha": 0.5,
+    "mean_success": 0.7109090909090908
+   },
+   {
+    "layer": 36,
+    "alpha": 1,
+    "mean_success": 0.7072727272727272
+   },
+   {
+    "layer": 36,
+    "alpha": 2,
+    "mean_success": 0.7
+   },
+   {
+    "layer": 36,
+    "alpha": 3,
+    "mean_success": 0.6836363636363636
+   },
+   {
+    "layer": 36,
+    "alpha": 6,
+    "mean_success": 0.6727272727272727
+   },
+   {
+    "layer": 36,
+    "alpha": 12,
+    "mean_success": 0.6545454545454544
+   }
+  ]
+ },
+ "held_out_pairs": [
+  "en-bn",
+  "en-de",
+  "en-es",
+  "en-fr",
+  "en-ja",
+  "en-ru",
+  "en-te",
+  "en-th",
+  "en-zh",
+  "bn-en",
+  "bn-de",
+  "bn-es",
+  "bn-fr",
+  "bn-ja",
+  "bn-sw",
+  "bn-te",
+  "bn-th",
+  "bn-zh",
+  "de-en",
+  "de-bn",
+  "de-es",
+  "de-fr",
+  "de-ja",
+  "de-ru",
+  "de-sw",
+  "de-th",
+  "de-zh",
+  "es-en",
+  "es-bn",
+  "es-fr",
+  "es-ja",
+  "es-ru",
+  "es-sw",
+  "es-te",
+  "es-th",
+  "es-zh",
+  "fr-bn",
+  "fr-de",
+  "fr-es",
+  "fr-ja",
+  "fr-ru",
+  "fr-sw",
+  "fr-te",
+  "fr-th",
+  "fr-zh",
+  "ja-en",
+  "ja-bn",
+  "ja-de",
+  "ja-es",
+  "ja-fr",
+  "ja-ru",
+  "ja-sw",
+  "ja-te",
+  "ja-th",
+  "ru-en",
+  "ru-bn",
+  "ru-de",
+  "ru-fr",
+  "ru-ja",
+  "ru-sw",
+  "ru-te",
+  "ru-th",
+  "ru-zh",
+  "sw-en",
+  "sw-bn",
+  "sw-de",
+  "sw-es",
+  "sw-fr",
+  "sw-ru",
+  "sw-te",
+  "sw-th",
+  "sw-zh",
+  "te-en",
+  "te-bn",
+  "te-de",
+  "te-es",
+  "te-fr",
+  "te-ja",
+  "te-ru",
+  "te-sw",
+  "te-zh",
+  "th-en",
+  "th-de",
+  "th-es",
+  "th-fr",
+  "th-ja",
+  "th-ru",
+  "th-sw",
+  "th-te",
+  "th-zh",
+  "zh-en",
+  "zh-bn",
+  "zh-de",
+  "zh-es",
+  "zh-ja",
+  "zh-ru",
+  "zh-sw",
+  "zh-te",
+  "zh-th"
+ ],
+ "failing_pairs": [
+  "sw-bn",
+  "sw-th"
+ ],
+ "n_boot": 2000,
+ "seed": 0,
+ "arms": {
+  "instruction_steer_prompt": {
+   "success": 0.7768686868686869,
+   "accuracy": 0.8045959595959593,
+   "in_lang": 0.9640909090909092,
+   "success_ci": [
+    0.7768686868686868,
+    0.7455959595959596,
+    0.8057095959595959
+   ],
+   "failing_success_ci": [
+    0.6925,
+    0.635,
+    0.745
+   ]
+  },
+  "instruction_steer_last_L24_a6": {
+   "success": 0.7246969696969697,
+   "accuracy": 0.7976262626262628,
+   "in_lang": 0.9076767676767676,
+   "success_ci": [
+    0.7246969696969697,
+    0.6938371212121212,
+    0.7524267676767676
+   ],
+   "failing_success_ci": [
+    0.1725,
+    0.135,
+    0.21
+   ]
+  },
+  "instruction_steer_last_L24_a1": {
+   "success": 0.7455050505050503,
+   "accuracy": 0.8050505050505049,
+   "in_lang": 0.9244949494949494,
+   "success_ci": [
+    0.7455050505050506,
+    0.7145946969696969,
+    0.7734368686868688
+   ],
+   "failing_success_ci": [
+    0.0275,
+    0.0125,
+    0.045
+   ]
+  }
+ },
+ "compare": {
+  "instruction_steer_prompt - instruction_steer_last_L24_a6": {
+   "diff_ci": [
+    0.05217171717171718,
+    0.04641287878787878,
+    0.05803030303030303
+   ],
+   "failing_diff_ci": [
+    0.52,
+    0.4575,
+    0.5775624999999996
+   ],
+   "pairs_better_worse_holm": [
+    11,
+    1
+   ]
+  },
+  "instruction_steer_prompt - instruction_steer_last_L24_a1": {
+   "diff_ci": [
+    0.031363636363636364,
+    0.026463383838383835,
+    0.036161616161616165
+   ],
+   "failing_diff_ci": [
+    0.665,
+    0.6074375000000001,
+    0.72
+   ],
+   "pairs_better_worse_holm": [
+    8,
+    2
+   ]
+  }
+ }
+}

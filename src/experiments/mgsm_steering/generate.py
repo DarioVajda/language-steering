@@ -131,7 +131,7 @@ class Model:
 
     @torch.inference_mode()
     def generate(self, texts, layer=None, vecs=None, prompt_only=False, system=None, prefix=None, recover=None,
-                 return_ids=False, lape=None):
+                 return_ids=False, lape=None, last_only=False):
         """Greedy chat responses [(text, n_tokens, capped)]. texts[i] is the user message, system[i] (if given) a
         system message before it. With a layer, row i adds vecs[i] to the output of that block (1-indexed) from
         the start of its user message onward, and at every generated token unless prompt_only. With a tuple of
@@ -141,6 +141,9 @@ class Model:
         all; then each result is (answer, n_tokens, capped, continuation), the answer being prefix +
         continuation and n_tokens counting the continuation.
         With return_ids, each result ends with the generated token ids (the continuation's, with prefix).
+        With last_only (and prompt_only, a layer), the vector is added at the last prompt position only (the last
+        token of the assistant header, the position the first answer token is predicted from), not at the earlier
+        prompt positions.
         With recover=dict(alpha=, restore_norm=) (and no layer), ReCoVeR's training-free steering (Sterz et al.
         2025, the "naive" arithmetic of recover/steering.py, reimplemented): vecs[i] is [n_layers + 1, d], the
         difference r_T - r_S of the mean hidden states (index 0: the embeddings), and every block j adds
@@ -162,6 +165,7 @@ class Model:
             assert not layer and not recover and not prompt_only
             pairs = sorted(set(vecs))
             tables = lape(pairs)
+        assert not last_only or (layer and prompt_only and not recover and not lape)
         with sdpa_kernel([SDPBackend.FLASH_ATTENTION, SDPBackend.EFFICIENT_ATTENTION, SDPBackend.MATH]):
             for s in range(0, len(order), MAX_BATCH):
                 b = order[s:s + MAX_BATCH]
@@ -175,7 +179,7 @@ class Model:
                     v = v[:, None] if layer and not isinstance(layer, tuple) else v  # [B, 1 or len(layers), d]
                 for i, (row, k, d) in zip(b, self._batch([ids[i] for i in b], [pre[i] for i in b],
                                                        [len(prefix[i]) for i in b], layer, v, prompt_only,
-                                                       recover, tables if lape else None)):
+                                                       recover, tables if lape else None, last_only)):
                     text = tok.decode(prefix[i] + row[:k], skip_special_tokens=True).strip()
                     out[i] = (text, k, not d) + ((tok.decode(row[:k], skip_special_tokens=True).strip(),)
                                                  if forced else ()) + ((row[:k],) if return_ids else ())
@@ -214,7 +218,7 @@ class Model:
 
         return [b.mlp.act_fn.register_forward_hook(functools.partial(hook, j)) for j, b in enumerate(self.blocks)]
 
-    def _batch(self, ids, pre, forced, layer, vec, prompt_only, recover=None, lape=None):
+    def _batch(self, ids, pre, forced, layer, vec, prompt_only, recover=None, lape=None, last_only=False):
         """[(generated token ids, n_tokens, finished)]; the last forced[i] tokens of ids[i] are a forced start of
         the answer, which takes forced[i] of the MAX_NEW answer tokens of row i."""
         n = max(map(len, ids))
@@ -222,6 +226,8 @@ class Model:
         mask = torch.tensor([[0] * (n - len(r)) + [1] * len(r) for r in ids], device="cuda")
         start = torch.tensor([n - len(r) + p for r, p in zip(ids, pre)], device="cuda")[:, None]
         stop = torch.tensor([n - f for f in forced], device="cuda")[:, None]  # the end of the prompt
+        if last_only:  # steer the last prompt position only
+            start = stop - 1
         budget = torch.tensor([MAX_NEW - f for f in forced], device="cuda")
         pos = (mask.cumsum(1) - 1).clamp(min=0)
         st = {"vec": vec}  # the steering vectors of the rows still generating
