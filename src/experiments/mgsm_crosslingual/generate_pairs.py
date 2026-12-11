@@ -39,7 +39,7 @@ in both directions. The steering settings are chosen on their dev items; the oth
 
 Stages (each skips work whose output already exists):
   vectors   mu_L of the 11 languages at the grid layers -> results/<model>/generations/vectors.pt
-  dev       source, native, the three instruction variants, and each steering arm over layer x alpha, on the
+  dev       source, native, the four instruction variants (INSTRUCTION_ARMS), and each steering arm over layer x alpha, on the
             dev items of the tuning pairs; a unit is one configuration over the 11 pairs
             -> results/<model>/generations/dev/<unit>.jsonl
   test      source, native, instruction and the steering arms on the test items of all 110 pairs, the steering
@@ -52,8 +52,9 @@ Stages (each skips work whose output already exists):
             instruction_steer_prompt_prefill; --arms limits them) on the test items of all 110 pairs, untuned and
             compared directly with the instruction (prompt_variants.py); run separately, after test
             -> .../test/<unit>.jsonl
-The variants but the last are prompt baselines without steering. instruction_en was chosen on dev for Llama, so instruction
-+ prompt-only steering is also tuned and tested with it (instruction_en_steer_prompt), for every model.
+The variants but the last are prompt baselines without steering; instruction_target is also an instruction variant
+(INSTRUCTION_ARMS), so on test it is a unit of the test stage too, under the same name. Instruction + prompt-only steering
+is also tuned and tested with the English instruction (instruction_en_steer_prompt), for every model.
 Workers share a stage through claim files, as in ../mgsm_steering.
 
 Usage: see README.md (run.sh runs every stage).
@@ -131,7 +132,7 @@ TEMPLATE = {"en": "Answer in {}.", "bn": "{} ভাষায় উত্তর 
             "te": "{} భాషలో సమాధానం ఇవ్వండి.", "th": "ตอบเป็นภาษา{}", "zh": "请用{}回答。"}
 INSTRUCTION = {s: {t: TEMPLATE[s].format(n) for t, n in NAME_IN[s].items() if t != s} for s in LANGS}
 ENGLISH = {t: TEMPLATE["en"].format(n) for t, n in NAME_IN["en"].items()}  # "Answer in <T>." for every T
-INSTRUCTION_ARMS = ("instruction", "instruction_en", "instruction_system")  # the first is the default
+INSTRUCTION_ARMS = ("instruction", "instruction_en", "instruction_system", "instruction_target")  # the first is the default
 # Each language's name for itself, as the templates take it: "Answer in <T>." written in T.
 SELF_NAME = {"en": "English", "bn": "বাংলা", "de": "Deutsch", "es": "español", "fr": "français", "ja": "日本語",
              "ru": "русском языке", "sw": "Kiswahili", "te": "తెలుగు", "th": "ไทย", "zh": "中文"}
@@ -143,7 +144,9 @@ COT = {"en": "Let's think step by step.", "bn": "আসুন ধাপে ধ�
        "ru": "Давайте подумаем шаг за шагом.", "sw": "Hebu tufikiria hatua kwa hatua.", "te": "దశలవారీగా ఆలోచిద్దాం.",
        "th": "มาคิดทีละขั้นตอนกัน", "zh": "让我们一步一步地思考。"}
 PROMPT_ARMS = ("instruction_target", "instruction_first", "instruction_prefill", "instruction_steer_prompt_prefill")
-PREFILL_ARMS = ("instruction_prefill", "instruction_steer_prompt_prefill")
+# the arms whose answer starts with COT[T]; recover_prefill and lape_prefill are the baselines with it
+# (baselines_prefill.py, ../mmlu_prox/pilot.py), not run here
+PREFILL_ARMS = ("instruction_prefill", "instruction_steer_prompt_prefill", "recover_prefill", "lape_prefill")
 STEERED_PROMPT_ARMS = ("instruction_steer_prompt_prefill",)  # at the setting of instruction_steer_prompt, prompt only
 
 

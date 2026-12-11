@@ -25,7 +25,8 @@ from analyse import holm, mcnemar  # noqa: E402
 from generate_pairs import MODEL, PAIRS, TUNE  # noqa: E402
 
 ARMS = ("instruction", "instruction_en", "instruction_steer_prompt", "recover", "instruction_system",
-        "instruction_target", "instruction_prefill", "instruction_steer_prompt_prefill", "lape")  # those run
+        "instruction_target", "instruction_prefill", "instruction_steer_prompt_prefill", "lape", "recover_prefill",
+        "lape_prefill")  # those run
 COMPARE = (("instruction_steer_prompt", "recover"), ("instruction_steer_prompt", "instruction"),
            ("recover", "instruction"), ("instruction_system", "instruction"),
            ("instruction_steer_prompt", "instruction_system"), ("instruction_target", "instruction"),
@@ -36,7 +37,10 @@ COMPARE = (("instruction_steer_prompt", "recover"), ("instruction_steer_prompt",
            ("instruction_steer_prompt_prefill", "instruction_prefill"),
            ("lape", "instruction"), ("instruction_steer_prompt", "lape"), ("recover", "lape"),
            ("instruction_steer_prompt_prefill", "recover"), ("instruction_steer_prompt_prefill", "lape"),
-           ("instruction_prefill", "recover"), ("instruction_prefill", "lape"))  # those whose arms were run
+           ("instruction_prefill", "recover"), ("instruction_prefill", "lape"),
+           ("recover_prefill", "recover"), ("lape_prefill", "lape"),
+           ("instruction_steer_prompt_prefill", "recover_prefill"),
+           ("instruction_steer_prompt_prefill", "lape_prefill"))  # those whose arms were run
 HELD = [f"{s}-{t}" for s, t in PAIRS if (s, t) not in TUNE]
 N_BOOT, SEED, ALPHA = 2000, 0, 0.05
 

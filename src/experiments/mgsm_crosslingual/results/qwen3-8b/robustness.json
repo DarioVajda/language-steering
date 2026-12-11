@@ -33,10 +33,6 @@
    "0.1": 2,
    "0.3": 5
   },
-  "instruction_en": {
-   "0.1": 17,
-   "0.3": 41
-  },
   "instruction_en_steer_prompt": {
    "0.1": 0,
    "0.3": 0
@@ -48,6 +44,10 @@
   "instruction_steer_prompt_wrong": {
    "0.1": 24,
    "0.3": 51
+  },
+  "instruction_target": {
+   "0.1": 17,
+   "0.3": 36
   }
  }
 }

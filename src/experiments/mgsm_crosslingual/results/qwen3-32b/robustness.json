@@ -44,6 +44,10 @@
   "instruction_steer_prompt_wrong": {
    "0.1": 2,
    "0.3": 6
+  },
+  "instruction_target": {
+   "0.1": 1,
+   "0.3": 7
   }
  }
 }

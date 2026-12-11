@@ -21,7 +21,9 @@ Arms (the user message; options lettered A, B, ... in the dataset's order):
   recover      ReCoVeR (Sterz et al. 2025) as in ../mgsm_crosslingual/recover.py: the instruction prompt, alpha *
                (r_T - r_S)(j) / |.| added at every block and token, with the norm restore, at the alpha chosen on
                MGSM dev (generations/recover/), reused without tuning, like ours
-  instruction_target  the cot prompt + " " + "Answer in <T>." written in T (TARGET[T], as in ../mgsm_crosslingual)
+  instruction_target  the cot prompt + " " + "Answer in <T>." written in T (TARGET[T], as in ../mgsm_crosslingual);
+               the prompt variant chosen on MGSM dev for Llama-3.1-8B and both Qwen3 models
+               (../mgsm_crosslingual/results/<model>/generations/chosen_instruction.json), reused without tuning
   instruction_prefill the instruction prompt, with the answer started by COT[T] (forced, as a prefix; the model
                continues it), as in ../mgsm_crosslingual; its language is judged on the continuation only (the
                forced start removed), its letter on the whole answer
@@ -31,7 +33,10 @@ Arms (the user message; options lettered A, B, ... in the dataset's order):
                ../mgsm_crosslingual/lape.py: the instruction prompt, S's neurons deactivated and/or T's set to or
                increased by their mean activation, in every MLP at every token, at the configuration chosen on MGSM
                dev (generations/lape/), reused without tuning, like ours
-The last four are run only when asked for (--arms); instruction_target and instruction_prefill are prompt
+  recover_prefill, lape_prefill  recover and lape at their settings, with the forced start of instruction_prefill,
+               scored like it (as ../mgsm_crosslingual/baselines_prefill.py); both steer every position as published,
+               so the forced start is steered too
+The last six are run only when asked for (--arms); instruction_target and instruction_prefill are prompt
 baselines without settings.
 COT[S] is "Let's think step by step." in S, as MMLU-ProX writes it in its own worked examples (validation split;
 defined in ../mgsm_crosslingual/generate_pairs.py).
@@ -121,7 +126,9 @@ BOXED_FORMAT = False  # --format boxed
 POOL = False  # --pool
 LETTERS = "ABCDEFGHIJ"
 ARMS = ("cot", "instruction", "instruction_steer_prompt", "instruction_en", "recover", "instruction_system",
-        "instruction_target", "instruction_prefill", "instruction_steer_prompt_prefill", "lape")
+        "instruction_target", "instruction_prefill", "instruction_steer_prompt_prefill", "lape", "recover_prefill",
+        "lape_prefill")
+BASELINES = ("recover", "lape", "recover_prefill", "lape_prefill")  # every position steered, at their MGSM settings
 DEFAULT_ARMS = ARMS[:5]  # run: the others only when asked for (--arms)
 STEER = ("instruction_steer_prompt", "instruction_steer_prompt_prefill")  # both at instruction_steer_prompt's setting
 XL = HERE.parent / "mgsm_crosslingual/results" / MODEL / "generations"
@@ -240,6 +247,7 @@ def setting(arm):
     if arm in STEER:
         ch = json.loads((XL / "chosen.json").read_text())["instruction_steer_prompt"]
         return dict(layer=ch["layer"], prompt_only=True), (ch["layer"], ch["alpha"])
+    arm = arm.removesuffix("_prefill") if arm in BASELINES else arm
     if arm == "recover":
         ch = json.loads((XL / "recover/chosen.json").read_text())
         return dict(recover=dict(alpha=ch["alpha"], restore_norm=ch["restore_norm"])), ("all", ch["alpha"])
@@ -254,16 +262,16 @@ def setting(arm):
 @functools.cache
 def means(arm):
     import torch
-    return torch.load(XL / ("recover/vectors.pt" if arm == "recover" else "vectors.pt"))
+    return torch.load(XL / ("recover/vectors.pt" if arm in ("recover", "recover_prefill") else "vectors.pt"))
 
 
 def vecs(rows):
     """The vector of each row ({id, arm, src, tgt}; one arm), or None for an unsteered arm."""
     arm = rows[0]["arm"]
     kw, (layer, alpha) = setting(arm)
-    if arm == "lape":  # the pair, for the neurons of S and T
+    if arm in ("lape", "lape_prefill"):  # the pair, for the neurons of S and T
         return [(r["src"], r["tgt"]) for r in rows]
-    if arm == "recover":  # [n_layers + 1, d]: r_T - r_S at every hidden state
+    if arm in ("recover", "recover_prefill"):  # [n_layers + 1, d]: r_T - r_S at every hidden state
         return [means(arm)[r["tgt"]] - means(arm)[r["src"]] for r in rows]
     if arm in STEER:  # as ../mgsm_crosslingual
         return [vector(arm, means(arm), layer, alpha, r, r["src"], r["tgt"])[0] for r in rows]
@@ -349,7 +357,7 @@ def run_units(M, names):
     texts = [prompt(arm, r, r["src"], r["tgt"]) for r in rows]
     kw, (layer, alpha) = setting(arm)
     generate.MAX_NEW = FIRST_CAP or MAX_NEW
-    print(",".join(names), "batch", fit(M, texts, 0.5 if arm in ("recover", "lape") else 0.6), flush=True)
+    print(",".join(names), "batch", fit(M, texts, 0.5 if arm in BASELINES else 0.6), flush=True)
     sys_ = [system(arm, r["src"], r["tgt"]) for r in rows]
     # a forced start (PREFILL_ARMS) is part of the answer: of its tokens (n_tokens, the cap) and of the ids a
     # capped response is continued from in stage 2
@@ -374,7 +382,7 @@ def run_chunk(M, name, path, todo):
     rows = [load(GEN / "stage1" / f"{n}.jsonl")[k] for n, k in todo]
     kw = setting(rows[0]["arm"])[0]
     generate.MAX_NEW = MAX_NEW
-    print(name, "batch", fit(M, [r["input"] for r in rows], 0.5 if rows[0]["arm"] in ("recover", "lape") else 0.6), flush=True)
+    print(name, "batch", fit(M, [r["input"] for r in rows], 0.5 if rows[0]["arm"] in BASELINES else 0.6), flush=True)
     res = M.generate([r["input"] for r in rows], vecs=vecs(rows), prefix=[r["ids"] for r in rows],
                      system=[r.get("system") for r in rows], **kw)
     # n_tokens: the stage-1 tokens + the continuation's

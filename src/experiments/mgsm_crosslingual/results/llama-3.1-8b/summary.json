@@ -681,9 +681,10 @@
   "native": 0.6563636363636364,
   "instruction": 0.31090909090909097,
   "instruction_en": 0.450909090909091,
-  "instruction_system": 0.16727272727272727
+  "instruction_system": 0.16727272727272727,
+  "instruction_target": 0.46181818181818185
  },
- "instruction_variant": "instruction_en",
+ "instruction_variant": "instruction_target",
  "test": {
   "en-bn": {
    "source": {
@@ -830,17 +831,17 @@
     },
     "p_holm": 1.3618762410274407e-24
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.77,
-    "accuracy": 0.775,
-    "in_lang": 0.995,
+    "success": 0.805,
+    "accuracy": 0.805,
+    "in_lang": 1.0,
     "english": 0.0,
-    "capped": 0.03,
-    "median_tokens": 565,
-    "gained": 0,
-    "lost": 0,
-    "p": 1.0,
+    "capped": 0.02,
+    "median_tokens": 494,
+    "gained": 25,
+    "lost": 18,
+    "p": 0.3603776529357674,
     "p_holm": 1.0
    }
   },
@@ -989,17 +990,17 @@
     },
     "p_holm": 4.9622384224538964e-14
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.785,
-    "accuracy": 0.79,
-    "in_lang": 0.995,
+    "success": 0.755,
+    "accuracy": 0.77,
+    "in_lang": 0.98,
     "english": 0.0,
-    "capped": 0.01,
-    "median_tokens": 197,
-    "gained": 0,
-    "lost": 0,
-    "p": 1.0,
+    "capped": 0.005,
+    "median_tokens": 210,
+    "gained": 11,
+    "lost": 17,
+    "p": 0.34492845088243484,
     "p_holm": 1.0
    }
   },
@@ -1148,17 +1149,17 @@
     },
     "p_holm": 6.065852598249248e-15
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.775,
-    "accuracy": 0.775,
+    "success": 0.785,
+    "accuracy": 0.785,
     "in_lang": 1.0,
     "english": 0.0,
-    "capped": 0.005,
-    "median_tokens": 204,
-    "gained": 0,
-    "lost": 0,
-    "p": 1.0,
+    "capped": 0.01,
+    "median_tokens": 191,
+    "gained": 17,
+    "lost": 15,
+    "p": 0.860050065908581,
     "p_holm": 1.0
    }
   },
@@ -1307,17 +1308,17 @@
     },
     "p_holm": 1.620571351225557e-24
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.805,
-    "accuracy": 0.805,
-    "in_lang": 0.995,
+    "success": 0.815,
+    "accuracy": 0.82,
+    "in_lang": 0.99,
     "english": 0.0,
     "capped": 0.01,
-    "median_tokens": 207,
-    "gained": 0,
-    "lost": 0,
-    "p": 1.0,
+    "median_tokens": 204,
+    "gained": 14,
+    "lost": 12,
+    "p": 0.8450189828872681,
     "p_holm": 1.0
    }
   },
@@ -1466,17 +1467,17 @@
     },
     "p_holm": 1.8819494171199424e-13
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.805,
-    "accuracy": 0.805,
-    "in_lang": 1.0,
+    "success": 0.765,
+    "accuracy": 0.77,
+    "in_lang": 0.995,
     "english": 0.0,
     "capped": 0.015,
-    "median_tokens": 203,
-    "gained": 0,
-    "lost": 0,
-    "p": 1.0,
+    "median_tokens": 181,
+    "gained": 12,
+    "lost": 20,
+    "p": 0.21532714972272515,
     "p_holm": 1.0
    }
   },
@@ -1625,17 +1626,17 @@
     },
     "p_holm": 2.0750402124752865e-14
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.785,
-    "accuracy": 0.785,
+    "success": 0.76,
+    "accuracy": 0.76,
     "in_lang": 1.0,
     "english": 0.0,
-    "capped": 0.005,
-    "median_tokens": 196,
-    "gained": 0,
-    "lost": 0,
-    "p": 1.0,
+    "capped": 0.035,
+    "median_tokens": 201,
+    "gained": 16,
+    "lost": 21,
+    "p": 0.5113757815852296,
     "p_holm": 1.0
    }
   },
@@ -1774,17 +1775,17 @@
      "p": 3.0109103586376684e-11
     }
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.695,
-    "accuracy": 0.74,
-    "in_lang": 0.945,
+    "success": 0.72,
+    "accuracy": 0.78,
+    "in_lang": 0.925,
     "english": 0.0,
-    "capped": 0.015,
-    "median_tokens": 246,
-    "gained": 0,
-    "lost": 0,
-    "p": 1.0
+    "capped": 0.005,
+    "median_tokens": 222,
+    "gained": 34,
+    "lost": 29,
+    "p": 0.6146550157654618
    }
   },
   "en-te": {
@@ -1932,17 +1933,17 @@
     },
     "p_holm": 3.5436199736106288e-15
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.73,
-    "accuracy": 0.73,
+    "success": 0.755,
+    "accuracy": 0.755,
     "in_lang": 1.0,
     "english": 0.0,
-    "capped": 0.1,
-    "median_tokens": 842,
-    "gained": 0,
-    "lost": 0,
-    "p": 1.0,
+    "capped": 0.075,
+    "median_tokens": 830,
+    "gained": 24,
+    "lost": 19,
+    "p": 0.542384011856484,
     "p_holm": 1.0
    }
   },
@@ -2091,16 +2092,16 @@
     },
     "p_holm": 9.930930492782057e-26
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
     "success": 0.79,
     "accuracy": 0.79,
-    "in_lang": 0.995,
+    "in_lang": 1.0,
     "english": 0.0,
-    "capped": 0.01,
-    "median_tokens": 218,
-    "gained": 0,
-    "lost": 0,
+    "capped": 0.0,
+    "median_tokens": 201,
+    "gained": 15,
+    "lost": 15,
     "p": 1.0,
     "p_holm": 1.0
    }
@@ -2250,16 +2251,16 @@
     },
     "p_holm": 7.86748631632256e-06
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.82,
-    "accuracy": 0.82,
+    "success": 0.815,
+    "accuracy": 0.815,
     "in_lang": 1.0,
     "english": 0.0,
-    "capped": 0.03,
-    "median_tokens": 153,
-    "gained": 0,
-    "lost": 0,
+    "capped": 0.005,
+    "median_tokens": 154,
+    "gained": 13,
+    "lost": 14,
     "p": 1.0,
     "p_holm": 1.0
    }
@@ -2409,7 +2410,7 @@
     },
     "p_holm": 1.0
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
     "success": 0.015,
     "accuracy": 0.665,
@@ -2568,18 +2569,18 @@
     },
     "p_holm": 1.0
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
     "success": 0.525,
-    "accuracy": 0.59,
-    "in_lang": 0.925,
+    "accuracy": 0.625,
+    "in_lang": 0.845,
     "english": 0.0,
-    "capped": 0.015,
-    "median_tokens": 203,
-    "gained": 105,
-    "lost": 1,
-    "p": 2.6377536518327582e-30,
-    "p_holm": 2.3212232136128272e-28
+    "capped": 0.005,
+    "median_tokens": 220,
+    "gained": 104,
+    "lost": 0,
+    "p": 9.860761315262648e-32,
+    "p_holm": 9.269115636346889e-30
    }
   },
   "bn-es": {
@@ -2727,18 +2728,18 @@
     },
     "p_holm": 1.0
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.635,
-    "accuracy": 0.655,
-    "in_lang": 0.975,
+    "success": 0.51,
+    "accuracy": 0.64,
+    "in_lang": 0.8,
     "english": 0.0,
-    "capped": 0.015,
-    "median_tokens": 182,
-    "gained": 123,
+    "capped": 0.005,
+    "median_tokens": 199,
+    "gained": 98,
     "lost": 1,
-    "p": 1.1754943508222875e-35,
-    "p_holm": 1.1637394073140646e-33
+    "p": 3.155443620884047e-28,
+    "p_holm": 2.745235950169121e-26
    }
   },
   "bn-fr": {
@@ -2886,18 +2887,18 @@
     },
     "p_holm": 0.06554412841796875
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.58,
-    "accuracy": 0.63,
-    "in_lang": 0.915,
+    "success": 0.39,
+    "accuracy": 0.67,
+    "in_lang": 0.63,
     "english": 0.0,
-    "capped": 0.005,
-    "median_tokens": 198,
-    "gained": 113,
-    "lost": 0,
-    "p": 1.925929944387236e-34,
-    "p_holm": 1.829633447167874e-32
+    "capped": 0.015,
+    "median_tokens": 260,
+    "gained": 76,
+    "lost": 1,
+    "p": 1.0323214044661785e-21,
+    "p_holm": 8.15533909528281e-20
    }
   },
   "bn-ja": {
@@ -3045,18 +3046,18 @@
     },
     "p_holm": 1.0
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.53,
-    "accuracy": 0.585,
-    "in_lang": 0.92,
+    "success": 0.475,
+    "accuracy": 0.55,
+    "in_lang": 0.845,
     "english": 0.0,
     "capped": 0.045,
-    "median_tokens": 202,
-    "gained": 106,
+    "median_tokens": 189,
+    "gained": 95,
     "lost": 0,
-    "p": 2.465190328815662e-32,
-    "p_holm": 2.2433231992222523e-30
+    "p": 5.048709793414476e-29,
+    "p_holm": 4.543838814073028e-27
    }
   },
   "bn-ru": {
@@ -3194,17 +3195,17 @@
      "p": 1.88079096131566e-37
     }
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.655,
-    "accuracy": 0.66,
-    "in_lang": 0.995,
+    "success": 0.58,
+    "accuracy": 0.585,
+    "in_lang": 0.985,
     "english": 0.0,
-    "capped": 0.015,
-    "median_tokens": 176,
-    "gained": 101,
-    "lost": 6,
-    "p": 2.3652503567112107e-23
+    "capped": 0.02,
+    "median_tokens": 207,
+    "gained": 93,
+    "lost": 13,
+    "p": 4.542762798571598e-16
    }
   },
   "bn-sw": {
@@ -3352,17 +3353,17 @@
     },
     "p_holm": 6.885017482203279e-07
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.37,
+    "success": 0.305,
     "accuracy": 0.545,
-    "in_lang": 0.665,
+    "in_lang": 0.57,
     "english": 0.005,
-    "capped": 0.095,
+    "capped": 0.065,
     "median_tokens": 275,
-    "gained": 38,
-    "lost": 33,
-    "p": 0.6353076420876662,
+    "gained": 27,
+    "lost": 35,
+    "p": 0.3741517124047949,
     "p_holm": 1.0
    }
   },
@@ -3511,18 +3512,18 @@
     },
     "p_holm": 0.005859375
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.56,
-    "accuracy": 0.615,
-    "in_lang": 0.94,
+    "success": 0.26,
+    "accuracy": 0.57,
+    "in_lang": 0.505,
     "english": 0.0,
-    "capped": 0.105,
-    "median_tokens": 718,
-    "gained": 100,
-    "lost": 2,
-    "p": 2.072337598015598e-27,
-    "p_holm": 1.6993168303727904e-25
+    "capped": 0.055,
+    "median_tokens": 481,
+    "gained": 44,
+    "lost": 6,
+    "p": 3.243740565039843e-08,
+    "p_holm": 2.173306178576695e-06
    }
   },
   "bn-th": {
@@ -3670,18 +3671,18 @@
     },
     "p_holm": 1.0
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.315,
-    "accuracy": 0.535,
-    "in_lang": 0.65,
-    "english": 0.005,
-    "capped": 0.03,
-    "median_tokens": 246,
-    "gained": 63,
+    "success": 0.465,
+    "accuracy": 0.6,
+    "in_lang": 0.83,
+    "english": 0.0,
+    "capped": 0.015,
+    "median_tokens": 214,
+    "gained": 93,
     "lost": 0,
-    "p": 2.168404344971009e-19,
-    "p_holm": 1.6696713456276768e-17
+    "p": 2.0194839173657902e-28,
+    "p_holm": 1.7771458472818954e-26
    }
   },
   "bn-zh": {
@@ -3829,18 +3830,18 @@
     },
     "p_holm": 1.0
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.41,
-    "accuracy": 0.535,
-    "in_lang": 0.8,
+    "success": 0.505,
+    "accuracy": 0.51,
+    "in_lang": 0.995,
     "english": 0.0,
-    "capped": 0.04,
-    "median_tokens": 190,
-    "gained": 82,
+    "capped": 0.025,
+    "median_tokens": 151,
+    "gained": 101,
     "lost": 0,
-    "p": 4.1359030627651384e-25,
-    "p_holm": 3.2673634195844593e-23
+    "p": 7.888609052210118e-31,
+    "p_holm": 7.257520328033309e-29
    }
   },
   "de-en": {
@@ -3988,7 +3989,7 @@
     },
     "p_holm": 0.3125
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
     "success": 0.02,
     "accuracy": 0.745,
@@ -4147,18 +4148,18 @@
     },
     "p_holm": 0.0791868559051794
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.665,
-    "accuracy": 0.74,
-    "in_lang": 0.895,
+    "success": 0.655,
+    "accuracy": 0.685,
+    "in_lang": 0.95,
     "english": 0.0,
-    "capped": 0.025,
-    "median_tokens": 500,
-    "gained": 85,
-    "lost": 6,
-    "p": 5.782725134355012e-19,
-    "p_holm": 4.3370438507662593e-17
+    "capped": 0.03,
+    "median_tokens": 444,
+    "gained": 89,
+    "lost": 12,
+    "p": 1.0827214347884686e-15,
+    "p_holm": 7.903866473955821e-14
    }
   },
   "de-es": {
@@ -4306,17 +4307,17 @@
     },
     "p_holm": 4.534210849539793e-33
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.72,
-    "accuracy": 0.75,
-    "in_lang": 0.95,
+    "success": 0.7,
+    "accuracy": 0.73,
+    "in_lang": 0.965,
     "english": 0.0,
     "capped": 0.015,
-    "median_tokens": 188,
-    "gained": 16,
-    "lost": 19,
-    "p": 0.7358788008568808,
+    "median_tokens": 200,
+    "gained": 17,
+    "lost": 24,
+    "p": 0.34888887944907765,
     "p_holm": 1.0
    }
   },
@@ -4465,17 +4466,17 @@
     },
     "p_holm": 1.818342823928226e-38
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.76,
-    "accuracy": 0.765,
-    "in_lang": 0.985,
+    "success": 0.71,
+    "accuracy": 0.725,
+    "in_lang": 0.97,
     "english": 0.0,
-    "capped": 0.0,
-    "median_tokens": 180,
-    "gained": 23,
-    "lost": 12,
-    "p": 0.0895310789346695,
+    "capped": 0.01,
+    "median_tokens": 191,
+    "gained": 18,
+    "lost": 17,
+    "p": 1.0,
     "p_holm": 1.0
    }
   },
@@ -4624,18 +4625,18 @@
     },
     "p_holm": 2.0355183493528407e-10
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
     "success": 0.685,
-    "accuracy": 0.69,
-    "in_lang": 0.98,
+    "accuracy": 0.715,
+    "in_lang": 0.925,
     "english": 0.0,
-    "capped": 0.005,
-    "median_tokens": 182,
+    "capped": 0.01,
+    "median_tokens": 171,
     "gained": 70,
     "lost": 8,
     "p": 1.7449045276511964e-13,
-    "p_holm": 1.2214331693558375e-11
+    "p_holm": 1.2388822146323495e-11
    }
   },
   "de-ru": {
@@ -4783,17 +4784,17 @@
     },
     "p_holm": 1.993309339351087e-31
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.695,
-    "accuracy": 0.7,
-    "in_lang": 0.99,
+    "success": 0.73,
+    "accuracy": 0.73,
+    "in_lang": 0.995,
     "english": 0.0,
-    "capped": 0.01,
-    "median_tokens": 194,
+    "capped": 0.015,
+    "median_tokens": 201,
     "gained": 17,
-    "lost": 18,
-    "p": 1.0,
+    "lost": 11,
+    "p": 0.34492845088243484,
     "p_holm": 1.0
    }
   },
@@ -4942,17 +4943,17 @@
     },
     "p_holm": 3.306593384280528e-14
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.58,
-    "accuracy": 0.65,
-    "in_lang": 0.89,
-    "english": 0.005,
-    "capped": 0.015,
-    "median_tokens": 236,
-    "gained": 26,
-    "lost": 26,
-    "p": 1.0,
+    "success": 0.595,
+    "accuracy": 0.665,
+    "in_lang": 0.915,
+    "english": 0.0,
+    "capped": 0.025,
+    "median_tokens": 239,
+    "gained": 33,
+    "lost": 30,
+    "p": 0.8013064925040662,
     "p_holm": 1.0
    }
   },
@@ -5091,17 +5092,17 @@
      "p": 3.4598728933748426e-23
     }
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.66,
-    "accuracy": 0.665,
-    "in_lang": 0.995,
+    "success": 0.65,
+    "accuracy": 0.66,
+    "in_lang": 0.97,
     "english": 0.0,
-    "capped": 0.13,
-    "median_tokens": 933,
-    "gained": 24,
-    "lost": 18,
-    "p": 0.44079906734259566
+    "capped": 0.08,
+    "median_tokens": 759,
+    "gained": 32,
+    "lost": 28,
+    "p": 0.6988834276200057
    }
   },
   "de-th": {
@@ -5249,18 +5250,18 @@
     },
     "p_holm": 1.0
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.675,
-    "accuracy": 0.69,
-    "in_lang": 0.985,
+    "success": 0.65,
+    "accuracy": 0.675,
+    "in_lang": 0.96,
     "english": 0.0,
-    "capped": 0.015,
-    "median_tokens": 197,
-    "gained": 119,
+    "capped": 0.01,
+    "median_tokens": 209,
+    "gained": 114,
     "lost": 2,
-    "p": 5.553599550572881e-33,
-    "p_holm": 5.10931158652705e-31
+    "p": 1.6339108165695212e-31,
+    "p_holm": 1.5195370594096547e-29
    }
   },
   "de-zh": {
@@ -5408,18 +5409,18 @@
     },
     "p_holm": 2.341471537555859e-23
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.59,
+    "success": 0.68,
     "accuracy": 0.725,
-    "in_lang": 0.805,
+    "in_lang": 0.93,
     "english": 0.0,
-    "capped": 0.01,
-    "median_tokens": 156,
-    "gained": 30,
-    "lost": 18,
-    "p": 0.11140289106101875,
-    "p_holm": 1.0
+    "capped": 0.015,
+    "median_tokens": 161,
+    "gained": 42,
+    "lost": 12,
+    "p": 5.2094472007935266e-05,
+    "p_holm": 0.0030214793764602454
    }
   },
   "es-en": {
@@ -5567,7 +5568,7 @@
     },
     "p_holm": 0.3125
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
     "success": 0.01,
     "accuracy": 0.79,
@@ -5726,17 +5727,17 @@
     },
     "p_holm": 1.4753766652426115e-16
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.7,
-    "accuracy": 0.71,
-    "in_lang": 0.98,
+    "success": 0.585,
+    "accuracy": 0.69,
+    "in_lang": 0.85,
     "english": 0.0,
-    "capped": 0.06,
-    "median_tokens": 519,
-    "gained": 36,
-    "lost": 22,
-    "p": 0.08694889972991099,
+    "capped": 0.03,
+    "median_tokens": 411,
+    "gained": 30,
+    "lost": 39,
+    "p": 0.33555761823401514,
     "p_holm": 1.0
    }
   },
@@ -5875,17 +5876,17 @@
      "p": 1.4803002619863486e-26
     }
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.7,
+    "success": 0.715,
     "accuracy": 0.74,
-    "in_lang": 0.95,
+    "in_lang": 0.97,
     "english": 0.0,
-    "capped": 0.0,
-    "median_tokens": 183,
-    "gained": 37,
-    "lost": 16,
-    "p": 0.005486344876760141
+    "capped": 0.005,
+    "median_tokens": 193,
+    "gained": 46,
+    "lost": 22,
+    "p": 0.004903382516355933
    }
   },
   "es-fr": {
@@ -6033,18 +6034,18 @@
     },
     "p_holm": 9.159550584679844e-21
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.78,
-    "accuracy": 0.815,
-    "in_lang": 0.95,
+    "success": 0.77,
+    "accuracy": 0.775,
+    "in_lang": 0.99,
     "english": 0.0,
-    "capped": 0.0,
-    "median_tokens": 181,
-    "gained": 36,
-    "lost": 8,
-    "p": 2.5448598648836196e-05,
-    "p_holm": 0.0016032617148766803
+    "capped": 0.015,
+    "median_tokens": 189,
+    "gained": 39,
+    "lost": 13,
+    "p": 0.00040954145378258033,
+    "p_holm": 0.02252477995804192
    }
   },
   "es-ja": {
@@ -6192,18 +6193,18 @@
     },
     "p_holm": 1.0
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.725,
-    "accuracy": 0.74,
-    "in_lang": 0.98,
+    "success": 0.705,
+    "accuracy": 0.73,
+    "in_lang": 0.955,
     "english": 0.0,
-    "capped": 0.025,
-    "median_tokens": 188,
-    "gained": 122,
-    "lost": 7,
-    "p": 3.112832046645853e-28,
-    "p_holm": 2.6770355601154336e-26
+    "capped": 0.03,
+    "median_tokens": 163,
+    "gained": 116,
+    "lost": 5,
+    "p": 1.561683673969122e-28,
+    "p_holm": 1.3898984698325186e-26
    }
   },
   "es-ru": {
@@ -6351,17 +6352,17 @@
     },
     "p_holm": 1.0237968310593741e-25
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.74,
-    "accuracy": 0.74,
-    "in_lang": 0.995,
+    "success": 0.7,
+    "accuracy": 0.7,
+    "in_lang": 1.0,
     "english": 0.0,
-    "capped": 0.04,
-    "median_tokens": 181,
-    "gained": 13,
-    "lost": 18,
-    "p": 0.47312965989112854,
+    "capped": 0.035,
+    "median_tokens": 202,
+    "gained": 18,
+    "lost": 31,
+    "p": 0.08543313315739454,
     "p_holm": 1.0
    }
   },
@@ -6510,17 +6511,17 @@
     },
     "p_holm": 2.5347530890263493e-08
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.565,
-    "accuracy": 0.65,
-    "in_lang": 0.89,
-    "english": 0.005,
-    "capped": 0.04,
-    "median_tokens": 242,
-    "gained": 32,
-    "lost": 34,
-    "p": 0.9021585000966993,
+    "success": 0.61,
+    "accuracy": 0.705,
+    "in_lang": 0.885,
+    "english": 0.0,
+    "capped": 0.03,
+    "median_tokens": 255,
+    "gained": 36,
+    "lost": 29,
+    "p": 0.4570207854105899,
     "p_holm": 1.0
    }
   },
@@ -6669,18 +6670,18 @@
     },
     "p_holm": 6.792547773347507e-24
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.685,
-    "accuracy": 0.685,
-    "in_lang": 0.995,
+    "success": 0.475,
+    "accuracy": 0.695,
+    "in_lang": 0.64,
     "english": 0.0,
-    "capped": 0.135,
-    "median_tokens": 874,
-    "gained": 17,
-    "lost": 20,
-    "p": 0.7428293587290682,
-    "p_holm": 1.0
+    "capped": 0.055,
+    "median_tokens": 492,
+    "gained": 15,
+    "lost": 60,
+    "p": 1.5877990745379465e-07,
+    "p_holm": 1.0161914077042858e-05
    }
   },
   "es-th": {
@@ -6828,18 +6829,18 @@
     },
     "p_holm": 0.0012182286081466635
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.455,
-    "accuracy": 0.76,
-    "in_lang": 0.605,
+    "success": 0.66,
+    "accuracy": 0.735,
+    "in_lang": 0.9,
     "english": 0.0,
-    "capped": 0.015,
-    "median_tokens": 190,
-    "gained": 40,
-    "lost": 25,
-    "p": 0.08168153394154005,
-    "p_holm": 1.0
+    "capped": 0.02,
+    "median_tokens": 202,
+    "gained": 67,
+    "lost": 11,
+    "p": 6.11831045524052e-11,
+    "p_holm": 4.160451109563553e-09
    }
   },
   "es-zh": {
@@ -6987,17 +6988,17 @@
     },
     "p_holm": 6.989283199677606e-13
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.715,
-    "accuracy": 0.76,
-    "in_lang": 0.935,
+    "success": 0.75,
+    "accuracy": 0.77,
+    "in_lang": 0.975,
     "english": 0.0,
-    "capped": 0.01,
+    "capped": 0.02,
     "median_tokens": 150,
-    "gained": 18,
-    "lost": 19,
-    "p": 1.0,
+    "gained": 20,
+    "lost": 14,
+    "p": 0.39152830513194203,
     "p_holm": 1.0
    }
   },
@@ -7136,7 +7137,7 @@
      "p": 8.307438982451885e-37
     }
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
     "success": 0.065,
     "accuracy": 0.8,
@@ -7294,17 +7295,17 @@
     },
     "p_holm": 6.99856659505676e-22
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.645,
-    "accuracy": 0.715,
-    "in_lang": 0.93,
+    "success": 0.605,
+    "accuracy": 0.65,
+    "in_lang": 0.92,
     "english": 0.0,
-    "capped": 0.025,
-    "median_tokens": 496,
-    "gained": 30,
-    "lost": 18,
-    "p": 0.11140289106101875,
+    "capped": 0.055,
+    "median_tokens": 397,
+    "gained": 32,
+    "lost": 28,
+    "p": 0.6988834276200057,
     "p_holm": 1.0
    }
   },
@@ -7453,17 +7454,17 @@
     },
     "p_holm": 3.2077665231002087e-19
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.635,
-    "accuracy": 0.75,
-    "in_lang": 0.84,
+    "success": 0.69,
+    "accuracy": 0.72,
+    "in_lang": 0.965,
     "english": 0.0,
-    "capped": 0.0,
-    "median_tokens": 167,
-    "gained": 19,
-    "lost": 20,
-    "p": 1.0,
+    "capped": 0.01,
+    "median_tokens": 188,
+    "gained": 25,
+    "lost": 15,
+    "p": 0.1538599441628321,
     "p_holm": 1.0
    }
   },
@@ -7612,17 +7613,17 @@
     },
     "p_holm": 2.3504245997731295e-27
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.72,
+    "success": 0.74,
     "accuracy": 0.755,
-    "in_lang": 0.96,
+    "in_lang": 0.975,
     "english": 0.0,
-    "capped": 0.005,
-    "median_tokens": 181,
-    "gained": 27,
-    "lost": 17,
-    "p": 0.17417114727072658,
+    "capped": 0.015,
+    "median_tokens": 194,
+    "gained": 25,
+    "lost": 11,
+    "p": 0.028816719655878842,
     "p_holm": 1.0
    }
   },
@@ -7771,18 +7772,18 @@
     },
     "p_holm": 1.0
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.675,
-    "accuracy": 0.68,
-    "in_lang": 0.995,
+    "success": 0.655,
+    "accuracy": 0.695,
+    "in_lang": 0.93,
     "english": 0.0,
-    "capped": 0.025,
-    "median_tokens": 178,
-    "gained": 110,
-    "lost": 5,
-    "p": 7.734682182892879e-27,
-    "p_holm": 6.265092568143232e-25
+    "capped": 0.04,
+    "median_tokens": 174,
+    "gained": 109,
+    "lost": 8,
+    "p": 8.845133711853033e-24,
+    "p_holm": 7.341460980838017e-22
    }
   },
   "fr-ru": {
@@ -7930,17 +7931,17 @@
     },
     "p_holm": 3.8871080588869265e-21
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.73,
-    "accuracy": 0.73,
-    "in_lang": 1.0,
+    "success": 0.67,
+    "accuracy": 0.68,
+    "in_lang": 0.99,
     "english": 0.0,
-    "capped": 0.0,
-    "median_tokens": 185,
-    "gained": 16,
-    "lost": 17,
-    "p": 1.0,
+    "capped": 0.03,
+    "median_tokens": 209,
+    "gained": 15,
+    "lost": 28,
+    "p": 0.0659940344557981,
     "p_holm": 1.0
    }
   },
@@ -8089,17 +8090,17 @@
     },
     "p_holm": 1.8366553187689778e-09
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
     "success": 0.605,
-    "accuracy": 0.67,
-    "in_lang": 0.92,
+    "accuracy": 0.665,
+    "in_lang": 0.915,
     "english": 0.0,
-    "capped": 0.02,
-    "median_tokens": 229,
-    "gained": 31,
-    "lost": 27,
-    "p": 0.6940040940761316,
+    "capped": 0.035,
+    "median_tokens": 242,
+    "gained": 32,
+    "lost": 28,
+    "p": 0.6988834276200057,
     "p_holm": 1.0
    }
   },
@@ -8248,17 +8249,17 @@
     },
     "p_holm": 0.21640067576786665
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.655,
-    "accuracy": 0.66,
-    "in_lang": 0.995,
+    "success": 0.62,
+    "accuracy": 0.64,
+    "in_lang": 0.95,
     "english": 0.0,
-    "capped": 0.08,
-    "median_tokens": 794,
-    "gained": 28,
-    "lost": 21,
-    "p": 0.3916029105474905,
+    "capped": 0.135,
+    "median_tokens": 671,
+    "gained": 26,
+    "lost": 26,
+    "p": 1.0,
     "p_holm": 1.0
    }
   },
@@ -8407,18 +8408,18 @@
     },
     "p_holm": 1.3519974696089243e-09
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.435,
-    "accuracy": 0.72,
-    "in_lang": 0.675,
+    "success": 0.61,
+    "accuracy": 0.68,
+    "in_lang": 0.915,
     "english": 0.0,
-    "capped": 0.015,
-    "median_tokens": 193,
-    "gained": 24,
-    "lost": 36,
-    "p": 0.1550019040032606,
-    "p_holm": 1.0
+    "capped": 0.02,
+    "median_tokens": 217,
+    "gained": 44,
+    "lost": 21,
+    "p": 0.005918433252619309,
+    "p_holm": 0.31367696238882337
    }
   },
   "fr-zh": {
@@ -8566,17 +8567,17 @@
     },
     "p_holm": 5.086894560891007e-15
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.705,
-    "accuracy": 0.74,
-    "in_lang": 0.94,
+    "success": 0.715,
+    "accuracy": 0.725,
+    "in_lang": 0.98,
     "english": 0.0,
-    "capped": 0.01,
-    "median_tokens": 147,
-    "gained": 24,
-    "lost": 17,
-    "p": 0.34888887944907765,
+    "capped": 0.02,
+    "median_tokens": 160,
+    "gained": 23,
+    "lost": 14,
+    "p": 0.18774155899882317,
     "p_holm": 1.0
    }
   },
@@ -8725,7 +8726,7 @@
     },
     "p_holm": 1.0
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
     "success": 0.005,
     "accuracy": 0.665,
@@ -8884,18 +8885,18 @@
     },
     "p_holm": 5.123123933256966e-16
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.62,
-    "accuracy": 0.62,
-    "in_lang": 1.0,
+    "success": 0.24,
+    "accuracy": 0.635,
+    "in_lang": 0.355,
     "english": 0.0,
-    "capped": 0.05,
-    "median_tokens": 500,
-    "gained": 54,
-    "lost": 20,
-    "p": 9.612986582365393e-05,
-    "p_holm": 0.0057677919494192355
+    "capped": 0.03,
+    "median_tokens": 219,
+    "gained": 11,
+    "lost": 53,
+    "p": 1.0058579844832594e-07,
+    "p_holm": 6.638662697589512e-06
    }
   },
   "ja-de": {
@@ -9043,18 +9044,18 @@
     },
     "p_holm": 6.623594938932192e-08
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.56,
-    "accuracy": 0.6,
-    "in_lang": 0.93,
+    "success": 0.585,
+    "accuracy": 0.61,
+    "in_lang": 0.96,
     "english": 0.0,
-    "capped": 0.01,
-    "median_tokens": 173,
-    "gained": 40,
+    "capped": 0.0,
+    "median_tokens": 180,
+    "gained": 45,
     "lost": 14,
-    "p": 0.0005354355028570623,
-    "p_holm": 0.030519823662852552
+    "p": 6.530630444913366e-05,
+    "p_holm": 0.0037224593536006184
    }
   },
   "ja-es": {
@@ -9202,17 +9203,17 @@
     },
     "p_holm": 5.064848815196618e-09
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.59,
-    "accuracy": 0.655,
-    "in_lang": 0.9,
+    "success": 0.615,
+    "accuracy": 0.66,
+    "in_lang": 0.935,
     "english": 0.0,
-    "capped": 0.03,
-    "median_tokens": 182,
+    "capped": 0.015,
+    "median_tokens": 185,
     "gained": 25,
-    "lost": 22,
-    "p": 0.7708669945730264,
+    "lost": 17,
+    "p": 0.27995623852893914,
     "p_holm": 1.0
    }
   },
@@ -9361,18 +9362,18 @@
     },
     "p_holm": 1.0
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.635,
-    "accuracy": 0.665,
-    "in_lang": 0.95,
+    "success": 0.68,
+    "accuracy": 0.7,
+    "in_lang": 0.98,
     "english": 0.0,
-    "capped": 0.025,
-    "median_tokens": 180,
-    "gained": 80,
-    "lost": 8,
-    "p": 4.601761192576427e-16,
-    "p_holm": 3.313268058655027e-14
+    "capped": 0.015,
+    "median_tokens": 188,
+    "gained": 90,
+    "lost": 9,
+    "p": 6.053134256946273e-18,
+    "p_holm": 4.539850692709705e-16
    }
   },
   "ja-ru": {
@@ -9520,18 +9521,18 @@
     },
     "p_holm": 4.09124978532422e-14
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.65,
-    "accuracy": 0.655,
-    "in_lang": 0.99,
+    "success": 0.66,
+    "accuracy": 0.66,
+    "in_lang": 1.0,
     "english": 0.0,
-    "capped": 0.025,
-    "median_tokens": 182,
-    "gained": 42,
-    "lost": 16,
-    "p": 0.0008617822405421263,
-    "p_holm": 0.048259805470359074
+    "capped": 0.015,
+    "median_tokens": 190,
+    "gained": 41,
+    "lost": 13,
+    "p": 0.00017512673440589488,
+    "p_holm": 0.009807097126730113
    }
   },
   "ja-sw": {
@@ -9679,18 +9680,18 @@
     },
     "p_holm": 1.0
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.54,
-    "accuracy": 0.57,
-    "in_lang": 0.955,
+    "success": 0.45,
+    "accuracy": 0.49,
+    "in_lang": 0.89,
     "english": 0.0,
-    "capped": 0.065,
-    "median_tokens": 226,
-    "gained": 51,
-    "lost": 18,
-    "p": 8.768662462846019e-05,
-    "p_holm": 0.005348884102336072
+    "capped": 0.11,
+    "median_tokens": 230,
+    "gained": 41,
+    "lost": 26,
+    "p": 0.08643723427347086,
+    "p_holm": 1.0
    }
   },
   "ja-te": {
@@ -9838,18 +9839,18 @@
     },
     "p_holm": 4.401191634447257e-09
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.595,
-    "accuracy": 0.595,
-    "in_lang": 1.0,
+    "success": 0.35,
+    "accuracy": 0.665,
+    "in_lang": 0.485,
     "english": 0.0,
-    "capped": 0.11,
-    "median_tokens": 842,
-    "gained": 26,
-    "lost": 18,
-    "p": 0.2912152365458951,
-    "p_holm": 1.0
+    "capped": 0.035,
+    "median_tokens": 335,
+    "gained": 14,
+    "lost": 55,
+    "p": 6.921916920059638e-07,
+    "p_holm": 4.222369321236379e-05
    }
   },
   "ja-th": {
@@ -9997,18 +9998,18 @@
     },
     "p_holm": 0.3125
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.285,
-    "accuracy": 0.615,
-    "in_lang": 0.5,
+    "success": 0.025,
+    "accuracy": 0.66,
+    "in_lang": 0.06,
     "english": 0.0,
-    "capped": 0.04,
-    "median_tokens": 180,
-    "gained": 34,
-    "lost": 9,
-    "p": 0.00017015517460094998,
-    "p_holm": 0.009869000126855099
+    "capped": 0.01,
+    "median_tokens": 174,
+    "gained": 1,
+    "lost": 28,
+    "p": 1.1175870895385742e-07,
+    "p_holm": 7.264316082000732e-06
    }
   },
   "ja-zh": {
@@ -10146,17 +10147,17 @@
      "p": 1.0925138536090406e-32
     }
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.495,
-    "accuracy": 0.64,
-    "in_lang": 0.805,
+    "success": 0.61,
+    "accuracy": 0.625,
+    "in_lang": 0.965,
     "english": 0.0,
-    "capped": 0.01,
-    "median_tokens": 155,
-    "gained": 54,
-    "lost": 19,
-    "p": 5.0622659111780655e-05
+    "capped": 0.035,
+    "median_tokens": 142,
+    "gained": 73,
+    "lost": 15,
+    "p": 2.559492715287498e-10
    }
   },
   "ru-en": {
@@ -10304,7 +10305,7 @@
     },
     "p_holm": 1.0
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
     "success": 0.0,
     "accuracy": 0.73,
@@ -10463,17 +10464,17 @@
     },
     "p_holm": 3.6545396793598744e-12
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.68,
-    "accuracy": 0.685,
-    "in_lang": 0.99,
+    "success": 0.515,
+    "accuracy": 0.735,
+    "in_lang": 0.68,
     "english": 0.0,
-    "capped": 0.06,
-    "median_tokens": 527,
-    "gained": 37,
-    "lost": 21,
-    "p": 0.04794032407166697,
+    "capped": 0.015,
+    "median_tokens": 378,
+    "gained": 26,
+    "lost": 43,
+    "p": 0.053289363816513634,
     "p_holm": 1.0
    }
   },
@@ -10622,18 +10623,18 @@
     },
     "p_holm": 1.0
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.705,
-    "accuracy": 0.725,
-    "in_lang": 0.955,
+    "success": 0.605,
+    "accuracy": 0.685,
+    "in_lang": 0.895,
     "english": 0.0,
-    "capped": 0.015,
-    "median_tokens": 186,
-    "gained": 108,
+    "capped": 0.01,
+    "median_tokens": 195,
+    "gained": 88,
     "lost": 5,
-    "p": 2.8319615385298505e-26,
-    "p_holm": 2.2655692308238804e-24
+    "p": 1.1112241759254372e-20,
+    "p_holm": 8.445303737033322e-19
    }
   },
   "ru-es": {
@@ -10771,17 +10772,17 @@
      "p": 1.786418468110741e-28
     }
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.575,
-    "accuracy": 0.71,
-    "in_lang": 0.83,
+    "success": 0.615,
+    "accuracy": 0.725,
+    "in_lang": 0.865,
     "english": 0.0,
-    "capped": 0.01,
-    "median_tokens": 199,
-    "gained": 19,
-    "lost": 34,
-    "p": 0.053438810537711046
+    "capped": 0.035,
+    "median_tokens": 196,
+    "gained": 25,
+    "lost": 32,
+    "p": 0.42704285650325524
    }
   },
   "ru-fr": {
@@ -10929,18 +10930,18 @@
     },
     "p_holm": 1.0
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.71,
+    "success": 0.65,
     "accuracy": 0.74,
-    "in_lang": 0.96,
+    "in_lang": 0.865,
     "english": 0.0,
     "capped": 0.015,
-    "median_tokens": 196,
-    "gained": 78,
-    "lost": 7,
-    "p": 2.7959374761947534e-16,
-    "p_holm": 2.04103435762217e-14
+    "median_tokens": 197,
+    "gained": 70,
+    "lost": 11,
+    "p": 1.1828221854912696e-11,
+    "p_holm": 8.16147307988976e-10
    }
   },
   "ru-ja": {
@@ -11088,18 +11089,18 @@
     },
     "p_holm": 1.0
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.69,
-    "accuracy": 0.71,
-    "in_lang": 0.975,
+    "success": 0.7,
+    "accuracy": 0.7,
+    "in_lang": 0.995,
     "english": 0.0,
     "capped": 0.015,
-    "median_tokens": 171,
-    "gained": 120,
+    "median_tokens": 183,
+    "gained": 122,
     "lost": 1,
-    "p": 9.178259891220421e-35,
-    "p_holm": 8.902912094483808e-33
+    "p": 2.3321807920314184e-35,
+    "p_holm": 2.28553717619079e-33
    }
   },
   "ru-sw": {
@@ -11247,17 +11248,17 @@
     },
     "p_holm": 0.00015580790829767356
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.655,
-    "accuracy": 0.66,
-    "in_lang": 0.975,
-    "english": 0.005,
-    "capped": 0.02,
-    "median_tokens": 237,
-    "gained": 25,
-    "lost": 21,
-    "p": 0.6587380770236564,
+    "success": 0.58,
+    "accuracy": 0.615,
+    "in_lang": 0.955,
+    "english": 0.0,
+    "capped": 0.045,
+    "median_tokens": 250,
+    "gained": 31,
+    "lost": 42,
+    "p": 0.24164472314075197,
     "p_holm": 1.0
    }
   },
@@ -11406,17 +11407,17 @@
     },
     "p_holm": 1.2779546664580391e-28
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.62,
-    "accuracy": 0.62,
-    "in_lang": 1.0,
+    "success": 0.535,
+    "accuracy": 0.605,
+    "in_lang": 0.865,
     "english": 0.0,
-    "capped": 0.14,
-    "median_tokens": 880,
-    "gained": 24,
-    "lost": 19,
-    "p": 0.542384011856484,
+    "capped": 0.11,
+    "median_tokens": 644,
+    "gained": 22,
+    "lost": 34,
+    "p": 0.14089542359848076,
     "p_holm": 1.0
    }
   },
@@ -11565,18 +11566,18 @@
     },
     "p_holm": 1.1569542728500715e-10
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.58,
-    "accuracy": 0.67,
-    "in_lang": 0.83,
+    "success": 0.44,
+    "accuracy": 0.665,
+    "in_lang": 0.67,
     "english": 0.0,
     "capped": 0.04,
-    "median_tokens": 182,
-    "gained": 56,
-    "lost": 18,
-    "p": 1.1091146210557397e-05,
-    "p_holm": 0.0007098333574756734
+    "median_tokens": 190,
+    "gained": 37,
+    "lost": 27,
+    "p": 0.2604354765766535,
+    "p_holm": 1.0
    }
   },
   "ru-zh": {
@@ -11724,18 +11725,18 @@
     },
     "p_holm": 3.945641692039974e-18
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.485,
-    "accuracy": 0.75,
-    "in_lang": 0.635,
+    "success": 0.675,
+    "accuracy": 0.745,
+    "in_lang": 0.88,
     "english": 0.0,
-    "capped": 0.005,
-    "median_tokens": 164,
-    "gained": 25,
-    "lost": 28,
-    "p": 0.7838463022094988,
-    "p_holm": 1.0
+    "capped": 0.02,
+    "median_tokens": 163,
+    "gained": 49,
+    "lost": 14,
+    "p": 1.112302300044902e-05,
+    "p_holm": 0.0006562583570264922
    }
   },
   "sw-en": {
@@ -11883,7 +11884,7 @@
     },
     "p_holm": 1.0
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
     "success": 0.0,
     "accuracy": 0.65,
@@ -12042,14 +12043,14 @@
     },
     "p_holm": 1.0
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
     "success": 0.01,
-    "accuracy": 0.62,
-    "in_lang": 0.02,
+    "accuracy": 0.675,
+    "in_lang": 0.01,
     "english": 0.0,
-    "capped": 0.015,
-    "median_tokens": 214,
+    "capped": 0.01,
+    "median_tokens": 223,
     "gained": 2,
     "lost": 0,
     "p": 0.5,
@@ -12201,18 +12202,18 @@
     },
     "p_holm": 1.0
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.17,
-    "accuracy": 0.625,
-    "in_lang": 0.23,
+    "success": 0.265,
+    "accuracy": 0.675,
+    "in_lang": 0.365,
     "english": 0.0,
-    "capped": 0.01,
-    "median_tokens": 220,
-    "gained": 33,
+    "capped": 0.02,
+    "median_tokens": 236,
+    "gained": 52,
     "lost": 1,
-    "p": 4.0745362639427185e-09,
-    "p_holm": 2.7299392968416214e-07
+    "p": 1.199040866595169e-14,
+    "p_holm": 8.633094239485217e-13
    }
   },
   "sw-es": {
@@ -12360,18 +12361,18 @@
     },
     "p_holm": 1.0
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.455,
-    "accuracy": 0.68,
-    "in_lang": 0.615,
+    "success": 0.365,
+    "accuracy": 0.595,
+    "in_lang": 0.555,
     "english": 0.0,
-    "capped": 0.015,
-    "median_tokens": 197,
-    "gained": 91,
+    "capped": 0.01,
+    "median_tokens": 218,
+    "gained": 73,
     "lost": 0,
-    "p": 8.077935669463161e-28,
-    "p_holm": 6.704686605654424e-26
+    "p": 2.117582368135751e-22,
+    "p_holm": 1.7152417181899582e-20
    }
   },
   "sw-fr": {
@@ -12519,18 +12520,18 @@
     },
     "p_holm": 1.0
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.39,
-    "accuracy": 0.63,
-    "in_lang": 0.585,
+    "success": 0.525,
+    "accuracy": 0.645,
+    "in_lang": 0.75,
     "english": 0.0,
-    "capped": 0.005,
-    "median_tokens": 190,
-    "gained": 78,
+    "capped": 0.015,
+    "median_tokens": 216,
+    "gained": 105,
     "lost": 0,
-    "p": 6.617444900424222e-24,
-    "p_holm": 5.161607022330893e-22
+    "p": 4.930380657631324e-32,
+    "p_holm": 4.733165431326071e-30
    }
   },
   "sw-ja": {
@@ -12668,17 +12669,17 @@
      "p": 9.62964972193618e-35
     }
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.055,
-    "accuracy": 0.64,
-    "in_lang": 0.105,
+    "success": 0.12,
+    "accuracy": 0.635,
+    "in_lang": 0.185,
     "english": 0.0,
-    "capped": 0.015,
-    "median_tokens": 193,
-    "gained": 11,
+    "capped": 0.045,
+    "median_tokens": 174,
+    "gained": 24,
     "lost": 0,
-    "p": 0.0009765625
+    "p": 1.1920928955078125e-07
    }
   },
   "sw-ru": {
@@ -12826,18 +12827,18 @@
     },
     "p_holm": 1.0
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.565,
-    "accuracy": 0.645,
-    "in_lang": 0.885,
+    "success": 0.43,
+    "accuracy": 0.6,
+    "in_lang": 0.735,
     "english": 0.0,
-    "capped": 0.03,
-    "median_tokens": 194,
-    "gained": 113,
+    "capped": 0.015,
+    "median_tokens": 203,
+    "gained": 86,
     "lost": 0,
-    "p": 1.925929944387236e-34,
-    "p_holm": 1.829633447167874e-32
+    "p": 2.5849394142282115e-26,
+    "p_holm": 2.1971985020939798e-24
    }
   },
   "sw-te": {
@@ -12985,18 +12986,18 @@
     },
     "p_holm": 1.0
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.03,
-    "accuracy": 0.615,
-    "in_lang": 0.06,
+    "success": 0.11,
+    "accuracy": 0.59,
+    "in_lang": 0.215,
     "english": 0.0,
-    "capped": 0.035,
-    "median_tokens": 196,
-    "gained": 6,
+    "capped": 0.025,
+    "median_tokens": 248,
+    "gained": 22,
     "lost": 0,
-    "p": 0.03125,
-    "p_holm": 1.0
+    "p": 4.76837158203125e-07,
+    "p_holm": 2.956390380859375e-05
    }
   },
   "sw-th": {
@@ -13144,18 +13145,18 @@
     },
     "p_holm": 1.0
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.135,
-    "accuracy": 0.66,
-    "in_lang": 0.235,
+    "success": 0.4,
+    "accuracy": 0.545,
+    "in_lang": 0.76,
     "english": 0.0,
-    "capped": 0.005,
-    "median_tokens": 211,
-    "gained": 27,
+    "capped": 0.04,
+    "median_tokens": 215,
+    "gained": 80,
     "lost": 0,
-    "p": 1.4901161193847656e-08,
-    "p_holm": 9.834766387939453e-07
+    "p": 1.6543612251060553e-24,
+    "p_holm": 1.3896634290890865e-22
    }
   },
   "sw-zh": {
@@ -13303,18 +13304,18 @@
     },
     "p_holm": 1.0
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.24,
-    "accuracy": 0.595,
-    "in_lang": 0.455,
+    "success": 0.445,
+    "accuracy": 0.57,
+    "in_lang": 0.81,
     "english": 0.0,
-    "capped": 0.025,
-    "median_tokens": 178,
-    "gained": 48,
+    "capped": 0.04,
+    "median_tokens": 164,
+    "gained": 89,
     "lost": 0,
-    "p": 7.105427357601002e-15,
-    "p_holm": 5.044853423896711e-13
+    "p": 3.2311742677852644e-27,
+    "p_holm": 2.7788098702953273e-25
    }
   },
   "te-en": {
@@ -13462,7 +13463,7 @@
     },
     "p_holm": 1.0
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
     "success": 0.31,
     "accuracy": 0.63,
@@ -13621,18 +13622,18 @@
     },
     "p_holm": 0.5625
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.365,
-    "accuracy": 0.58,
-    "in_lang": 0.66,
+    "success": 0.01,
+    "accuracy": 0.59,
+    "in_lang": 0.03,
     "english": 0.0,
-    "capped": 0.065,
-    "median_tokens": 531,
-    "gained": 67,
-    "lost": 1,
-    "p": 4.675621868843738e-19,
-    "p_holm": 3.553472620321241e-17
+    "capped": 0.035,
+    "median_tokens": 676,
+    "gained": 2,
+    "lost": 7,
+    "p": 0.1796875,
+    "p_holm": 1.0
    }
   },
   "te-de": {
@@ -13780,18 +13781,18 @@
     },
     "p_holm": 1.0
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.575,
+    "success": 0.34,
     "accuracy": 0.625,
-    "in_lang": 0.92,
+    "in_lang": 0.54,
     "english": 0.0,
-    "capped": 0.005,
-    "median_tokens": 206,
-    "gained": 115,
+    "capped": 0.04,
+    "median_tokens": 334,
+    "gained": 68,
     "lost": 0,
-    "p": 4.81482486096809e-35,
-    "p_holm": 4.718528363748728e-33
+    "p": 6.776263578034403e-21,
+    "p_holm": 5.21772295508649e-19
    }
   },
   "te-es": {
@@ -13939,18 +13940,18 @@
     },
     "p_holm": 6.623594938932192e-08
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.59,
-    "accuracy": 0.605,
-    "in_lang": 0.965,
+    "success": 0.35,
+    "accuracy": 0.58,
+    "in_lang": 0.61,
     "english": 0.0,
-    "capped": 0.01,
-    "median_tokens": 192,
-    "gained": 56,
-    "lost": 16,
-    "p": 2.397319809534421e-06,
-    "p_holm": 0.00015582578761973737
+    "capped": 0.03,
+    "median_tokens": 287,
+    "gained": 28,
+    "lost": 36,
+    "p": 0.38173279479333766,
+    "p_holm": 1.0
    }
   },
   "te-fr": {
@@ -14098,18 +14099,18 @@
     },
     "p_holm": 1.0
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.62,
-    "accuracy": 0.64,
-    "in_lang": 0.94,
+    "success": 0.42,
+    "accuracy": 0.62,
+    "in_lang": 0.705,
     "english": 0.0,
-    "capped": 0.02,
-    "median_tokens": 191,
-    "gained": 117,
-    "lost": 1,
-    "p": 7.162051980690033e-34,
-    "p_holm": 6.660708342041731e-32
+    "capped": 0.03,
+    "median_tokens": 242,
+    "gained": 78,
+    "lost": 2,
+    "p": 5.3617847305687254e-21,
+    "p_holm": 4.182192089843606e-19
    }
   },
   "te-ja": {
@@ -14257,18 +14258,18 @@
     },
     "p_holm": 1.0
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.46,
-    "accuracy": 0.48,
-    "in_lang": 0.955,
+    "success": 0.5,
+    "accuracy": 0.51,
+    "in_lang": 0.96,
     "english": 0.005,
-    "capped": 0.09,
-    "median_tokens": 198,
-    "gained": 92,
+    "capped": 0.095,
+    "median_tokens": 160,
+    "gained": 100,
     "lost": 0,
-    "p": 4.0389678347315804e-28,
-    "p_holm": 3.3927329811745276e-26
+    "p": 1.5777218104420236e-30,
+    "p_holm": 1.4357268475022415e-28
    }
   },
   "te-ru": {
@@ -14416,18 +14417,18 @@
     },
     "p_holm": 1.0
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.585,
-    "accuracy": 0.605,
-    "in_lang": 0.975,
+    "success": 0.575,
+    "accuracy": 0.61,
+    "in_lang": 0.965,
     "english": 0.0,
-    "capped": 0.015,
-    "median_tokens": 202,
-    "gained": 114,
+    "capped": 0.04,
+    "median_tokens": 208,
+    "gained": 112,
     "lost": 0,
-    "p": 9.62964972193618e-35,
-    "p_holm": 9.244463733058732e-33
+    "p": 3.851859888774472e-34,
+    "p_holm": 3.7363040921112376e-32
    }
   },
   "te-sw": {
@@ -14575,18 +14576,18 @@
     },
     "p_holm": 1.0
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.31,
-    "accuracy": 0.455,
-    "in_lang": 0.77,
-    "english": 0.01,
-    "capped": 0.085,
-    "median_tokens": 262,
-    "gained": 56,
-    "lost": 5,
-    "p": 5.645556938604912e-12,
-    "p_holm": 3.8954342876373893e-10
+    "success": 0.325,
+    "accuracy": 0.445,
+    "in_lang": 0.79,
+    "english": 0.005,
+    "capped": 0.09,
+    "median_tokens": 230,
+    "gained": 60,
+    "lost": 6,
+    "p": 2.72580319860688e-12,
+    "p_holm": 1.9080622390248159e-10
    }
   },
   "te-th": {
@@ -14724,17 +14725,17 @@
      "p": 1.232595164407831e-32
     }
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.36,
-    "accuracy": 0.515,
-    "in_lang": 0.725,
-    "english": 0.01,
-    "capped": 0.02,
-    "median_tokens": 222,
-    "gained": 69,
-    "lost": 1,
-    "p": 1.2027867851011065e-19
+    "success": 0.445,
+    "accuracy": 0.54,
+    "in_lang": 0.86,
+    "english": 0.0,
+    "capped": 0.05,
+    "median_tokens": 213,
+    "gained": 87,
+    "lost": 2,
+    "p": 1.2944084116747769e-23
    }
   },
   "te-zh": {
@@ -14882,18 +14883,18 @@
     },
     "p_holm": 1.0
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.51,
-    "accuracy": 0.6,
-    "in_lang": 0.88,
+    "success": 0.525,
+    "accuracy": 0.53,
+    "in_lang": 0.985,
     "english": 0.005,
     "capped": 0.04,
-    "median_tokens": 166,
-    "gained": 102,
+    "median_tokens": 146,
+    "gained": 105,
     "lost": 0,
-    "p": 3.944304526105059e-31,
-    "p_holm": 3.5104310282335025e-29
+    "p": 4.930380657631324e-32,
+    "p_holm": 4.733165431326071e-30
    }
   },
   "th-en": {
@@ -15041,7 +15042,7 @@
     },
     "p_holm": 0.0043108463287353516
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
     "success": 0.0,
     "accuracy": 0.705,
@@ -15190,17 +15191,17 @@
      "p": 5.384961754264932e-28
     }
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.5,
-    "accuracy": 0.63,
-    "in_lang": 0.81,
+    "success": 0.045,
+    "accuracy": 0.69,
+    "in_lang": 0.08,
     "english": 0.0,
-    "capped": 0.065,
-    "median_tokens": 428,
-    "gained": 83,
-    "lost": 5,
-    "p": 2.6897131479179897e-19
+    "capped": 0.015,
+    "median_tokens": 205,
+    "gained": 7,
+    "lost": 20,
+    "p": 0.0191572904586792
    }
   },
   "th-de": {
@@ -15348,18 +15349,18 @@
     },
     "p_holm": 1.3504177331924438e-08
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.075,
-    "accuracy": 0.71,
-    "in_lang": 0.12,
+    "success": 0.025,
+    "accuracy": 0.715,
+    "in_lang": 0.035,
     "english": 0.0,
-    "capped": 0.025,
-    "median_tokens": 204,
-    "gained": 15,
+    "capped": 0.02,
+    "median_tokens": 218,
+    "gained": 5,
     "lost": 0,
-    "p": 6.103515625e-05,
-    "p_holm": 0.0037841796875
+    "p": 0.0625,
+    "p_holm": 1.0
    }
   },
   "th-es": {
@@ -15507,18 +15508,18 @@
     },
     "p_holm": 6.318092346191406e-06
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.055,
-    "accuracy": 0.745,
-    "in_lang": 0.075,
+    "success": 0.03,
+    "accuracy": 0.71,
+    "in_lang": 0.04,
     "english": 0.0,
-    "capped": 0.015,
-    "median_tokens": 202,
-    "gained": 11,
+    "capped": 0.01,
+    "median_tokens": 216,
+    "gained": 6,
     "lost": 0,
-    "p": 0.0009765625,
-    "p_holm": 0.0537109375
+    "p": 0.03125,
+    "p_holm": 1.0
    }
   },
   "th-fr": {
@@ -15666,18 +15667,18 @@
     },
     "p_holm": 1.096345236817342e-15
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.07,
-    "accuracy": 0.715,
-    "in_lang": 0.1,
+    "success": 0.015,
+    "accuracy": 0.67,
+    "in_lang": 0.015,
     "english": 0.0,
-    "capped": 0.01,
-    "median_tokens": 203,
-    "gained": 14,
+    "capped": 0.015,
+    "median_tokens": 209,
+    "gained": 3,
     "lost": 0,
-    "p": 0.0001220703125,
-    "p_holm": 0.0072021484375
+    "p": 0.25,
+    "p_holm": 1.0
    }
   },
   "th-ja": {
@@ -15825,18 +15826,18 @@
     },
     "p_holm": 0.011474609375
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.49,
-    "accuracy": 0.66,
-    "in_lang": 0.76,
+    "success": 0.6,
+    "accuracy": 0.64,
+    "in_lang": 0.95,
     "english": 0.0,
-    "capped": 0.045,
-    "median_tokens": 177,
-    "gained": 98,
+    "capped": 0.05,
+    "median_tokens": 166,
+    "gained": 120,
     "lost": 0,
-    "p": 6.310887241768095e-30,
-    "p_holm": 5.490471900338242e-28
+    "p": 1.504632769052528e-36,
+    "p_holm": 1.4895864413620027e-34
    }
   },
   "th-ru": {
@@ -15984,18 +15985,18 @@
     },
     "p_holm": 0.03778418432921171
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.58,
-    "accuracy": 0.69,
-    "in_lang": 0.855,
+    "success": 0.48,
+    "accuracy": 0.705,
+    "in_lang": 0.725,
     "english": 0.0,
     "capped": 0.02,
-    "median_tokens": 186,
-    "gained": 111,
+    "median_tokens": 202,
+    "gained": 91,
     "lost": 4,
-    "p": 3.4507445333269977e-28,
-    "p_holm": 2.933132853327948e-26
+    "p": 1.6794639150698915e-22,
+    "p_holm": 1.377160410357311e-20
    }
   },
   "th-sw": {
@@ -16143,17 +16144,17 @@
     },
     "p_holm": 1.0
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.28,
-    "accuracy": 0.58,
-    "in_lang": 0.535,
+    "success": 0.26,
+    "accuracy": 0.605,
+    "in_lang": 0.465,
     "english": 0.005,
-    "capped": 0.115,
-    "median_tokens": 247,
-    "gained": 35,
-    "lost": 21,
-    "p": 0.08142681460950621,
+    "capped": 0.085,
+    "median_tokens": 233,
+    "gained": 37,
+    "lost": 27,
+    "p": 0.2604354765766535,
     "p_holm": 1.0
    }
   },
@@ -16302,18 +16303,18 @@
     },
     "p_holm": 1.0
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.57,
-    "accuracy": 0.595,
-    "in_lang": 0.97,
+    "success": 0.05,
+    "accuracy": 0.73,
+    "in_lang": 0.085,
     "english": 0.0,
-    "capped": 0.165,
-    "median_tokens": 774,
-    "gained": 109,
-    "lost": 1,
-    "p": 1.7102257906158654e-31,
-    "p_holm": 1.539203211554279e-29
+    "capped": 0.025,
+    "median_tokens": 208,
+    "gained": 9,
+    "lost": 5,
+    "p": 0.4239501953125,
+    "p_holm": 1.0
    }
   },
   "th-zh": {
@@ -16461,18 +16462,18 @@
     },
     "p_holm": 0.059342721942812204
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.28,
-    "accuracy": 0.715,
-    "in_lang": 0.435,
+    "success": 0.45,
+    "accuracy": 0.69,
+    "in_lang": 0.67,
     "english": 0.0,
-    "capped": 0.05,
+    "capped": 0.02,
     "median_tokens": 167,
-    "gained": 54,
-    "lost": 6,
-    "p": 9.722961671898567e-11,
-    "p_holm": 6.611613936891025e-09
+    "gained": 85,
+    "lost": 3,
+    "p": 7.344652981131973e-22,
+    "p_holm": 5.875722384905578e-20
    }
   },
   "zh-en": {
@@ -16620,7 +16621,7 @@
     },
     "p_holm": 0.5414320230484009
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
     "success": 0.01,
     "accuracy": 0.765,
@@ -16631,7 +16632,7 @@
     "gained": 0,
     "lost": 9,
     "p": 0.00390625,
-    "p_holm": 0.20703125
+    "p_holm": 0.2109375
    }
   },
   "zh-bn": {
@@ -16779,17 +16780,17 @@
     },
     "p_holm": 3.699046583541002e-14
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.675,
-    "accuracy": 0.68,
-    "in_lang": 0.995,
+    "success": 0.555,
+    "accuracy": 0.645,
+    "in_lang": 0.85,
     "english": 0.0,
-    "capped": 0.04,
-    "median_tokens": 594,
-    "gained": 27,
-    "lost": 13,
-    "p": 0.03847730828420026,
+    "capped": 0.03,
+    "median_tokens": 436,
+    "gained": 25,
+    "lost": 35,
+    "p": 0.2450608330229457,
     "p_holm": 1.0
    }
   },
@@ -16938,17 +16939,17 @@
     },
     "p_holm": 6.334360926662215e-15
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.685,
-    "accuracy": 0.695,
-    "in_lang": 0.985,
+    "success": 0.67,
+    "accuracy": 0.67,
+    "in_lang": 0.99,
     "english": 0.0,
-    "capped": 0.005,
-    "median_tokens": 180,
-    "gained": 20,
-    "lost": 15,
-    "p": 0.49955983320251107,
+    "capped": 0.01,
+    "median_tokens": 191,
+    "gained": 19,
+    "lost": 17,
+    "p": 0.8679394004284404,
     "p_holm": 1.0
    }
   },
@@ -17097,17 +17098,17 @@
     },
     "p_holm": 0.2646879275082221
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.745,
-    "accuracy": 0.75,
-    "in_lang": 0.995,
+    "success": 0.705,
+    "accuracy": 0.705,
+    "in_lang": 1.0,
     "english": 0.0,
-    "capped": 0.03,
-    "median_tokens": 184,
-    "gained": 26,
-    "lost": 18,
-    "p": 0.2912152365458951,
+    "capped": 0.005,
+    "median_tokens": 195,
+    "gained": 19,
+    "lost": 19,
+    "p": 1.0,
     "p_holm": 1.0
    }
   },
@@ -17246,17 +17247,17 @@
      "p": 1.7877527700122907e-16
     }
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.73,
-    "accuracy": 0.735,
+    "success": 0.665,
+    "accuracy": 0.665,
     "in_lang": 0.995,
     "english": 0.0,
-    "capped": 0.01,
-    "median_tokens": 187,
-    "gained": 27,
-    "lost": 10,
-    "p": 0.007632078602910042
+    "capped": 0.02,
+    "median_tokens": 189,
+    "gained": 21,
+    "lost": 17,
+    "p": 0.6271025701571489
    }
   },
   "zh-ja": {
@@ -17404,18 +17405,18 @@
     },
     "p_holm": 6.252258912691755e-18
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.575,
-    "accuracy": 0.675,
-    "in_lang": 0.865,
+    "success": 0.665,
+    "accuracy": 0.68,
+    "in_lang": 0.98,
     "english": 0.0,
-    "capped": 0.025,
-    "median_tokens": 174,
-    "gained": 37,
+    "capped": 0.035,
+    "median_tokens": 165,
+    "gained": 55,
     "lost": 15,
-    "p": 0.003185253447776759,
-    "p_holm": 0.172003686179945
+    "p": 1.652519847797991e-06,
+    "p_holm": 9.915119086787946e-05
    }
   },
   "zh-ru": {
@@ -17563,17 +17564,17 @@
     },
     "p_holm": 6.252258912691755e-18
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.695,
-    "accuracy": 0.695,
+    "success": 0.69,
+    "accuracy": 0.69,
     "in_lang": 1.0,
     "english": 0.0,
-    "capped": 0.02,
-    "median_tokens": 190,
+    "capped": 0.015,
+    "median_tokens": 207,
     "gained": 19,
-    "lost": 20,
-    "p": 1.0,
+    "lost": 21,
+    "p": 0.8746293123804207,
     "p_holm": 1.0
    }
   },
@@ -17722,17 +17723,17 @@
     },
     "p_holm": 1.0
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.53,
-    "accuracy": 0.575,
-    "in_lang": 0.92,
+    "success": 0.585,
+    "accuracy": 0.615,
+    "in_lang": 0.935,
     "english": 0.0,
-    "capped": 0.065,
-    "median_tokens": 224,
-    "gained": 29,
-    "lost": 36,
-    "p": 0.4570207854105899,
+    "capped": 0.05,
+    "median_tokens": 245,
+    "gained": 36,
+    "lost": 32,
+    "p": 0.7163007601543369,
     "p_holm": 1.0
    }
   },
@@ -17881,18 +17882,18 @@
     },
     "p_holm": 1.4156179178913871e-12
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.64,
-    "accuracy": 0.64,
-    "in_lang": 1.0,
+    "success": 0.34,
+    "accuracy": 0.66,
+    "in_lang": 0.525,
     "english": 0.0,
-    "capped": 0.16,
-    "median_tokens": 915,
-    "gained": 28,
-    "lost": 12,
-    "p": 0.01658900337497471,
-    "p_holm": 0.8460391721237102
+    "capped": 0.075,
+    "median_tokens": 343,
+    "gained": 15,
+    "lost": 59,
+    "p": 2.553422007441105e-07,
+    "p_holm": 1.608655864687896e-05
    }
   },
   "zh-th": {
@@ -18040,18 +18041,18 @@
     },
     "p_holm": 4.9622384224538964e-14
    },
-   "instruction_en": {
+   "instruction_target": {
     "n": 200,
-    "success": 0.395,
-    "accuracy": 0.68,
-    "in_lang": 0.63,
+    "success": 0.445,
+    "accuracy": 0.69,
+    "in_lang": 0.685,
     "english": 0.0,
-    "capped": 0.03,
-    "median_tokens": 158,
-    "gained": 30,
-    "lost": 56,
-    "p": 0.006673923142224867,
-    "p_holm": 0.3470440033956931
+    "capped": 0.04,
+    "median_tokens": 165,
+    "gained": 29,
+    "lost": 45,
+    "p": 0.08050685743008212,
+    "p_holm": 1.0
    }
   }
  },
@@ -18136,14 +18137,14 @@
     48
    ]
   },
-  "instruction_en": {
+  "instruction_target": {
    "p": [
-    50,
-    3
+    43,
+    7
    ],
    "p_holm": [
-    44,
-    0
+    40,
+    5
    ]
   }
  },
@@ -18241,12 +18242,12 @@
     "english": 0.056818181818181816,
     "capped": 0.042727272727272725
    },
-   "instruction_en": {
-    "success": 0.4990909090909091,
-    "accuracy": 0.6795454545454545,
-    "in_lang": 0.7495454545454545,
-    "english": 0.00909090909090909,
-    "capped": 0.02681818181818182
+   "instruction_target": {
+    "success": 0.4754545454545454,
+    "accuracy": 0.6768181818181818,
+    "in_lang": 0.7172727272727273,
+    "english": 0.00818181818181818,
+    "capped": 0.02863636363636364
    }
   },
   "held_out": {
@@ -18320,12 +18321,12 @@
     "english": 0.06747474747474748,
     "capped": 0.04939393939393938
    },
-   "instruction_en": {
-    "success": 0.5136363636363637,
-    "accuracy": 0.6777272727272726,
-    "in_lang": 0.7611111111111112,
-    "english": 0.006363636363636364,
-    "capped": 0.03353535353535352
+   "instruction_target": {
+    "success": 0.48368686868686867,
+    "accuracy": 0.6725252525252524,
+    "in_lang": 0.7183333333333336,
+    "english": 0.0061111111111111106,
+    "capped": 0.029393939393939385
    }
   },
   "all": {
@@ -18399,12 +18400,12 @@
     "english": 0.0664090909090909,
     "capped": 0.04872727272727272
    },
-   "instruction_en": {
-    "success": 0.5121818181818182,
-    "accuracy": 0.6779090909090907,
-    "in_lang": 0.7599545454545453,
-    "english": 0.006636363636363637,
-    "capped": 0.03286363636363635
+   "instruction_target": {
+    "success": 0.48286363636363633,
+    "accuracy": 0.6729545454545454,
+    "in_lang": 0.718227272727273,
+    "english": 0.006318181818181819,
+    "capped": 0.02931818181818181
    }
   }
  },
@@ -18420,7 +18421,7 @@
    "instruction_en_steer_prompt": 0.7738888888888888,
    "instruction_steer_prompt_random": 0.7822222222222223,
    "instruction_steer_prompt_wrong": 0.3961111111111111,
-   "instruction_en": 0.785
+   "instruction_target": 0.7827777777777778
   },
   "bn": {
    "source": 0.645,
@@ -18433,7 +18434,7 @@
    "instruction_en_steer_prompt": 0.5805555555555557,
    "instruction_steer_prompt_random": 0.03666666666666667,
    "instruction_steer_prompt_wrong": 0.032777777777777774,
-   "instruction_en": 0.4377777777777778
+   "instruction_target": 0.38333333333333336
   },
   "de": {
    "source": 0.7750000000000001,
@@ -18446,7 +18447,7 @@
    "instruction_en_steer_prompt": 0.6844444444444444,
    "instruction_steer_prompt_random": 0.4222222222222223,
    "instruction_steer_prompt_wrong": 0.10333333333333333,
-   "instruction_en": 0.5988888888888888
+   "instruction_target": 0.6027777777777777
   },
   "es": {
    "source": 0.83,
@@ -18459,7 +18460,7 @@
    "instruction_en_steer_prompt": 0.7122222222222222,
    "instruction_steer_prompt_random": 0.47611111111111115,
    "instruction_steer_prompt_wrong": 0.19666666666666666,
-   "instruction_en": 0.5972222222222222
+   "instruction_target": 0.585
   },
   "fr": {
    "source": 0.75,
@@ -18472,7 +18473,7 @@
    "instruction_en_steer_prompt": 0.6755555555555556,
    "instruction_steer_prompt_random": 0.5305555555555554,
    "instruction_steer_prompt_wrong": 0.22499999999999998,
-   "instruction_en": 0.645
+   "instruction_target": 0.6566666666666667
   },
   "ja": {
    "source": 0.62,
@@ -18485,7 +18486,7 @@
    "instruction_en_steer_prompt": 0.6183333333333333,
    "instruction_steer_prompt_random": 0.35000000000000003,
    "instruction_steer_prompt_wrong": 0.19000000000000003,
-   "instruction_en": 0.4977777777777778
+   "instruction_target": 0.40111111111111114
   },
   "ru": {
    "source": 0.77,
@@ -18498,7 +18499,7 @@
    "instruction_en_steer_prompt": 0.7038888888888889,
    "instruction_steer_prompt_random": 0.33,
    "instruction_steer_prompt_wrong": 0.165,
-   "instruction_en": 0.5694444444444444
+   "instruction_target": 0.5222222222222223
   },
   "sw": {
    "source": 0.6349999999999999,
@@ -18511,7 +18512,7 @@
    "instruction_en_steer_prompt": 0.6038888888888889,
    "instruction_steer_prompt_random": 0.0011111111111111111,
    "instruction_steer_prompt_wrong": 0.005,
-   "instruction_en": 0.22166666666666665
+   "instruction_target": 0.2833333333333333
   },
   "te": {
    "source": 0.65,
@@ -18524,7 +18525,7 @@
    "instruction_en_steer_prompt": 0.5377777777777778,
    "instruction_steer_prompt_random": 0.03777777777777778,
    "instruction_steer_prompt_wrong": 0.036111111111111115,
-   "instruction_en": 0.48055555555555557
+   "instruction_target": 0.37277777777777776
   },
   "th": {
    "source": 0.73,
@@ -18537,7 +18538,7 @@
    "instruction_en_steer_prompt": 0.6605555555555555,
    "instruction_steer_prompt_random": 0.03944444444444445,
    "instruction_steer_prompt_wrong": 0.1433333333333333,
-   "instruction_en": 0.2666666666666667
+   "instruction_target": 0.2122222222222222
   },
   "zh": {
    "source": 0.755,
@@ -18550,7 +18551,7 @@
    "instruction_en_steer_prompt": 0.6366666666666667,
    "instruction_steer_prompt_random": 0.5322222222222223,
    "instruction_steer_prompt_wrong": 0.28833333333333333,
-   "instruction_en": 0.5499999999999999
+   "instruction_target": 0.5183333333333333
   }
  },
  "by_target": {
@@ -18565,7 +18566,7 @@
    "instruction_en_steer_prompt": 0.6844444444444444,
    "instruction_steer_prompt_random": 0.012222222222222225,
    "instruction_steer_prompt_wrong": 0.045000000000000005,
-   "instruction_en": 0.04111111111111111
+   "instruction_target": 0.04111111111111111
   },
   "bn": {
    "source": 0.7311111111111112,
@@ -18578,7 +18579,7 @@
    "instruction_en_steer_prompt": 0.6194444444444444,
    "instruction_steer_prompt_random": 0.3966666666666666,
    "instruction_steer_prompt_wrong": 0.14388888888888887,
-   "instruction_en": 0.57
+   "instruction_target": 0.4422222222222222
   },
   "de": {
    "source": 0.7055555555555556,
@@ -18591,7 +18592,7 @@
    "instruction_en_steer_prompt": 0.6633333333333334,
    "instruction_steer_prompt_random": 0.3055555555555556,
    "instruction_steer_prompt_wrong": 0.16055555555555553,
-   "instruction_en": 0.5238888888888888
+   "instruction_target": 0.4955555555555555
   },
   "es": {
    "source": 0.706111111111111,
@@ -18604,7 +18605,7 @@
    "instruction_en_steer_prompt": 0.6994444444444444,
    "instruction_steer_prompt_random": 0.4033333333333333,
    "instruction_steer_prompt_wrong": 0.2111111111111111,
-   "instruction_en": 0.5872222222222221
+   "instruction_target": 0.5333333333333333
   },
   "fr": {
    "source": 0.7166666666666668,
@@ -18617,7 +18618,7 @@
    "instruction_en_steer_prompt": 0.706111111111111,
    "instruction_steer_prompt_random": 0.30722222222222223,
    "instruction_steer_prompt_wrong": 0.1722222222222222,
-   "instruction_en": 0.5944444444444444
+   "instruction_target": 0.5527777777777778
   },
   "ja": {
    "source": 0.7444444444444445,
@@ -18630,7 +18631,7 @@
    "instruction_en_steer_prompt": 0.6544444444444444,
    "instruction_steer_prompt_random": 0.20055555555555557,
    "instruction_steer_prompt_wrong": 0.10777777777777778,
-   "instruction_en": 0.6261111111111111
+   "instruction_target": 0.6388888888888888
   },
   "ru": {
    "source": 0.7266666666666667,
@@ -18643,7 +18644,7 @@
    "instruction_en_steer_prompt": 0.6883333333333334,
    "instruction_steer_prompt_random": 0.46722222222222215,
    "instruction_steer_prompt_wrong": 0.18055555555555555,
-   "instruction_en": 0.6694444444444444
+   "instruction_target": 0.6327777777777778
   },
   "sw": {
    "source": 0.7250000000000001,
@@ -18656,7 +18657,7 @@
    "instruction_en_steer_prompt": 0.5283333333333333,
    "instruction_steer_prompt_random": 0.405,
    "instruction_steer_prompt_wrong": 0.2777777777777778,
-   "instruction_en": 0.4927777777777778
+   "instruction_target": 0.4794444444444445
   },
   "te": {
    "source": 0.7255555555555556,
@@ -18669,7 +18670,7 @@
    "instruction_en_steer_prompt": 0.61,
    "instruction_steer_prompt_random": 0.3844444444444444,
    "instruction_steer_prompt_wrong": 0.1877777777777778,
-   "instruction_en": 0.565
+   "instruction_target": 0.38833333333333336
   },
   "th": {
    "source": 0.7305555555555556,
@@ -18682,7 +18683,7 @@
    "instruction_en_steer_prompt": 0.6672222222222222,
    "instruction_steer_prompt_random": 0.31,
    "instruction_steer_prompt_wrong": 0.12666666666666668,
-   "instruction_en": 0.4516666666666666
+   "instruction_target": 0.49833333333333335
   },
   "zh": {
    "source": 0.7311111111111112,
@@ -18695,7 +18696,7 @@
    "instruction_en_steer_prompt": 0.6666666666666666,
    "instruction_steer_prompt_random": 0.34611111111111115,
    "instruction_steer_prompt_wrong": 0.1683333333333333,
-   "instruction_en": 0.5283333333333333
+   "instruction_target": 0.6177777777777779
   }
  }
 }
