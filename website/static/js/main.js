@@ -98,8 +98,11 @@ const METHODS = [ // the methods of the pair card and the pair map: key in pairs
   ["i", "Instruction only", "--instr"], ["r", "ReCoVeR", "--recover"], ["l", "LAPE", "--lape"],
   ["p", "Instruction + POLS", "--pols"], ["n", "Question asked in T (upper bound)", "--native"]];
 
+// the order of the languages on the page: English and Spanish first, then the rest
+const ORDER = langs => ["en", "es", ...langs.filter(L => L !== "en" && L !== "es")];
+
 function demo(D, P) {
-  const langs = D.langs;
+  const langs = ORDER(D.langs);
   const state = { item: 0, src: null, tgt: null };
   document.querySelectorAll("[data-model]").forEach(e => (e.textContent = D.model));
   const failing = item => Object.keys(D.items[item].pairs).filter(p => {
@@ -238,7 +241,7 @@ function interp(stops, v) {
   return `rgb(${stops[stops.length - 1][1].join(",")})`;
 }
 function pairMap(D, P) {
-  const langs = D.langs, svg = $("#heat"), models = Object.keys(P.models);
+  const langs = ORDER(D.langs), svg = $("#heat"), models = Object.keys(P.models);
   const state = { model: models[0], method: "p", mode: "abs" };
   const name = k => METHODS.find(m => m[0] === k)[1].replace(" (upper bound)", "");
   segmented($('[data-models="pairs"]'), models.map(m => [m, m]), state.model, m => { state.model = m; draw(); });
@@ -450,7 +453,8 @@ function lens(LE) {
 // ---------- start ----------
 $("#copyBib").onclick = () => navigator.clipboard.writeText($("#bib").textContent).then(() => ($("#copyBib").textContent = "Copied"));
 heroField();
-const get = f => fetch(`static/data/${f}.json`).then(r => r.json());
+const VERSION = "__VERSION__"; // replaced by the commit on deploy, so that a new deploy is never served from a cache
+const get = f => fetch(`static/data/${f}.json?v=${VERSION}`).then(r => r.json());
 Promise.all(["demo", "pairs", "tradeoff", "lens", "table1"].map(get)).then(([D, P, TR, LE, T1]) => {
   demo(D, P);
   table1(T1);

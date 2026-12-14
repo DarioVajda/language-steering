@@ -23,6 +23,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Stamp the commit into the asset links, so that browsers fetch each deploy afresh
+        run: sed -i "s/__VERSION__/${GITHUB_SHA::8}/g" website/index.html website/static/js/main.js
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
