@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>POLS: Steering the Output Language of LLMs without Sacrificing Reasoning</title>
+  <meta name="description" content="Prompt-Only Language Steering (POLS): make an LLM answer in the requested language while it keeps its reasoning. Interactive results on MGSM and MMLU-ProX across four models and 110 language pairs.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='none' stroke='%233987e5' stroke-width='4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%233987e5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="static/css/style.css">
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">POLS</a>
+    <a href="#demo">Demo</a>
+    <a href="#method">Method</a>
+    <a href="#results">Results</a>
+    <a href="#pairs">Pairs</a>
+    <a href="#strength">Strength</a>
+    <a href="#lens">Logit lens</a>
+    <a href="https://github.com/DarioVajda/language-steering">Code</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="wrap">
+    <h1>Steering the Output Language of LLMs <em>without Sacrificing Reasoning</em></h1>
+    <div class="authors"><strong>Dario Vajda</strong> · University of Cambridge</div>
+    <div class="buttons">
+      <a class="btn primary" href="#demo">Try the demo</a>
+      <a class="btn" href="https://github.com/DarioVajda/language-steering">Code</a>
+      <a class="btn" href="#cite">BibTeX</a>
+    </div>
+    <p class="tldr">Ask an LLM a question in one language and request the answer in another, and it often answers in the
+      question's language. Steering fixes the language but costs reasoning. <strong>Prompt-Only Language Steering
+      (POLS)</strong> adds a language vector at one layer, to the prompt only, and gets both: the right language and
+      the right answer.</p>
+  </div>
+</header>
+
+<section id="demo">
+  <div class="wrap">
+    <div class="eyebrow">Interactive demo</div>
+    <h2>Take the wheel</h2>
+    <p class="lead">Pick the language of the question, then turn the wheel to choose the language the answer should be
+      in. Both answers below are real, stored outputs of <span data-model></span> on an MGSM test question: the
+      instruction alone, and the same prompt with POLS.</p>
+    <div class="controls">
+      <div class="control"><span class="lbl">Question</span><div class="seg" id="itemSel"></div></div>
+      <div class="control"><span class="lbl">Asked in</span><div class="seg" id="srcSel"></div></div>
+    </div>
+    <div class="demo">
+      <div class="wheel-box">
+        <svg id="wheel" viewBox="-170 -170 340 340" role="slider" tabindex="0" aria-label="Target language"
+             aria-valuetext=""></svg>
+        <div class="wheel-caption" id="wheelCaption"></div>
+      </div>
+      <div>
+        <div class="prompt-card">
+          <div class="tag">Prompt</div>
+          <div class="q" id="prompt"></div>
+        </div>
+        <div class="answers">
+          <article class="answer" id="ansI">
+            <header><span class="swatch" style="background:var(--instr)"></span><span class="name">Instruction</span>
+              <span class="badge" data-lang></span><span class="badge" data-correct></span></header>
+            <div class="body" aria-live="polite"></div>
+            <footer>Final answer: <b data-pred></b></footer>
+          </article>
+          <article class="answer" id="ansP">
+            <header><span class="swatch" style="background:var(--pols)"></span><span class="name">Instruction + POLS</span>
+              <span class="badge" data-lang></span><span class="badge" data-correct></span></header>
+            <div class="body" aria-live="polite"></div>
+            <footer>Final answer: <b data-pred></b></footer>
+          </article>
+        </div>
+        <div class="pairstats" id="pairStats"></div>
+        <p class="note">The answers are greedy decodes from the paper's runs, judged as in the paper: the language by
+          fastText, the number by our parser (long answers are cut here for space). The four questions are those on
+          which the instruction most often answers in the wrong language, so they show the failure; the bars give the
+          success rate of this language pair over all 200 test questions.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="method">
+  <div class="wrap">
+    <div class="eyebrow">Method</div>
+    <h2>One vector, one layer, the prompt only</h2>
+    <p class="lead">The prompt is the question in language S followed by <em>“Answer in T.”</em>, written in S. POLS
+      adds a language vector to the residual stream of one middle layer, at the prompt tokens only; the generated
+      tokens are left alone, so the model reasons as it would without steering.</p>
+    <div class="figure"><img src="static/images/main_figure.png" alt="POLS on a Spanish question with the answer wanted in English: the language vector is added at one layer on the prompt tokens only, and the model answers in English and correctly."></div>
+    <div class="steps">
+      <div class="step"><div class="n">STEP 1</div><h4>Language means</h4>
+        <p>Run the model on parallel FLORES-200 sentences and average the hidden state at layer ℓ over all tokens:
+          <span class="math">μ<sub>L</sub></span> for every language L. Three sentences are enough.</p></div>
+      <div class="step"><div class="n">STEP 2</div><h4>Language vector</h4>
+        <p>The direction from S to T is the difference of the means,
+          <span class="math">v = α (μ<sub>T</sub> − μ<sub>S</sub>)</span>, with α = 1 for every model.</p></div>
+      <div class="step"><div class="n">STEP 3</div><h4>Steer the prompt</h4>
+        <p>Add <span class="math">v</span> to layer ℓ at every prompt token, then decode as usual. One addition during
+          the prompt pass: no slowdown at all while generating.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="results">
+  <div class="wrap">
+    <div class="eyebrow">Results</div>
+    <h2>The right language without the reasoning tax</h2>
+    <p class="lead">Success (%): an answer counts only if it is correct <em>and</em> in the requested language. Mean over
+      the 99 held-out language pairs for MGSM and MMLU-ProX (STEM; HSS: humanities and social sciences), and over six
+      target languages for the Language Confusion Benchmark (LCB), which checks only the language. Best in bold,
+      second underlined. With prefill, the answer starts with “Let’s think step by step.” in T.</p>
+    <div class="table-wrap"><table class="results" id="table1"></table></div>
+  </div>
+</section>
+
+<section id="pairs">
+  <div class="wrap">
+    <div class="eyebrow">Every language pair</div>
+    <h2>Where the instruction fails, and what steering recovers</h2>
+    <p class="lead">Test success for each of the 110 ordered pairs of the 11 MGSM languages. Rows are the question's
+      language, columns the requested one. The instruction fails most for low-resource targets and distant scripts;
+      POLS lifts almost every failing pair towards the native question, the ceiling.</p>
+    <div class="controls">
+      <div class="control"><span class="lbl">Model</span><div class="seg" data-models="pairs"></div></div>
+      <div class="control"><span class="lbl">Show</span><div class="seg" id="pairMode"></div></div>
+    </div>
+    <div class="chart-card"><svg class="chart" id="heat" viewBox="0 0 760 520"></svg>
+      <details class="data"><summary>Data table</summary><div id="heatTable"></div></details></div>
+  </div>
+</section>
+
+<section id="strength">
+  <div class="wrap">
+    <div class="eyebrow">Steering strength</div>
+    <h2>Turn it up: where steering starts to cost reasoning</h2>
+    <p class="lead">ReCoVeR steers every layer at every token, generated ones included. Pushed harder, it puts more
+      answers in T until the reasoning breaks: success peaks, then falls to zero. POLS steers the prompt only: around its
+      chosen strength α = 1, its accuracy stays within about two points of the instruction's, and it degrades gradually
+      beyond. Dev means over the 11 tuning pairs; each method's chosen strength is marked.</p>
+    <div class="controls">
+      <div class="control"><span class="lbl">Model</span><div class="seg" data-models="strength"></div></div>
+      <div class="control"><span class="lbl">Measure</span><div class="seg" id="metricSel"></div></div>
+    </div>
+    <div class="chart-card">
+      <div class="legend"><span><i style="background:var(--recover)"></i>ReCoVeR</span><span><i style="background:var(--pols)"></i>POLS</span><span><i style="background:var(--instr)"></i>Instruction (no steering)</span></div>
+      <div class="chart-row"><svg class="chart" id="tradeR" viewBox="0 0 520 330"></svg><svg class="chart" id="tradeP" viewBox="0 0 520 330"></svg></div>
+      <details class="data"><summary>Data table</summary><div id="tradeTable"></div></details>
+    </div>
+  </div>
+</section>
+
+<section id="lens">
+  <div class="wrap">
+    <div class="eyebrow">Inside the model</div>
+    <h2>The language is decided in the last layers</h2>
+    <p class="lead">The logit lens reads the residual stream at the last prompt position through the output head, layer
+      by layer: how likely is the first answer token to start an answer in T, in S or in English? In Llama-3.1-8B and
+      Qwen3-8B the instruction alone leans towards T in the middle layers, but S takes over in the last two. With POLS,
+      T's lead instead grows through the final layers, as it does for the native question. In Qwen3-32B and Gemma,
+      where the instruction mostly works, POLS widens a lead T already has. Press play to move through the layers.</p>
+    <div class="controls">
+      <div class="control"><span class="lbl">Model</span><div class="seg" data-models="lens"></div></div>
+      <div class="control"><span class="lbl">First token in</span><div class="seg" id="lensSel"></div></div>
+    </div>
+    <div class="chart-card">
+      <div class="legend"><span><i style="background:var(--instr)"></i>Instruction</span><span><i style="background:var(--pols)"></i>Instruction + POLS</span><span id="lensNative"><i class="dash"></i>Native question (in T; Llama only)</span></div>
+      <svg class="chart" id="lensChart" viewBox="0 0 1000 380"></svg>
+      <div class="scrub"><button id="play" aria-label="Play">▶</button><input type="range" id="layer" min="0" max="31" value="31" aria-label="Layer"><span class="readout" id="layerOut"></span></div>
+      <details class="data"><summary>Data table</summary><div id="lensTable"></div></details>
+    </div>
+  </div>
+</section>
+
+<section id="cite">
+  <div class="wrap">
+    <div class="eyebrow">Citation</div>
+    <h2>BibTeX</h2>
+    <pre class="bib"><button class="copy" id="copyBib">Copy</button><code id="bib">@misc{vajda2026steering,
+  title={Steering the Output Language of {LLMs} without Sacrificing Reasoning Capabilities},
+  author={Dario Vajda},
+  year={2026},
+  url={https://github.com/DarioVajda/language-steering},
+}</code></pre>
+  </div>
+</section>
+
+<footer class="site"><div class="wrap">Code, results and this page: <a href="https://github.com/DarioVajda/language-steering">github.com/DarioVajda/language-steering</a> (MIT). The model answers shown are outputs of the released models; FLORES-200, MGSM, MMLU-ProX and LCB keep their own licenses.</div></footer>
+
+<div class="tooltip" id="tip" role="tooltip"></div>
+<script src="static/js/main.js"></script>
+</body>
+</html>
