@@ -52,3 +52,6 @@ src/experiments/mmlu_prox/results/llama-3.1-8b/pilot_8192.json
 
 # Paper: its own repo (github.com/DarioVajda/MLLP-Project, synced with Overleaf)
 /paper/
+
+# LLM-judge validation: per-item samples and judgements (regenerable); results/summary.json and parser_routes.json are kept
+src/experiments/validation/results/*.jsonl
