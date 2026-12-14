@@ -111,7 +111,7 @@ function demo(D, P) {
     const x = D.items[item].pairs[p];
     return !x.i[2] && x.p[2] && x.p[3];
   });
-  [state.src, state.tgt] = ["es", "en"]; // the default: the paper figure's example
+  [state.src, state.tgt] = ["bn", "es"]; // the default: a pair where POLS beats both baselines, and #1 shows the fix
 
   function chips(container, isTarget) {
     container.innerHTML = "";
