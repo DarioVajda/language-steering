@@ -1,57 +1,18 @@
 .venv/
 __pycache__/
-data/raw_data/*/.cache/
-data/hidden_states/
+*.egg-info/
 logs/
-src/experiments/word_level_analysis/states/
 
-# regenerable data (src/data/download.py, preprocess.py; src/icl/vectors.py)
-data/raw_data/*
-!data/raw_data/manifest.json
-data/processed_data/*.jsonl
-data/language_vectors/
-src/experiments/word_level_analysis/results/alignments_*.json
-src/experiments/*/scratch/
+# raw data: python -m pols.data
+/data/
 
-# per-item predictions and val shards; summary.json and tuning.json are kept
-src/icl/results/**/test_predictions.jsonl
-src/icl/results/**/val*.jsonl
+# per-item generations, steering vectors and claim files (regenerable, tens of GB); the summaries in results/ are kept
+experiments/*/results/*/generations/
+experiments/mmlu_prox/results/*/*_items.json
+experiments/lape/results/*/activations/
+experiments/lape/results/*/masks/
+experiments/lape/results/*/claims/
+experiments/validation/results/*.jsonl
 
-# output-language experiment: per-item generations (regenerable); results/summary.json is kept
-src/experiments/output_language/results/generations/
-
-# language-confusion experiment: per-item generations (regenerable); results/<model>/summary*.json are kept
-src/experiments/language_confusion/results/*/generations/
-
-# MGSM steering experiment: per-item generations, vectors, claims (regenerable); results/summary.json is kept
-src/experiments/mgsm_steering/results/generations/
-
-# cross-lingual MGSM experiment: per-item generations, vectors, claims (regenerable); results/*.json are kept
-src/experiments/mgsm_crosslingual/results/*/generations/
-
-# LAPE neurons: the recordings, masks and claims (regenerable); results/<model>/neurons.json is kept
-src/experiments/lape/results/*/activations/
-src/experiments/lape/results/*/masks/
-src/experiments/lape/results/*/claims/
-
-# Related-work notes (local only)
-/LITERATURE.md
-/docs/related_work/
-
-# MMLU-ProX experiment: per-item generations and claims, and the per-question scores of tests.py (regenerable);
-# the other results/<model>/*.json are kept
-src/experiments/mmlu_prox/results/*/generations/
-src/experiments/mmlu_prox/results/*/*_items.json
-# superseded MMLU-ProX results (not reported): the free-form runs of Gemma-3-12B and Qwen3-32B (rerun boxed) and
-# Llama-3.1-8B's early pilots of the token cap and the two-stage decoding, on the tuning pairs
-src/experiments/mmlu_prox/results/gemma3-12b/pilot_4096_from2048_all.json
-src/experiments/mmlu_prox/results/qwen3-32b/pilot_4096_from2048_all.json
-src/experiments/mmlu_prox/results/llama-3.1-8b/pilot.json
-src/experiments/mmlu_prox/results/llama-3.1-8b/pilot_*_first*.json
-src/experiments/mmlu_prox/results/llama-3.1-8b/pilot_8192.json
-
-# Paper: its own repo (github.com/DarioVajda/MLLP-Project, synced with Overleaf)
+# the paper's LaTeX source (a separate repository); the paper_*.py scripts write its tables into paper/figures/
 /paper/
-
-# LLM-judge validation: per-item samples and judgements (regenerable); results/summary.json and parser_routes.json are kept
-src/experiments/validation/results/*.jsonl
