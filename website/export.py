@@ -86,14 +86,17 @@ def tradeoff():
 
 
 def lens():
-    """Logit lens at the last prompt position, held-out pairs: mean log-probability of the first tokens of T, of S
-    and of English, per layer, with its 95% interval."""
+    """Logit lens at the last prompt position: the typical probability (exp of the mean log) of a first answer token
+    in T, in S and in English, per layer, with its 95% interval, over the held-out pairs where the instruction fails
+    (success < 0.10, the paper's figure) and over all held-out pairs."""
     out = {}
     for m, name in MODELS.items():
-        d = json.loads((MGSM / m / "logit_lens_top5.json").read_text())["arms"]
-        out[name] = {a: {k: [[round(x, 2) for x in v] for v in d[arm]["held_out"][k]] for k in ("T", "S", "E")}
-                     for a, arm in (("instruction", "instruction"), ("pols", "instruction_steer_prompt"),
-                                    ("native", "native")) if arm in d}  # the native reference: Llama only
+        d = json.loads((MGSM / m / "logit_lens_top5.json").read_text())
+        out[name] = {"n_pairs": {g: d["n_pairs"][g] for g in ("failing", "held_out")}}
+        for g in ("failing", "held_out"):
+            out[name][g] = {a: {k: [[round(x, 3) for x in v] for v in d["arms"][arm][g][k]] for k in ("T", "S", "E")}
+                            for a, arm in (("instruction", "instruction"), ("pols", "instruction_steer_prompt"),
+                                           ("native", "native")) if arm in d["arms"]}  # the native reference: Llama only
     return out
 
 

@@ -161,18 +161,20 @@
     <div class="eyebrow">Inside the model</div>
     <h2>The language is decided in the last layers</h2>
     <p class="lead">The logit lens reads the residual stream at the last prompt position through the output head, layer
-      by layer: how likely is the first answer token to start an answer in T, in S, or in English? Pick a method to
-      see how the model settles on a language. In Llama-3.1-8B and Qwen3-8B, the instruction alone leans towards T
-      in the middle layers, but S takes over in the last two. With POLS, T pulls ahead through the final layers, as
-      it does when the question is asked in T. In Qwen3-32B and Gemma, where the instruction mostly works, POLS widens
-      a lead T already has. Press play to move through the layers.</p>
+      by layer: how likely is the first answer token to start an answer in T, in S, or in English? On the pairs where
+      the instruction fails, nothing favours either language until the last few layers, where S wins under the
+      instruction alone. With POLS, which adds its vector at a middle layer, the decision is still made in those same
+      final layers, but now T wins, as it does when the question is asked in T. The pattern is the same in all four
+      models. Press play to move through the layers.</p>
     <div class="controls">
       <div class="control"><span class="lbl">Model</span><div class="seg" data-models="lens"></div></div>
       <div class="control"><span class="lbl">Method</span><div class="seg" id="lensMethod"></div></div>
+      <div class="control"><span class="lbl">Pairs</span><div class="seg" id="lensGroup"></div></div>
     </div>
     <div class="chart-card">
       <div class="legend"><span><i style="background:var(--lens-t)"></i>First token in T (requested)</span><span><i style="background:var(--lens-s)"></i>First token in S (question)</span><span><i class="dash"></i>First token in English</span></div>
       <svg class="chart" id="lensChart" viewBox="0 0 1000 380"></svg>
+      <p class="note" id="lensPairs"></p>
       <div class="scrub"><button id="play" aria-label="Play">▶</button><input type="range" id="layer" min="0" max="31" value="31" aria-label="Layer"><span class="readout" id="layerOut"></span></div>
       <p class="note">Each language is scored by the first tokens the model itself uses to answer in it: the 5 most likely
         first tokens when the question is asked in that language, their probabilities summed. The lines are geometric

@@ -380,55 +380,67 @@ function strength(TR) {
 const SUP = { "-": "⁻", 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹" };
 const pow10 = k => (k === 0 ? "1" : "10" + String(k).split("").map(ch => SUP[ch]).join(""));
 function lens(LE) {
-  const state = { model: Object.keys(LE)[0], method: "instruction", layer: null };
+  const state = { model: Object.keys(LE)[0], group: "failing", method: "instruction", layer: null };
   const slider = $("#layer"), out = $("#layerOut"), play = $("#play");
   const METHOD_NAMES = { instruction: "Instruction only", pols: "Instruction + POLS", native: "Question asked in T" };
   const LANGS3 = [["T", "--lens-t", "T (requested)", ""], ["S", "--lens-s", "S (question)", ""], ["E", "--native", "English", "5 4"]];
-  function methods() {
-    const d = LE[state.model];
+  const nLayers = () => LE[state.model].failing.instruction.T.length;
+  function methods() { // fixed labels, so the row never reflows; the native reference exists for Llama only
+    const d = LE[state.model][state.group];
     if (!d[state.method]) state.method = "instruction";
-    segmented($("#lensMethod"), Object.entries(METHOD_NAMES).map(([k, n]) => [k, n + (k === "native" && !d.native ? " (Llama only)" : ""), !d[k]]),
-      state.method, m => { state.method = m; draw(); });
+    segmented($("#lensMethod"), Object.entries(METHOD_NAMES).map(([k, n]) => [k, n, !d[k]]), state.method, m => { state.method = m; draw(); });
+    $("#lensMethod").lastChild.title = d.native ? "" : "Scored for Llama-3.1-8B only";
   }
   segmented($('[data-models="lens"]'), Object.keys(LE).map(m => [m, m]), state.model, m => { state.model = m; state.layer = null; methods(); draw(); });
+  segmented($("#lensGroup"), [["failing", "Where the instruction fails"], ["held_out", "All held-out pairs"]], state.group,
+    g => { state.group = g; draw(); });
   let timer = null;
   function draw() {
-    const d = LE[state.model][state.method], n = d.T.length;
-    slider.max = n - 1;
-    if (state.layer == null) state.layer = n - 1;
+    const d = LE[state.model][state.group][state.method], n = d.T.length, nPairs = LE[state.model].n_pairs[state.group];
+    // the native question is asked in T, so S plays no role there
+    const langs = LANGS3.filter(([k]) => !(state.method === "native" && k === "S"));
+    slider.min = 1; slider.max = n;
+    if (state.layer == null) state.layer = n;
     slider.value = state.layer;
     const L = state.layer, lg = v => v / Math.LN10; // natural log -> log10
-    const lo = Math.floor(Math.min(...LANGS3.flatMap(([k]) => d[k].map(v => lg(v[1])))));
+    const lo = Math.floor(Math.min(...langs.flatMap(([k]) => d[k].map(v => lg(v[1])))));
     const step = -lo > 10 ? 2 : 1;
     const yticks = Array.from({ length: Math.floor(-lo / step) + 1 }, (_, k) => -k * step);
     const ydom = [yticks[yticks.length - 1], 0];
-    const ticks = Array.from({ length: n }, (_, k) => k).filter(k => k % (n > 40 ? 8 : 4) === 0 || k === n - 1);
-    const series = LANGS3.map(([k, c, , dash]) => ({ color: css(c), dash,
-      points: d[k].slice(0, L + 1).map((v, i) => [i, lg(v[0])]),
-      band: d[k].slice(0, L + 1).map((v, i) => [i, lg(v[1]), lg(v[2])]) }));
-    const { X, Y } = lineChart($("#lensChart"), { w: 1000, h: 380, m: { l: 64, r: 110, t: 20, b: 40 }, xs: [0, n - 1], ydom, yticks,
+    const every = n > 40 ? 16 : 8;
+    const ticks = [1, ...Array.from({ length: Math.floor(n / every) }, (_, k) => (k + 1) * every)];
+    const series = langs.map(([k, c, , dash]) => ({ color: css(c), dash,
+      points: d[k].slice(0, L).map((v, i) => [i + 1, lg(v[0])]),
+      band: d[k].slice(0, L).map((v, i) => [i + 1, lg(v[1]), lg(v[2])]) }));
+    const { X, Y } = lineChart($("#lensChart"), { w: 1000, h: 380, m: { l: 64, r: 110, t: 20, b: 40 }, xs: [1, n], ydom, yticks,
       yfmt: v => pow10(Math.round(v)), xticks: ticks, xlabel: "layer", ylabel: "probability (log scale)", series,
-      hover: { xs: Array.from({ length: L + 1 }, (_, i) => i), html: i => `<b>${METHOD_NAMES[state.method]}, layer ${i}</b>` +
-        LANGS3.map(([k, c, name]) => tipRow(css(c), `first token in ${name}`, Math.exp(d[k][i][0]).toPrecision(2))).join("") } });
-    for (const [s, [, , name]] of series.map((s, i) => [s, LANGS3[i]])) { // moving heads with direct labels
+      hover: { xs: Array.from({ length: L }, (_, i) => i + 1), html: i => `<b>${METHOD_NAMES[state.method]}, layer ${i}</b>` +
+        langs.map(([k, c, name]) => tipRow(css(c), `first token in ${name}`, Math.exp(d[k][i - 1][0]).toPrecision(2))).join("") } });
+    if (state.method === "pols") { // the steered layer (its output), as in the paper
+      const sl = { "Llama-3.1-8B": 16, "Qwen3-8B": 28, "Qwen3-32B": 40, "Gemma-3-12B": 24 }[state.model];
+      svgEl("line", { x1: X(sl), x2: X(sl), y1: Y(0), y2: Y(ydom[0]), stroke: css("--text-muted"), "stroke-dasharray": "3 3" }, $("#lensChart"));
+      svgEl("text", { x: X(sl) + 5, y: Y(0) + 12, class: "lbl" }, $("#lensChart")).textContent = "steered layer";
+    }
+    series.forEach((s, i) => { // moving heads with direct labels
       const [x, y] = s.points[s.points.length - 1];
       svgEl("circle", { cx: X(x), cy: Y(y), r: 5, fill: s.color, stroke: css("--surface-1"), "stroke-width": 2 }, $("#lensChart"));
-      svgEl("text", { x: X(x) + 10, y: Y(y) + 4, class: "lbl" }, $("#lensChart")).textContent = name;
-    }
-    out.textContent = `layer ${L} / ${n - 1}`;
-    dataTable($("#lensTable"), ["Layer", ...LANGS3.map(l => `P(first token in ${l[2]})`)],
-      Array.from({ length: n }, (_, i) => [i, ...LANGS3.map(([k]) => Math.exp(d[k][i][0]).toPrecision(2))]));
+      svgEl("text", { x: X(x) + 10, y: Y(y) + 4, class: "lbl" }, $("#lensChart")).textContent = langs[i][2];
+    });
+    out.textContent = `layer ${L} / ${n}`;
+    $("#lensPairs").textContent = `${state.model}: ${nPairs} pairs` +
+      (state.group === "failing" ? `, those with instruction success below 10% on test${nPairs < 10 ? " (few, so the curves are noisy)" : ""}.` : ".");
+    dataTable($("#lensTable"), ["Layer", ...langs.map(l => `P(first token in ${l[2]})`)],
+      Array.from({ length: n }, (_, i) => [i + 1, ...langs.map(([k]) => Math.exp(d[k][i][0]).toPrecision(2))]));
     $("#lensChart").setAttribute("aria-label", `Logit lens for ${state.model}, ${METHOD_NAMES[state.method]}: probability of a first answer token in T, S and English, by layer`);
   }
   slider.oninput = () => { state.layer = +slider.value; draw(); };
   play.onclick = () => {
     if (timer) { clearInterval(timer); timer = null; play.textContent = "▶"; return; }
-    const n = LE[state.model].instruction.T.length;
-    if (state.layer >= n - 1) state.layer = 0;
+    if (state.layer >= nLayers()) state.layer = 1;
     play.textContent = "❚❚";
     timer = setInterval(() => {
       state.layer += 1; draw();
-      if (state.layer >= n - 1) { clearInterval(timer); timer = null; play.textContent = "▶"; }
+      if (state.layer >= nLayers()) { clearInterval(timer); timer = null; play.textContent = "▶"; }
     }, reduceMotion ? 0 : 110);
   };
   methods();
