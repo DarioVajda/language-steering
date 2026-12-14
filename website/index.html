@@ -42,46 +42,43 @@
 <section id="demo">
   <div class="wrap">
     <div class="eyebrow">Interactive demo</div>
-    <h2>Take the wheel</h2>
-    <p class="lead">Pick the language of the question, then turn the wheel to choose the language the answer should be
-      in. Both answers below are real, stored outputs of <span data-model></span> on an MGSM test question: the
-      instruction alone, and the same prompt with POLS.</p>
-    <div class="controls">
-      <div class="control"><span class="lbl">Question</span><div class="seg" id="itemSel"></div></div>
-      <div class="control"><span class="lbl">Asked in</span><div class="seg" id="srcSel"></div></div>
+    <h2>Ask in one language, get the answer in another</h2>
+    <p class="lead">Choose the language of the question and the language the answer should be in. Both answers below
+      are real, stored outputs of <span data-model></span> on an MGSM test question: the instruction alone, and the
+      same prompt with POLS.</p>
+    <div class="picker">
+      <div class="pick-row"><span class="lbl">Question in</span><div class="langs" id="srcSel"></div></div>
+      <div class="pick-row"><span class="lbl">Answer in</span><div class="langs" id="tgtSel"></div></div>
+      <div class="pick-row"><span class="lbl">Question</span><div class="seg" id="itemSel"></div>
+        <button class="btn small" id="shuffle">Show another pair where the instruction fails</button></div>
     </div>
-    <div class="demo">
-      <div class="wheel-box">
-        <svg id="wheel" viewBox="-170 -170 340 340" role="slider" tabindex="0" aria-label="Target language"
-             aria-valuetext=""></svg>
-        <div class="wheel-caption" id="wheelCaption"></div>
-      </div>
-      <div>
-        <div class="prompt-card">
-          <div class="tag">Prompt</div>
-          <div class="q" id="prompt"></div>
-        </div>
-        <div class="answers">
-          <article class="answer" id="ansI">
-            <header><span class="swatch" style="background:var(--instr)"></span><span class="name">Instruction</span>
-              <span class="badge" data-lang></span><span class="badge" data-correct></span></header>
-            <div class="body" aria-live="polite"></div>
-            <footer>Final answer: <b data-pred></b></footer>
-          </article>
-          <article class="answer" id="ansP">
-            <header><span class="swatch" style="background:var(--pols)"></span><span class="name">Instruction + POLS</span>
-              <span class="badge" data-lang></span><span class="badge" data-correct></span></header>
-            <div class="body" aria-live="polite"></div>
-            <footer>Final answer: <b data-pred></b></footer>
-          </article>
-        </div>
-        <div class="pairstats" id="pairStats"></div>
-        <p class="note">The answers are greedy decodes from the paper's runs, judged as in the paper: the language by
-          fastText, the number by our parser (long answers are cut here for space). The four questions are those on
-          which the instruction most often answers in the wrong language, so they show the failure; the bars give the
-          success rate of this language pair over all 200 test questions.</p>
-      </div>
+    <div class="route" id="route"></div>
+    <div class="prompt-card">
+      <div class="tag">Prompt</div>
+      <div class="q" id="prompt"></div>
     </div>
+    <div class="answers">
+      <article class="answer" id="ansI">
+        <header><span class="swatch" style="background:var(--instr)"></span><span class="name">Instruction only</span>
+          <span class="badge" data-lang></span><span class="badge" data-correct></span></header>
+        <div class="body" aria-live="polite"></div>
+        <footer>Final answer: <b data-pred></b></footer>
+      </article>
+      <article class="answer" id="ansP">
+        <header><span class="swatch" style="background:var(--pols)"></span><span class="name">Instruction + POLS</span>
+          <span class="badge" data-lang></span><span class="badge" data-correct></span></header>
+        <div class="body" aria-live="polite"></div>
+        <footer>Final answer: <b data-pred></b></footer>
+      </article>
+    </div>
+    <div class="pair-card">
+      <div class="pc-title" id="pcTitle"></div>
+      <div class="pc-sub" id="pcSub"></div>
+      <div id="pcBars"></div>
+    </div>
+    <p class="note">The answers are greedy decodes from the paper's runs, judged as in the paper: the language by
+      fastText, the number by our parser (long answers are cut here for space). The four questions are those on which
+      the instruction most often answers in the wrong language, so they show the failure.</p>
   </div>
 </section>
 
@@ -124,13 +121,17 @@
     <div class="eyebrow">Every language pair</div>
     <h2>Where the instruction fails, and what steering recovers</h2>
     <p class="lead">Test success for each of the 110 ordered pairs of the 11 MGSM languages. Rows are the question's
-      language, columns the requested one. The instruction fails most for low-resource targets and distant scripts;
-      POLS lifts almost every failing pair towards the native question, the ceiling.</p>
+      language, columns the requested one. The instruction fails mostly by the question's language: for Llama-3.1-8B and Qwen3-8B, almost
+      whole rows fail for questions in Swahili, Telugu, Bengali and Thai.
+      Steering recovers most of it: POLS has the highest mean success in three of the four models, LAPE in Qwen3-32B.
+      Hover over a cell to compare all methods on that pair.</p>
     <div class="controls">
       <div class="control"><span class="lbl">Model</span><div class="seg" data-models="pairs"></div></div>
+      <div class="control"><span class="lbl">Method</span><div class="seg" id="pairMethod"></div></div>
       <div class="control"><span class="lbl">Show</span><div class="seg" id="pairMode"></div></div>
     </div>
-    <div class="chart-card"><svg class="chart" id="heat" viewBox="0 0 760 520"></svg>
+    <div class="chart-card"><svg class="chart" id="heat" viewBox="0 0 760 500"></svg>
+      <p class="note" id="heatNote"></p>
       <details class="data"><summary>Data table</summary><div id="heatTable"></div></details></div>
   </div>
 </section>
@@ -160,18 +161,23 @@
     <div class="eyebrow">Inside the model</div>
     <h2>The language is decided in the last layers</h2>
     <p class="lead">The logit lens reads the residual stream at the last prompt position through the output head, layer
-      by layer: how likely is the first answer token to start an answer in T, in S or in English? In Llama-3.1-8B and
-      Qwen3-8B the instruction alone leans towards T in the middle layers, but S takes over in the last two. With POLS,
-      T's lead instead grows through the final layers, as it does for the native question. In Qwen3-32B and Gemma,
-      where the instruction mostly works, POLS widens a lead T already has. Press play to move through the layers.</p>
+      by layer: how likely is the first answer token to start an answer in T, in S, or in English? Pick a method to
+      see how the model settles on a language. In Llama-3.1-8B and Qwen3-8B, the instruction alone leans towards T
+      in the middle layers, but S takes over in the last two. With POLS, T pulls ahead through the final layers, as
+      it does when the question is asked in T. In Qwen3-32B and Gemma, where the instruction mostly works, POLS widens
+      a lead T already has. Press play to move through the layers.</p>
     <div class="controls">
       <div class="control"><span class="lbl">Model</span><div class="seg" data-models="lens"></div></div>
-      <div class="control"><span class="lbl">First token in</span><div class="seg" id="lensSel"></div></div>
+      <div class="control"><span class="lbl">Method</span><div class="seg" id="lensMethod"></div></div>
     </div>
     <div class="chart-card">
-      <div class="legend"><span><i style="background:var(--instr)"></i>Instruction</span><span><i style="background:var(--pols)"></i>Instruction + POLS</span><span id="lensNative"><i class="dash"></i>Native question (in T; Llama only)</span></div>
+      <div class="legend"><span><i style="background:var(--lens-t)"></i>First token in T (requested)</span><span><i style="background:var(--lens-s)"></i>First token in S (question)</span><span><i class="dash"></i>First token in English</span></div>
       <svg class="chart" id="lensChart" viewBox="0 0 1000 380"></svg>
       <div class="scrub"><button id="play" aria-label="Play">▶</button><input type="range" id="layer" min="0" max="31" value="31" aria-label="Layer"><span class="readout" id="layerOut"></span></div>
+      <p class="note">Each language is scored by the first tokens the model itself uses to answer in it: the 5 most likely
+        first tokens when the question is asked in that language, their probabilities summed. The lines are geometric
+        means over 50 random test questions and the 99 held-out pairs; the bands are 95% bootstrap intervals over the
+        questions.</p>
       <details class="data"><summary>Data table</summary><div id="lensTable"></div></details>
     </div>
   </div>

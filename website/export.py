@@ -52,12 +52,23 @@ def demo():
 
 
 def pairs():
-    """Test success per pair: instruction, POLS and the native question in T."""
-    out = {}
+    """Test success per pair: instruction (i), ReCoVeR (r), LAPE (l), POLS (p) and the native question in T (n). The
+    baselines were run on the 99 held-out pairs only (their strength was tuned on the 11 tuning pairs); their success
+    is the instruction's plus their paired gain, (gained - lost) / n, as stored by their analyses."""
+    out = {"models": {}}
     for m, name in MODELS.items():
-        test = json.loads((MGSM / m / "summary.json").read_text())["test"]
-        out[name] = {p: [r3(test[p]["instruction"]["success"]), r3(test[p]["instruction_steer_prompt"]["success"]),
-                         r3(test[p]["native"]["success"])] for p in PAIRS}
+        summary = json.loads((MGSM / m / "summary.json").read_text())
+        test, out["tuning"] = summary["test"], summary["tuning_pairs"]
+        base = {}
+        for b in ("recover", "lape"):
+            per_pair = json.loads((MGSM / m / f"{b}.json").read_text())["comparisons"][f"{b}-instruction"]["per_pair"]
+            base[b] = {p: test[p]["instruction"]["success"] + (v["gained"] - v["lost"]) / test[p]["instruction"]["n"]
+                       for p, v in per_pair.items()}
+        out["models"][name] = {p: {"i": r3(test[p]["instruction"]["success"]),
+                                   "r": r3(base["recover"][p]) if p in base["recover"] else None,
+                                   "l": r3(base["lape"][p]) if p in base["lape"] else None,
+                                   "p": r3(test[p]["instruction_steer_prompt"]["success"]),
+                                   "n": r3(test[p]["native"]["success"])} for p in PAIRS}
     return out
 
 

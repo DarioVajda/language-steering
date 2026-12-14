@@ -94,121 +94,43 @@ function heroField() {
 }
 
 // ---------- the demo ----------
+const METHODS = [ // the methods of the pair card and the pair map: key in pairs.json, name, color
+  ["i", "Instruction only", "--instr"], ["r", "ReCoVeR", "--recover"], ["l", "LAPE", "--lape"],
+  ["p", "Instruction + POLS", "--pols"], ["n", "Question asked in T (upper bound)", "--native"]];
+
 function demo(D, P) {
-  const langs = D.langs, n = langs.length, step = 360 / n;
-  const state = { item: 0, src: null, tgt: null, rot: 0 };
+  const langs = D.langs;
+  const state = { item: 0, src: null, tgt: null };
   document.querySelectorAll("[data-model]").forEach(e => (e.textContent = D.model));
+  const failing = item => Object.keys(D.items[item].pairs).filter(p => {
+    const x = D.items[item].pairs[p];
+    return !x.i[2] && x.p[2] && x.p[3];
+  });
+  [state.src, state.tgt] = (failing(0)[0] || "de-ja").split("-");
 
-  // the default: the first pair of the first question where the instruction misses T and POLS succeeds
-  const pick = item => {
-    for (const p of Object.keys(D.items[item].pairs)) {
-      const x = D.items[item].pairs[p];
-      if (!x.i[2] && x.p[2] && x.p[3]) return p.split("-");
+  function chips(container, isTarget) {
+    container.innerHTML = "";
+    for (const L of langs) {
+      const b = document.createElement("button");
+      b.className = "chip";
+      b.innerHTML = `<b>${L}</b><span>${D.self[L]}</span>`;
+      b.title = D.names[L];
+      b.onclick = () => {
+        if (isTarget) state.tgt = L;
+        else { state.src = L; if (state.tgt === L) state.tgt = langs.find(x => x !== L); }
+        render();
+      };
+      container.appendChild(b);
     }
-    return [langs[1], langs[0]];
-  };
-  [state.src, state.tgt] = pick(0);
-
+  }
+  chips($("#srcSel"), false);
+  chips($("#tgtSel"), true);
   segmented($("#itemSel"), D.items.map((_, i) => [i, `#${i + 1}`]), 0, i => { state.item = i; render(); });
-  const srcButtons = () => segmented($("#srcSel"), langs.map(L => [L, D.names[L]]), state.src, L => {
-    state.src = L;
-    if (state.tgt === L) turnTo(langs[(langs.indexOf(L) + 1) % n]);
-    else render();
-  });
-  srcButtons();
-
-  // the wheel: a rim with three spokes and a hub; the languages sit on a dial that turns with it, the pointer at
-  // the top marks the target
-  const W = $("#wheel");
-  const defs = svgEl("defs", {}, W);
-  const grad = svgEl("linearGradient", { id: "rim", x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
-  svgEl("stop", { offset: "0", "stop-color": "#4a4a46" }, grad);
-  svgEl("stop", { offset: "1", "stop-color": "#262624" }, grad);
-  const glow = svgEl("radialGradient", { id: "hub" }, defs);
-  svgEl("stop", { offset: "0", "stop-color": "#3987e5" }, glow);
-  svgEl("stop", { offset: "1", "stop-color": "#1c5cab" }, glow);
-  svgEl("path", { d: "M0,-163 l-9,-1 l9,15 l9,-15 z", fill: css("--pols") }, W); // the pointer
-  const turn = svgEl("g", {}, W);
-  svgEl("circle", { r: 150, fill: "none", stroke: "#2c2c2a", "stroke-width": 26 }, turn); // the dial
-  svgEl("circle", { r: 104, fill: "none", stroke: "url(#rim)", "stroke-width": 20 }, turn); // the rim
-  for (let k = 0; k < 24; k++) { // grips
-    const a = (k / 24) * 2 * Math.PI;
-    svgEl("line", { x1: 96 * Math.cos(a), y1: 96 * Math.sin(a), x2: 112 * Math.cos(a), y2: 112 * Math.sin(a),
-      stroke: "#1a1a19", "stroke-width": 2, opacity: 0.6 }, turn);
-  }
-  for (const a of [90, 210, 330]) { // spokes
-    const r = a * Math.PI / 180;
-    svgEl("path", { d: `M${22 * Math.cos(r - 0.5)},${22 * Math.sin(r - 0.5)} L${96 * Math.cos(r - 0.12)},${96 * Math.sin(r - 0.12)} L${96 * Math.cos(r + 0.12)},${96 * Math.sin(r + 0.12)} L${22 * Math.cos(r + 0.5)},${22 * Math.sin(r + 0.5)} Z`,
-      fill: "#33332f", stroke: "#45453f" }, turn);
-  }
-  svgEl("circle", { r: 34, fill: "url(#hub)" }, turn);
-  const labels = langs.map((L, i) => {
-    const a = (i * step - 90) * Math.PI / 180;
-    const g = svgEl("g", { class: "lang" }, turn);
-    g.pos = [(150 * Math.cos(a)).toFixed(2), (150 * Math.sin(a)).toFixed(2)];
-    g.setAttribute("transform", `translate(${g.pos})`);
-    svgEl("circle", { r: 15 }, g);
-    const t = svgEl("text", { "text-anchor": "middle", "dominant-baseline": "central" }, g);
-    t.textContent = L;
-    g.addEventListener("click", e => { e.stopPropagation(); if (L !== state.src) turnTo(L); });
-    return g;
-  });
-  const hubText = svgEl("text", { "text-anchor": "middle", "dominant-baseline": "central", fill: "#fff",
-    "font-size": 13, "font-weight": 700 }, W);
-
-  const angleOf = L => -langs.indexOf(L) * step; // the rotation that puts L under the pointer
-  const norm = a => ((a % 360) + 540) % 360 - 180;
-  let anim = null;
-  function setRot(r) {
-    state.rot = r;
-    turn.setAttribute("transform", `rotate(${r})`);
-    labels.forEach(g => { // keep the labels upright
-      g.setAttribute("transform", `translate(${g.pos}) rotate(${-r})`);
-    });
-  }
-  function turnTo(L) {
-    const target = state.rot + norm(angleOf(L) - state.rot);
-    state.tgt = L;
+  $("#shuffle").onclick = () => {
+    const f = failing(state.item).filter(p => p !== `${state.src}-${state.tgt}`);
+    [state.src, state.tgt] = f[Math.floor(Math.random() * f.length)].split("-");
     render();
-    cancelAnimationFrame(anim);
-    if (reduceMotion) return setRot(target);
-    const from = state.rot, t0 = performance.now(), dur = 550;
-    const ease = x => 1 - Math.pow(1 - x, 3) * Math.cos(x * 4.5) * (1 - x); // a little overshoot, like a wheel
-    const tick = now => {
-      const x = Math.min(1, (now - t0) / dur);
-      setRot(from + (target - from) * ease(x));
-      if (x < 1) anim = requestAnimationFrame(tick);
-    };
-    anim = requestAnimationFrame(tick);
-  }
-  function nearest(r) { // the closest language to the pointer, skipping S
-    const order = langs.map(L => [L, Math.abs(norm(angleOf(L) - r))]).filter(([L]) => L !== state.src);
-    return order.sort((a, b) => a[1] - b[1])[0][0];
-  }
-
-  // dragging turns the wheel freely; on release it snaps to the nearest language
-  let drag = null;
-  const ang = e => { const b = W.getBoundingClientRect(); return Math.atan2(e.clientY - b.top - b.height / 2, e.clientX - b.left - b.width / 2) * 180 / Math.PI; };
-  W.addEventListener("pointerdown", e => { drag = { a: ang(e), r: state.rot, moved: false }; W.setPointerCapture(e.pointerId); W.classList.add("dragging"); cancelAnimationFrame(anim); });
-  W.addEventListener("pointermove", e => {
-    if (!drag) return;
-    const d = norm(ang(e) - drag.a);
-    if (Math.abs(d) > 2) drag.moved = true;
-    drag.a = ang(e); drag.r += d; setRot(drag.r);
-    const L = nearest(drag.r);
-    if (L !== state.tgt) { state.tgt = L; render(); }
-  });
-  const end = () => { if (!drag) return; const moved = drag.moved; drag = null; W.classList.remove("dragging"); if (moved) turnTo(nearest(state.rot)); };
-  W.addEventListener("pointerup", end);
-  W.addEventListener("pointercancel", end);
-  W.addEventListener("keydown", e => {
-    const d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
-    if (!d) return;
-    e.preventDefault();
-    let i = langs.indexOf(state.tgt);
-    do i = (i + d + n) % n; while (langs[i] === state.src);
-    turnTo(langs[i]);
-  });
+  };
 
   // typing out the answers
   const typers = new Map();
@@ -235,16 +157,18 @@ function demo(D, P) {
     lang.textContent = inT ? `in ${D.names[T]}` : `not in ${D.names[T]}`;
     cor.className = "badge " + (ok ? "ok" : "no");
     cor.textContent = ok ? "correct" : "wrong";
-    $("[data-pred]", el).textContent = pred == null ? "none found" : `${+pred.toFixed(4)} (gold: ${answer})`;
+    $("[data-pred]", el).textContent = pred == null ? "none found" : `${+pred.toFixed(4)} (correct: ${answer})`;
     type(el, text);
   }
 
   function render() {
     const it = D.items[state.item], S = state.src, T = state.tgt, key = `${S}-${T}`;
-    labels.forEach((g, i) => g.setAttribute("class", "lang" + (langs[i] === S ? " src" : "") + (langs[i] === T ? " on" : "")));
-    hubText.textContent = `${S}→${T}`;
-    W.setAttribute("aria-valuetext", `Answer in ${D.names[T]}`);
-    $("#wheelCaption").innerHTML = `Asked in <b>${D.names[S]}</b>, answer wanted in <b>${D.names[T]}</b>.<br>Drag the wheel, click a language, or use the arrow keys.`;
+    [...$("#srcSel").children].forEach((b, k) => b.setAttribute("aria-pressed", String(langs[k] === S)));
+    [...$("#tgtSel").children].forEach((b, k) => {
+      b.setAttribute("aria-pressed", String(langs[k] === T));
+      b.disabled = langs[k] === S;
+    });
+    $("#route").innerHTML = `Question in <b>${D.names[S]}</b>, answer wanted in <b>${D.names[T]}</b>`;
     $("#prompt").innerHTML = "";
     $("#prompt").append(it.question[S] + "\n\n");
     const ins = document.createElement("span");
@@ -253,12 +177,20 @@ function demo(D, P) {
     $("#prompt").append(ins);
     fill($("#ansI"), it.pairs[key].i, T, it.answer);
     fill($("#ansP"), it.pairs[key].p, T, it.answer);
-    const [si, sp, sn] = P[D.model][key];
-    const bar = (color, name, v) => `<span>${name}<span class="bar"><span style="width:${100 * v}%;background:${color}"></span></span><b>${pct(v)}</b></span>`;
-    $("#pairStats").innerHTML = `<span style="color:var(--text-muted)">${S}→${T}, all 200 test questions:</span>` +
-      bar(css("--instr"), "Instruction", si) + bar(css("--pols"), "POLS", sp) + bar(css("--native"), "Native (ceiling)", sn);
+
+    // the pair card: success of every method on this pair, over all its test questions
+    const x = P.models[D.model][key], tuning = P.tuning.includes(key);
+    $("#pcTitle").textContent = `${D.names[S]} → ${D.names[T]}: success over all 200 test questions of this pair`;
+    $("#pcSub").innerHTML = `An answer succeeds if it is correct <em>and</em> written in ${D.names[T]}. ` +
+      `This is the paper's measure, for this language pair only; the example above is one of its 200 questions.` +
+      (tuning ? ` This is one of the 11 pairs on which the baselines' strength was tuned, so they are not evaluated on it.` : "");
+    $("#pcBars").innerHTML = METHODS.map(([k, name, c]) => {
+      const v = x[k];
+      return `<div class="pc-row"><span class="pc-name"><i style="background:var(${c})"></i>${name.replace("T", D.names[T])}</span>` +
+        `<span class="pc-bar"><span style="width:${v == null ? 0 : 100 * v}%;background:var(${c})"></span></span>` +
+        `<b>${v == null ? "tuned here" : pct(v)}</b></div>`;
+    }).join("");
   }
-  setRot(angleOf(state.tgt));
   render();
 }
 
@@ -292,13 +224,11 @@ function table1(T) {
 }
 
 // ---------- the pair map ----------
-function seqColor(v) { // sequential blue, light to dark on the dark surface: dark = low, bright = high
-  const stops = [[0, [24, 38, 58]], [0.5, [42, 120, 214]], [1, [205, 226, 251]]];
-  return interp(stops, v);
+function seqColor(v) { // sequential blue on the dark surface: dark = low, light = high
+  return interp([[0, [24, 38, 58]], [0.5, [42, 120, 214]], [1, [205, 226, 251]]], v);
 }
-function divColor(v) { // diverging: red (POLS worse) - gray - blue (POLS better), v in [-1, 1]
-  const stops = [[-1, [230, 103, 103]], [0, [56, 56, 53]], [1, [57, 135, 229]]];
-  return interp(stops, Math.max(-1, Math.min(1, v)));
+function divColor(v) { // diverging: red (worse than the instruction), gray, blue (better); v in [-1, 1]
+  return interp([[-1, [230, 103, 103]], [0, [56, 56, 53]], [1, [57, 135, 229]]], Math.max(-1, Math.min(1, v)));
 }
 function interp(stops, v) {
   for (let k = 1; k < stops.length; k++) if (v <= stops[k][0]) {
@@ -308,69 +238,74 @@ function interp(stops, v) {
   return `rgb(${stops[stops.length - 1][1].join(",")})`;
 }
 function pairMap(D, P) {
-  const langs = D.langs, svg = $("#heat");
-  const state = { model: Object.keys(P)[0], mode: "p" };
-  segmented($('[data-models="pairs"]'), Object.keys(P).map(m => [m, m]), state.model, m => { state.model = m; draw(); });
-  segmented($("#pairMode"), [["i", "Instruction"], ["p", "POLS"], ["d", "POLS − Instruction"]], state.mode, m => { state.mode = m; draw(); });
-  const x0 = 120, y0 = 40, c = 38;
+  const langs = D.langs, svg = $("#heat"), models = Object.keys(P.models);
+  const state = { model: models[0], method: "p", mode: "abs" };
+  const name = k => METHODS.find(m => m[0] === k)[1].replace(" (upper bound)", "");
+  segmented($('[data-models="pairs"]'), models.map(m => [m, m]), state.model, m => { state.model = m; draw(); });
+  segmented($("#pairMethod"), METHODS.map(([k, n]) => [k, name(k)]), state.method, m => { state.method = m; draw(); });
+  segmented($("#pairMode"), [["abs", "Success"], ["gain", "Gain over the instruction"]], state.mode, m => { state.mode = m; draw(); });
+  const x0 = 130, y0 = 40, c = 38;
   function draw() {
     svg.innerHTML = "";
-    const data = P[state.model];
+    const data = P.models[state.model], gain = state.mode === "gain" && state.method !== "i";
     svgEl("text", { x: x0 + c * langs.length / 2, y: 14, "text-anchor": "middle", class: "lbl" }, svg).textContent = "Answer wanted in (T)";
-    const ylab = svgEl("text", { x: 14, y: y0 + c * langs.length / 2, "text-anchor": "middle", class: "lbl", transform: `rotate(-90 14 ${y0 + c * langs.length / 2})` }, svg);
-    ylab.textContent = "Question in (S)";
+    svgEl("text", { x: 14, y: y0 + c * langs.length / 2, "text-anchor": "middle", class: "lbl",
+      transform: `rotate(-90 14 ${y0 + c * langs.length / 2})` }, svg).textContent = "Question in (S)";
     langs.forEach((L, j) => {
       svgEl("text", { x: x0 + j * c + c / 2, y: y0 - 8, "text-anchor": "middle", class: "lbl" }, svg).textContent = L;
       svgEl("text", { x: x0 - 10, y: y0 + j * c + c / 2 + 4, "text-anchor": "end", class: "lbl" }, svg).textContent = `${D.names[L]} ${L}`;
     });
     langs.forEach((S, i) => langs.forEach((T, j) => {
-      const x = x0 + j * c, y = y0 + i * c;
+      const x = x0 + j * c, y = y0 + i * c, key = `${S}-${T}`;
       if (S === T) { svgEl("rect", { x: x + 1, y: y + 1, width: c - 2, height: c - 2, rx: 4, fill: "none", stroke: css("--grid") }, svg); return; }
-      const [si, sp, sn] = data[`${S}-${T}`];
-      const v = state.mode === "i" ? si : state.mode === "p" ? sp : sp - si;
+      const d = data[key], raw = d[state.method], tuning = P.tuning.includes(key);
+      const v = raw == null ? null : gain ? raw - d.i : raw;
       const r = svgEl("rect", { x: x + 1, y: y + 1, width: c - 2, height: c - 2, rx: 4,
-        fill: state.mode === "d" ? divColor(v / 0.6) : seqColor(v) }, svg);
-      const t = svgEl("text", { x: x + c / 2, y: y + c / 2 + 4, "text-anchor": "middle", "font-size": 10.5, "pointer-events": "none",
-        fill: (state.mode !== "d" && v > 0.62) ? "#0b0b0b" : "#f0efec" }, svg);
-      t.textContent = state.mode === "d" ? (v > 0 ? "+" : "") + Math.round(100 * v) : Math.round(100 * v);
+        fill: v == null ? "url(#hatch)" : gain ? divColor(v / 0.6) : seqColor(v) }, svg);
+      if (v != null) {
+        const t = svgEl("text", { x: x + c / 2, y: y + c / 2 + 4, "text-anchor": "middle", "font-size": 10.5, "pointer-events": "none",
+          fill: !gain && v > 0.62 ? "#0b0b0b" : "#f0efec" }, svg);
+        t.textContent = gain ? (v > 0 ? "+" : "") + Math.round(100 * v) : Math.round(100 * v);
+      }
+      if (tuning) svgEl("circle", { cx: x + c - 6, cy: y + 6, r: 2.5, fill: css("--text-secondary"), "pointer-events": "none" }, svg);
       r.addEventListener("pointermove", e => showTip(e, `<b>${D.names[S]} → ${D.names[T]}</b>` +
-        tipRow(css("--instr"), "Instruction", pct(si)) + tipRow(css("--pols"), "POLS", pct(sp)) + tipRow(css("--native"), "Native (ceiling)", pct(sn))));
+        METHODS.map(([k, n, col]) => tipRow(css(col), name(k), d[k] == null ? "tuned here" : pct(d[k]))).join("") +
+        (tuning ? "<div>One of the 11 tuning pairs.</div>" : "")));
       r.addEventListener("pointerleave", hideTip);
     }));
+    const defs = svgEl("defs", {}, svg), pat = svgEl("pattern", { id: "hatch", width: 6, height: 6, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" }, defs);
+    svgEl("rect", { width: 6, height: 6, fill: css("--surface-2") }, pat);
+    svgEl("line", { x1: 0, y1: 0, x2: 0, y2: 6, stroke: css("--border"), "stroke-width": 2 }, pat);
     // the color scale
     const lx = x0 + c * langs.length + 40, ly = y0, lh = c * langs.length;
-    const g = svgEl("g", {}, svg);
     for (let k = 0; k < 50; k++) {
       const v = 1 - k / 49;
-      svgEl("rect", { x: lx, y: ly + k * lh / 50, width: 14, height: lh / 50 + 0.5, fill: state.mode === "d" ? divColor(2 * v - 1) : seqColor(v) }, g);
+      svgEl("rect", { x: lx, y: ly + k * lh / 50, width: 14, height: lh / 50 + 0.5, fill: gain ? divColor(2 * v - 1) : seqColor(v) }, svg);
     }
-    const ticks = state.mode === "d" ? [["+60", 0], ["0", 0.5], ["−60", 1]] : [["100%", 0], ["50%", 0.5], ["0%", 1]];
-    for (const [s, f] of ticks) svgEl("text", { x: lx + 20, y: ly + f * lh + 4, class: "lbl" }, g).textContent = s;
-    svgEl("text", { x: lx, y: ly - 8, class: "lbl" }, g).textContent = state.mode === "d" ? "points" : "success";
-    // the means
-    const vals = Object.values(data);
-    const mean = k => vals.reduce((a, v) => a + v[k], 0) / vals.length;
-    const failing = vals.filter(v => v[0] < 0.3).length, fixed = vals.filter(v => v[0] < 0.3 && v[1] >= 0.3).length;
-    svgEl("text", { x: lx - 4, y: ly + lh + 40, class: "lbl" }, svg).textContent = "";
-    const note = svgEl("text", { x: x0, y: y0 + c * langs.length + 30, class: "lbl" }, svg);
-    note.textContent = `Mean over all 110 pairs: instruction ${pct(mean(0))}, POLS ${pct(mean(1))}, native ${pct(mean(2))}. ` +
-      `Pairs below 30% with the instruction: ${failing}, of which POLS lifts ${fixed} above 30%.`;
-    dataTable($("#heatTable"), ["Pair", "Instruction", "POLS", "Native"], Object.entries(data).map(([k, v]) => [k, ...v.map(pct)]));
+    const ticks = gain ? [["+60", 0], ["0", 0.5], ["−60", 1]] : [["100%", 0], ["50%", 0.5], ["0%", 1]];
+    for (const [s, f] of ticks) svgEl("text", { x: lx + 20, y: ly + f * lh + 4, class: "lbl" }, svg).textContent = s;
+    svgEl("text", { x: lx, y: ly - 8, class: "lbl" }, svg).textContent = gain ? "points" : "success";
+    // the held-out means
+    const held = Object.keys(data).filter(p => !P.tuning.includes(p));
+    const mean = k => held.reduce((a, p) => a + data[p][k], 0) / held.length;
+    $("#heatNote").innerHTML = `Mean over the 99 held-out pairs (the paper's Table 1): ` +
+      METHODS.map(([k]) => `${name(k)} <b>${pct(mean(k))}</b>`).join(", ") +
+      `. The 11 tuning pairs (marked with a dot) chose each method's layer and strength; the baselines were not evaluated on them (hatched).`;
+    dataTable($("#heatTable"), ["Pair", ...METHODS.map(([k]) => name(k))],
+      Object.entries(data).map(([p, d]) => [p, ...METHODS.map(([k]) => d[k] == null ? "–" : pct(d[k]))]));
   }
   draw();
 }
 
 // ---------- line charts ----------
-function lineChart(svg, { w, h, m = { l: 48, r: 16, t: 28, b: 40 }, xs, xlog, ydom, xlabel, ylabel, title, series, marks = [], xticks, yfmt = v => v, hover }) {
+function lineChart(svg, { w, h, m = { l: 48, r: 16, t: 28, b: 40 }, xs, xlog, ydom, yticks, xlabel, ylabel, title, series, marks = [], xticks, yfmt = v => v, hover }) {
   svg.innerHTML = "";
   const X = xlog ? v => m.l + (Math.log(v) - Math.log(xs[0])) / (Math.log(xs[1]) - Math.log(xs[0])) * (w - m.l - m.r)
                  : v => m.l + (v - xs[0]) / (xs[1] - xs[0]) * (w - m.l - m.r);
   const Y = v => h - m.b - (v - ydom[0]) / (ydom[1] - ydom[0]) * (h - m.t - m.b);
   if (title) svgEl("text", { x: m.l, y: 14, class: "title" }, svg).textContent = title;
   const grid = svgEl("g", { class: "grid" }, svg), axis = svgEl("g", { class: "axis" }, svg);
-  const yt = 5;
-  for (let k = 0; k <= yt; k++) {
-    const v = ydom[0] + (ydom[1] - ydom[0]) * k / yt;
+  for (const v of yticks || Array.from({ length: 6 }, (_, k) => ydom[0] + (ydom[1] - ydom[0]) * k / 5)) {
     svgEl("line", { x1: m.l, x2: w - m.r, y1: Y(v), y2: Y(v) }, grid);
     svgEl("text", { x: m.l - 8, y: Y(v) + 4, "text-anchor": "end" }, axis).textContent = yfmt(v);
   }
@@ -442,39 +377,48 @@ function strength(TR) {
 }
 
 // ---------- the logit lens ----------
+const SUP = { "-": "⁻", 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹" };
+const pow10 = k => (k === 0 ? "1" : "10" + String(k).split("").map(ch => SUP[ch]).join(""));
 function lens(LE) {
-  const state = { model: Object.keys(LE)[0], which: "T", layer: null };
+  const state = { model: Object.keys(LE)[0], method: "instruction", layer: null };
   const slider = $("#layer"), out = $("#layerOut"), play = $("#play");
-  segmented($('[data-models="lens"]'), Object.keys(LE).map(m => [m, m]), state.model, m => { state.model = m; state.layer = null; draw(); });
-  segmented($("#lensSel"), [["T", "T (requested)"], ["S", "S (question)"], ["E", "English"]], state.which, v => { state.which = v; draw(); });
-  const ARMS = [["instruction", "--instr", "Instruction", ""], ["pols", "--pols", "Instruction + POLS", ""], ["native", "--native", "Native question", "5 4"]];
+  const METHOD_NAMES = { instruction: "Instruction only", pols: "Instruction + POLS", native: "Question asked in T" };
+  const LANGS3 = [["T", "--lens-t", "T (requested)", ""], ["S", "--lens-s", "S (question)", ""], ["E", "--native", "English", "5 4"]];
+  function methods() {
+    const d = LE[state.model];
+    if (!d[state.method]) state.method = "instruction";
+    segmented($("#lensMethod"), Object.entries(METHOD_NAMES).map(([k, n]) => [k, n + (k === "native" && !d.native ? " (Llama only)" : ""), !d[k]]),
+      state.method, m => { state.method = m; draw(); });
+  }
+  segmented($('[data-models="lens"]'), Object.keys(LE).map(m => [m, m]), state.model, m => { state.model = m; state.layer = null; methods(); draw(); });
   let timer = null;
   function draw() {
-    const d = LE[state.model], n = d.instruction.T.length;
-    const arms = ARMS.filter(([a]) => d[a]);
-    $("#lensNative").style.display = d.native ? "" : "none";
+    const d = LE[state.model][state.method], n = d.T.length;
     slider.max = n - 1;
     if (state.layer == null) state.layer = n - 1;
     slider.value = state.layer;
-    const L = state.layer;
-    const vals = arms.flatMap(([a]) => d[a][state.which].flatMap(v => v));
-    const ydom = [Math.floor(Math.min(...vals)), Math.max(0, Math.ceil(Math.max(...vals)))];
+    const L = state.layer, lg = v => v / Math.LN10; // natural log -> log10
+    const lo = Math.floor(Math.min(...LANGS3.flatMap(([k]) => d[k].map(v => lg(v[1])))));
+    const step = -lo > 10 ? 2 : 1;
+    const yticks = Array.from({ length: Math.floor(-lo / step) + 1 }, (_, k) => -k * step);
+    const ydom = [yticks[yticks.length - 1], 0];
     const ticks = Array.from({ length: n }, (_, k) => k).filter(k => k % (n > 40 ? 8 : 4) === 0 || k === n - 1);
-    const series = arms.map(([a, c, name, dash]) => ({
-      color: css(c), dash, points: d[a][state.which].slice(0, L + 1).map((v, k) => [k, v[0]]),
-      band: d[a][state.which].slice(0, L + 1).map((v, k) => [k, v[1], v[2]]) }));
-    const lbl = { T: "the requested language T", S: "the question's language S", E: "English" }[state.which];
-    const { X, Y } = lineChart($("#lensChart"), { w: 1000, h: 380, m: { l: 58, r: 20, t: 20, b: 40 }, xs: [0, n - 1], ydom, xticks: ticks,
-      xlabel: "layer", ylabel: "log-prob. of a first token in " + state.which, series,
-      hover: { xs: Array.from({ length: L + 1 }, (_, k) => k), html: k => `<b>Layer ${k}</b>` +
-        arms.map(([a, c, name]) => tipRow(css(c), name, d[a][state.which][k][0].toFixed(2))).join("") } });
-    for (const s of series) { // the moving heads
+    const series = LANGS3.map(([k, c, , dash]) => ({ color: css(c), dash,
+      points: d[k].slice(0, L + 1).map((v, i) => [i, lg(v[0])]),
+      band: d[k].slice(0, L + 1).map((v, i) => [i, lg(v[1]), lg(v[2])]) }));
+    const { X, Y } = lineChart($("#lensChart"), { w: 1000, h: 380, m: { l: 64, r: 110, t: 20, b: 40 }, xs: [0, n - 1], ydom, yticks,
+      yfmt: v => pow10(Math.round(v)), xticks: ticks, xlabel: "layer", ylabel: "probability (log scale)", series,
+      hover: { xs: Array.from({ length: L + 1 }, (_, i) => i), html: i => `<b>${METHOD_NAMES[state.method]}, layer ${i}</b>` +
+        LANGS3.map(([k, c, name]) => tipRow(css(c), `first token in ${name}`, Math.exp(d[k][i][0]).toPrecision(2))).join("") } });
+    for (const [s, [, , name]] of series.map((s, i) => [s, LANGS3[i]])) { // moving heads with direct labels
       const [x, y] = s.points[s.points.length - 1];
       svgEl("circle", { cx: X(x), cy: Y(y), r: 5, fill: s.color, stroke: css("--surface-1"), "stroke-width": 2 }, $("#lensChart"));
+      svgEl("text", { x: X(x) + 10, y: Y(y) + 4, class: "lbl" }, $("#lensChart")).textContent = name;
     }
     out.textContent = `layer ${L} / ${n - 1}`;
-    dataTable($("#lensTable"), ["Layer", ...arms.map(a => a[2])], Array.from({ length: n }, (_, k) => [k, ...arms.map(([a]) => d[a][state.which][k][0].toFixed(2))]));
-    $("#lensChart").setAttribute("aria-label", `Logit lens for ${state.model}: log-probability of a first answer token in ${lbl}, by layer`);
+    dataTable($("#lensTable"), ["Layer", ...LANGS3.map(l => `P(first token in ${l[2]})`)],
+      Array.from({ length: n }, (_, i) => [i, ...LANGS3.map(([k]) => Math.exp(d[k][i][0]).toPrecision(2))]));
+    $("#lensChart").setAttribute("aria-label", `Logit lens for ${state.model}, ${METHOD_NAMES[state.method]}: probability of a first answer token in T, S and English, by layer`);
   }
   slider.oninput = () => { state.layer = +slider.value; draw(); };
   play.onclick = () => {
@@ -487,6 +431,7 @@ function lens(LE) {
       if (state.layer >= n - 1) { clearInterval(timer); timer = null; play.textContent = "▶"; }
     }, reduceMotion ? 0 : 110);
   };
+  methods();
   draw();
 }
 
