@@ -16,6 +16,7 @@ OUT = Path(__file__).resolve().parent / "static" / "data"
 MGSM = EXPERIMENTS / "mgsm" / "results"
 MODELS = {"llama-3.1-8b": "Llama-3.1-8B", "qwen3-8b": "Qwen3-8B", "qwen3-32b": "Qwen3-32B", "gemma3-12b": "Gemma-3-12B"}
 DEMO_MODEL, N_ITEMS, MAX_CHARS = "llama-3.1-8b", 4, 1600
+FIRST = "mgsm-0168"  # the paper figure's question; the demo opens on it, Spanish -> English
 ARMS = {"i": "instruction", "p": "instruction_steer_prompt"}
 PAIRS = [f"{s}-{t}" for s in LANGS for t in LANGS if s != t]
 
@@ -31,8 +32,9 @@ def answer(r):
 
 
 def demo():
-    """The test items on which the instruction alone most often answers in the wrong language while POLS succeeds:
-    the demo shows what goes wrong; the page gives every pair's success over all 200 items next to it."""
+    """The paper figure's question, then the test items on which the instruction alone most often answers in the
+    wrong language while POLS succeeds: the demo shows what goes wrong; the page gives every pair's success over all
+    200 items next to it."""
     gen = MGSM / DEMO_MODEL / "generations" / "test"
     rows = {(a, p): {r["id"]: r for r in load(gen / f"{arm}_{p}.jsonl")} for a, arm in ARMS.items() for p in PAIRS}
     native = {t: {r["id"]: r for r in load(gen / f"native_{t}.jsonl")} for t in LANGS}
@@ -42,7 +44,8 @@ def demo():
         return sum(not judge(rows["i", p][i]["response"], rows["i", p][i]["lang"])[0]
                    and correct(rows["p", p][i]) and judge(rows["p", p][i]["response"], rows["p", p][i]["lang"])[0]
                    for p in PAIRS)
-    items = sorted(test, key=lambda r: (-wins(r["id"]), r["id"]))[:N_ITEMS]
+    first = next(r for r in test if r["id"] == FIRST)
+    items = [first] + sorted((r for r in test if r["id"] != FIRST), key=lambda r: (-wins(r["id"]), r["id"]))[:N_ITEMS]
     return {
         "model": MODELS[DEMO_MODEL], "langs": LANGS, "names": {"en": "English", **NAMES}, "self": SELF_NAME,
         "instruction": INSTRUCTION,

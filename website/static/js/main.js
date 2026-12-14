@@ -111,7 +111,7 @@ function demo(D, P) {
     const x = D.items[item].pairs[p];
     return !x.i[2] && x.p[2] && x.p[3];
   });
-  [state.src, state.tgt] = ["en", "es"]; // the default pair
+  [state.src, state.tgt] = ["es", "en"]; // the default: the paper figure's example
 
   function chips(container, isTarget) {
     container.innerHTML = "";
