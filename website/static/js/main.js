@@ -7,6 +7,8 @@ const $ = (s, el = document) => el.querySelector(s);
 const pct = x => (x == null ? "–" : (100 * x).toFixed(1) + "%");
 const css = v => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const isLight = () => document.documentElement.dataset.theme === "light";
+const redraws = []; // the charts that read colors when drawn, redrawn when the theme changes
 
 function svgEl(tag, attrs = {}, parent) {
   const el = document.createElementNS(NS, tag);
@@ -197,6 +199,124 @@ function demo(D, P) {
   render();
 }
 
+// ---------- the method figure ----------
+const XHTML = "http://www.w3.org/1999/xhtml";
+const FLAG_ES = '<svg class="flag" viewBox="0 0 30 20"><rect width="30" height="20" fill="#c60b1e"/><rect y="5" width="30" height="10" fill="#ffc400"/></svg>';
+const FLAG_UK = '<svg class="flag" viewBox="0 0 60 30"><clipPath id="ukClip"><rect width="60" height="30"/></clipPath><g clip-path="url(#ukClip)"><rect width="60" height="30" fill="#012169"/><path d="M0,0 60,30M60,0 0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 60,30M60,0 0,30" stroke="#c8102e" stroke-width="2"/><path d="M30,0v30M0,15h60" stroke="#fff" stroke-width="10"/><path d="M30,0v30M0,15h60" stroke="#c8102e" stroke-width="6"/></g></svg>';
+function methodFigure() {
+  const svg = $("#methodFig");
+  const st = (el, style) => (el.setAttribute("style", style), el); // colors as CSS variables, so the theme applies
+  const text = (x, y, str, cls, style = "", anchor = "start") => {
+    const t = svgEl("text", { x, y, class: cls, "text-anchor": anchor }, svg);
+    t.textContent = str;
+    return st(t, style);
+  };
+  const box = (x, y, w, h, cls, html) => {
+    const fo = svgEl("foreignObject", { x, y, width: w, height: h }, svg);
+    const div = document.createElementNS(XHTML, "div");
+    div.className = "fo " + cls;
+    div.innerHTML = html;
+    fo.appendChild(div);
+  };
+  const defs = svgEl("defs", {}, svg);
+  const grad = svgEl("linearGradient", { id: "vecGrad", x1: 0, x2: 1, y1: 0, y2: 0 }, defs);
+  st(svgEl("stop", { offset: 0 }, grad), "stop-color:var(--instr)");
+  st(svgEl("stop", { offset: 1 }, grad), "stop-color:var(--pols)");
+  for (const [id, c] of [["arrS", "--instr"], ["arrT", "--pols"]]) {
+    const m = svgEl("marker", { id, viewBox: "0 0 10 10", refX: 8, refY: 5, markerWidth: 7, markerHeight: 7, orient: "auto-start-reverse" }, defs);
+    st(svgEl("path", { d: "M0,0 L10,5 L0,10 z" }, m), `fill:var(${c})`);
+  }
+  const arrow = (d, c, dash = "") => st(svgEl("path", { d, fill: "none", "marker-end": `url(#${c === "--pols" ? "arrT" : "arrS"})`,
+    "stroke-dasharray": dash }, svg), `stroke:var(${c});stroke-width:1.8`);
+
+  // ---- preprocessing: two clouds of sentence representations, their means and the vector between them
+  text(0, 20, "Preprocessing", "t-title");
+  const px = x => (x + 2.5) * 62.5, py = y => 40 + (8.35 - y) * 110; // the paper figure's coordinates, in cm
+  const es = [[1.7, 8.05], [2.0, 7.75], [2.4, 8.15], [2.8, 7.85], [3.2, 8.1], [3.5, 7.8], [2.2, 7.95], [1.9, 8.2], [3.0, 8], [2.6, 7.7], [3.4, 8.2], [2.6, 8.07]];
+  const en = [[7.7, 8.15], [8.0, 7.85], [8.4, 8.25], [8.8, 7.95], [9.2, 8.2], [9.5, 7.9], [8.2, 8.05], [7.9, 8.3], [9.0, 8.1], [8.6, 7.8], [9.4, 8.3], [8.6, 8.15]];
+  for (const [pts, c] of [[es, "--instr"], [en, "--pols"]])
+    for (const [x, y] of pts) st(svgEl("circle", { cx: px(x), cy: py(y), r: 4.5 }, svg), `fill:var(${c});opacity:0.55`);
+  st(svgEl("circle", { cx: px(2.0), cy: py(7.75), r: 6 }, svg), "fill:var(--instr);stroke:var(--text-primary);stroke-width:1.2");
+  st(svgEl("circle", { cx: px(9.4), cy: py(8.3), r: 6 }, svg), "fill:var(--pols);stroke:var(--text-primary);stroke-width:1.2");
+  text(px(2.0) - 6, py(7.75) + 24, "", "t", "fill:var(--instr);font-style:italic").innerHTML =
+    '“Hoy hace sol.” <tspan class="t-muted">(It is sunny today.)</tspan>';
+  text(px(9.4), py(8.3) - 12, "“It is sunny today.”", "t", "fill:var(--pols);font-style:italic", "middle");
+  const [mx1, my1, mx2, my2] = [px(2.6), py(7.98), px(8.6), py(8.05)];
+  st(svgEl("line", { x1: mx1, y1: my1, x2: mx2 - 12, y2: my2, "marker-end": "url(#arrT)" }, svg), "stroke:url(#vecGrad);stroke-width:3");
+  const diamond = (x, y, c) => st(svgEl("path", { d: `M${x},${y - 9} L${x + 9},${y} L${x},${y + 9} L${x - 9},${y} Z` }, svg),
+    `fill:var(${c});stroke:var(--text-primary);stroke-width:1.2`);
+  diamond(mx1, my1, "--instr");
+  diamond(mx2, my2, "--pols");
+  text(mx1 - 12, my1 - 12, "", "t", "fill:var(--instr);font-weight:700;font-size:15px", "end").innerHTML = 'μ<tspan font-size="10" dy="4">es</tspan>';
+  text(mx2 + 12, my2 + 24, "", "t", "fill:var(--pols);font-weight:700;font-size:15px").innerHTML = 'μ<tspan font-size="10" dy="4">en</tspan>';
+  const vx = (mx1 + mx2) / 2, vy = (my1 + my2) / 2;
+  const v = text(vx, vy - 14, "", "t", "fill:var(--pols);font-size:14px", "middle");
+  v.innerHTML = '<tspan font-style="italic" font-weight="700">v</tspan><tspan font-size="10" dy="4">es→en</tspan><tspan dy="-4"> = μ</tspan><tspan font-size="10" dy="4">en</tspan><tspan dy="-4"> − μ</tspan><tspan font-size="10" dy="4">es</tspan>';
+  st(svgEl("circle", { cx: 912, cy: 56, r: 5 }, svg), "fill:var(--instr)");
+  text(924, 60, "Spanish sentences", "t");
+  st(svgEl("circle", { cx: 912, cy: 78, r: 5 }, svg), "fill:var(--pols)");
+  text(924, 82, "English translations", "t");
+  text(905, 108, "mean hidden state at layer ℓ,", "t-muted");
+  text(905, 124, "over parallel FLORES-200 sentences", "t-muted");
+  st(svgEl("line", { x1: 0, x2: 1120, y1: 160, y2: 160 }, svg), "stroke:var(--grid)");
+
+  // ---- inference: the prompt, the LLM with steering at one layer on the prompt tokens, the two answers
+  text(0, 190, "Inference", "t-title");
+  box(0, 205, 230, 435, "src", `<div class="h">${FLAG_ES} Prompt</div><div class="sub">the question in Spanish</div>
+    Jimmy tiene $2 más que el doble de dinero que tiene Ethel. Si Ethel tiene $8, ¿cuánto dinero tiene Jimmy?
+    <b style="color:var(--text-primary)">Responde en inglés.</b>
+    <div class="tr">(Jimmy has $2 more than twice the money Ethel has. If Ethel has $8, how much money does Jimmy have?
+    Answer in English.)</div>`);
+  st(svgEl("rect", { x: 280, y: 205, width: 580, height: 355, rx: 10 }, svg), "fill:none;stroke:var(--border);stroke-width:1.2");
+  text(298, 230, "LLM with steering", "t", "font-weight:700;fill:var(--text-primary)");
+  const cx = k => 490 + 48 * k, ry = r => 290 + 23 * r;
+  text(cx(0) - 26, 262, "layer", "t-muted", "", "end");
+  ["1", "⋯", "15", "16", "17", "⋯", "32"].forEach((l, k) =>
+    text(cx(k), 262, l, k === 3 ? "t" : "t-muted", k === 3 ? "fill:var(--pols);font-weight:700" : "", "middle"));
+  text(cx(3), 246, "ℓ", "t", "fill:var(--pols);font-style:italic;font-weight:700", "middle");
+  ["<sys>", "Jimmy", "tiene", "…", "Responde", "en", "inglés.", "<asst>", "To", "find", "…"].forEach((t, r) =>
+    text(cx(0) - 26, ry(r) + 4, t, t.startsWith("<") ? "t t-mono" : "t", r <= 7 && r >= 1 ? "fill:var(--text-primary)" : "", "end"));
+  for (let r = 0; r <= 10; r++) for (let k = 0; k <= 6; k++) {
+    if (k === 1 || k === 5) { text(cx(k), ry(r) + 4, "⋯", "t-muted", "", "middle"); continue; }
+    const steered = k === 3 && r >= 1 && r <= 7;
+    st(svgEl("rect", { x: cx(k) - 15, y: ry(r) - 7.5, width: 30, height: 15, rx: 3 }, svg),
+      steered ? "fill:var(--pols);stroke:var(--pols);opacity:0.85" : "fill:var(--surface-2);stroke:var(--border)");
+  }
+  ["To", "find", "out", "…"].forEach((t, i) => text(cx(6) + 26, ry(7 + i) + 4, "→ " + t, "t"));
+  st(svgEl("line", { x1: 404, x2: 846, y1: ry(7.5), y2: ry(7.5), "stroke-dasharray": "4 4" }, svg), "stroke:var(--text-muted)");
+  const bracket = (x, y1, y2, dir, c) => st(svgEl("path", { d: `M${x + 6 * dir},${y1} h${-6 * dir} v${y2 - y1} h${6 * dir}`, fill: "none" }, svg),
+    `stroke:var(${c});stroke-width:1.6`);
+  bracket(396, ry(0) - 9, ry(7) + 9, 1, "--instr");
+  bracket(852, ry(7) - 9, ry(10) + 9, -1, "--pols");
+  st(svgEl("rect", { x: 330, y: 538, width: 22, height: 13, rx: 3 }, svg), "fill:var(--pols);opacity:0.85");
+  const lg = text(360, 549, "", "t");
+  lg.innerHTML = 'steered (+α<tspan font-style="italic">v</tspan>)';
+  st(svgEl("rect", { x: 470, y: 538, width: 22, height: 13, rx: 3 }, svg), "fill:var(--surface-2);stroke:var(--border)");
+  text(500, 549, "not steered", "t");
+  text(600, 549, "prompt tokens only, one layer", "t-muted");
+  // the vector goes into layer 16
+  arrow(`M${vx},${vy + 10} C${vx},${178} ${cx(3)},${172} ${cx(3)},${232}`, "--pols", "5 4");
+  // the prompt into the steered LLM, its answer out
+  arrow(`M232,${ry(3.5)} L276,${ry(3.5)}`, "--instr");
+  text(254, ry(3.5) - 8, "prompt", "t-muted", "fill:var(--instr)", "middle");
+  arrow(`M862,${ry(8.5)} C895,${ry(8.5)} 885,300 916,300`, "--pols");
+  text(889, 292, "answer", "t-muted", "fill:var(--pols)", "middle");
+  box(920, 205, 200, 195, "tgt", `<div class="h">${FLAG_UK} Instruction + POLS</div>
+    To find out how much money Jimmy has, we need to follow these steps: … double of that is 2 x $8 = $16. …
+    Therefore, Jimmy has $18.<div class="verdict">✓ correct, in English</div>`);
+  // without steering
+  st(svgEl("rect", { x: 280, y: 600, width: 580, height: 40, rx: 10 }, svg), "fill:var(--surface-2);stroke:var(--border)");
+  text(570, 625, "standard LLM (no steering)", "t", "", "middle");
+  arrow("M232,620 L276,620", "--instr");
+  text(254, 612, "prompt", "t-muted", "fill:var(--instr)", "middle");
+  arrow("M862,620 L916,620", "--instr");
+  text(889, 612, "answer", "t-muted", "fill:var(--instr)", "middle");
+  box(920, 415, 200, 247, "src", `<div class="h">${FLAG_ES} Instruction only</div>
+    Primero, debemos encontrar el doble del dinero que tiene Ethel. El doble de $8 es 2 x $8 = $16. … Entonces,
+    Jimmy tiene $16 + $2 = $18.<div class="tr">(First, we need to find double the money Ethel has. Double $8 is
+    2 x $8 = $16. … So Jimmy has $16 + $2 = $18.)</div><div class="verdict">✗ correct, but in Spanish</div>`);
+}
+
 // ---------- the main table ----------
 function table1(T) {
   const el = $("#table1");
@@ -227,11 +347,17 @@ function table1(T) {
 }
 
 // ---------- the pair map ----------
-function seqColor(v) { // sequential blue on the dark surface: dark = low, light = high
-  return interp([[0, [24, 38, 58]], [0.5, [42, 120, 214]], [1, [205, 226, 251]]], v);
+function seqColor(v) { // sequential blue: from the surface (low) to full strength (high), per theme
+  return interp(isLight() ? [[0, [232, 240, 251]], [0.5, [85, 152, 231]], [1, [13, 54, 107]]]
+                          : [[0, [24, 38, 58]], [0.5, [42, 120, 214]], [1, [205, 226, 251]]], v);
 }
-function divColor(v) { // diverging: red (worse than the instruction), gray, blue (better); v in [-1, 1]
-  return interp([[-1, [230, 103, 103]], [0, [56, 56, 53]], [1, [57, 135, 229]]], Math.max(-1, Math.min(1, v)));
+function divColor(v) { // diverging: red (worse than the instruction), neutral gray, blue (better); v in [-1, 1]
+  return interp(isLight() ? [[-1, [227, 73, 72]], [0, [240, 239, 236]], [1, [42, 120, 214]]]
+                          : [[-1, [230, 103, 103]], [0, [56, 56, 53]], [1, [57, 135, 229]]], Math.max(-1, Math.min(1, v)));
+}
+function cellText(v, gain) { // ink that stays readable on the cell's color
+  if (gain) return isLight() && Math.abs(v) / 0.6 > 0.55 ? "#ffffff" : isLight() ? "#0b0b0b" : "#f0efec";
+  return isLight() ? (v > 0.45 ? "#ffffff" : "#0b0b0b") : (v > 0.62 ? "#0b0b0b" : "#f0efec");
 }
 function interp(stops, v) {
   for (let k = 1; k < stops.length; k++) if (v <= stops[k][0]) {
@@ -267,7 +393,7 @@ function pairMap(D, P) {
         fill: v == null ? "url(#hatch)" : gain ? divColor(v / 0.6) : seqColor(v) }, svg);
       if (v != null) {
         const t = svgEl("text", { x: x + c / 2, y: y + c / 2 + 4, "text-anchor": "middle", "font-size": 10.5, "pointer-events": "none",
-          fill: !gain && v > 0.62 ? "#0b0b0b" : "#f0efec" }, svg);
+          fill: cellText(v, gain) }, svg);
         t.textContent = gain ? (v > 0 ? "+" : "") + Math.round(100 * v) : Math.round(100 * v);
       }
       if (tuning) svgEl("circle", { cx: x + c - 6, cy: y + 6, r: 2.5, fill: css("--text-secondary"), "pointer-events": "none" }, svg);
@@ -297,6 +423,7 @@ function pairMap(D, P) {
     dataTable($("#heatTable"), ["Pair", ...METHODS.map(([k]) => name(k))],
       Object.entries(data).map(([p, d]) => [p, ...METHODS.map(([k]) => d[k] == null ? "–" : pct(d[k]))]));
   }
+  redraws.push(draw);
   draw();
 }
 
@@ -376,6 +503,7 @@ function strength(TR) {
       ...d.pols.map(r => ["POLS", r.alpha, pct(r.success), pct(r.in_lang), pct(r.accuracy)])];
     dataTable($("#tradeTable"), ["Method", "α", "Success", "In T", "Accuracy"], rows);
   }
+  redraws.push(draw);
   draw();
 }
 
@@ -447,12 +575,25 @@ function lens(LE) {
     }, reduceMotion ? 0 : 110);
   };
   methods();
+  redraws.push(draw);
   draw();
 }
 
 // ---------- start ----------
 $("#copyBib").onclick = () => navigator.clipboard.writeText($("#bib").textContent).then(() => ($("#copyBib").textContent = "Copied"));
 heroField();
+methodFigure();
+function setTheme(t, save) {
+  document.documentElement.dataset.theme = t;
+  if (save) try { localStorage.setItem("theme", t); } catch (e) { /* private mode: the choice lasts for this page */ }
+  redraws.forEach(f => f());
+}
+$("#themeToggle").onclick = () => setTheme(isLight() ? "dark" : "light", true);
+matchMedia("(prefers-color-scheme: light)").addEventListener("change", e => {
+  let saved = null;
+  try { saved = localStorage.getItem("theme"); } catch (err) { /* no storage */ }
+  if (!saved) setTheme(e.matches ? "light" : "dark", false);
+});
 const VERSION = "__VERSION__"; // replaced by the commit on deploy, so that a new deploy is never served from a cache
 const get = f => fetch(`static/data/${f}.json?v=${VERSION}`).then(r => r.json());
 Promise.all(["demo", "pairs", "tradeoff", "lens", "table1"].map(get)).then(([D, P, TR, LE, T1]) => {

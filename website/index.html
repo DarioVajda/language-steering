@@ -6,6 +6,12 @@
   <title>POLS: Steering the Output Language of LLMs without Sacrificing Reasoning</title>
   <meta name="description" content="Prompt-Only Language Steering (POLS): make an LLM answer in the requested language while it keeps its reasoning. Interactive results on MGSM and MMLU-ProX across four models and 110 language pairs.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='12' fill='none' stroke='%233987e5' stroke-width='4'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%233987e5'/%3E%3C/svg%3E">
+  <script>
+    // the theme before the first paint: the visitor's own choice if saved, else the system setting
+    let saved = null;
+    try { saved = localStorage.getItem("theme"); } catch (e) { /* no storage */ }
+    document.documentElement.dataset.theme = saved || (matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+  </script>
   <link rel="stylesheet" href="static/css/style.css?v=__VERSION__">
 </head>
 <body>
@@ -19,6 +25,10 @@
     <a href="#strength">Strength</a>
     <a href="#lens">Logit lens</a>
     <a href="https://github.com/DarioVajda/language-steering">Code</a>
+    <button class="theme-toggle" id="themeToggle" aria-label="Switch between light and dark theme" title="Light or dark theme">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+    </button>
   </div>
 </nav>
 
@@ -89,7 +99,12 @@
     <p class="lead">The prompt is the question in language S followed by <em>“Answer in T.”</em>, written in S. POLS
       adds a language vector to the residual stream of one middle layer, at the prompt tokens only; the generated
       tokens are left alone, so the model reasons as it would without steering.</p>
-    <div class="figure"><img src="static/images/main_figure.png" alt="POLS on a Spanish question with the answer wanted in English: the language vector is added at one layer on the prompt tokens only, and the model answers in English and correctly."></div>
+    <div class="mfig"><svg id="methodFig" viewBox="0 0 1120 665" role="img" aria-label="POLS on a real example: a Spanish question with the answer wanted in English. Top: the language vector is the difference between the mean hidden states of English and Spanish sentences. Bottom: at inference, the vector is added at layer 16 to the prompt tokens only; the steered model answers correctly in English, the model with the instruction alone answers correctly but in Spanish."></svg>
+      <p class="caption">A real example: Llama-3.1-8B on an MGSM question asked in Spanish, the answer wanted in English. Top: the
+        language vector is the difference between the mean hidden states of parallel sentences (the dots are
+        illustrative). Bottom: at inference, the vector is added to the prompt tokens only, at one layer (16, chosen on
+        dev). With the instruction alone, the model answers correctly but in Spanish; with POLS, correctly and in
+        English.</p></div>
     <div class="steps">
       <div class="step"><div class="n">STEP 1</div><h4>Language means</h4>
         <p>Run the model on parallel FLORES-200 sentences and average the hidden state at layer ℓ over all tokens:
