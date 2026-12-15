@@ -31,4 +31,4 @@ where = ["src"]
 [tool.isort]
 profile = "black"
 line_length = 120
-known_first_party = ["pols", "experiments"]
+known_first_party = ["langsteer", "lape", "pols", "recover"]

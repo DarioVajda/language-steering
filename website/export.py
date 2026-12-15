@@ -2,18 +2,18 @@
 Llama-3.1-8B for the steering demo, per-pair success, the strength trade-off and the logit lens. CPU, about a minute
 (the language of each demo answer is judged with fastText, as in the paper).
 
-Usage: python -m experiments.mgsm.strength_tradeoff && python website/export.py   ->  website/static/data/*.json
+Usage: python -m langsteer.mgsm.strength_tradeoff && python website/export.py   ->  website/static/data/*.json
 """
 import json
 from pathlib import Path
 
-from pols.judge import correct, judge, load
-from pols.languages import INSTRUCTION, LANGS, NAMES, SELF_NAME
-from pols.mgsm import split
-from pols.paths import EXPERIMENTS
+from langsteer.judge import correct, judge, load
+from langsteer.languages import INSTRUCTION, LANGS, NAMES, SELF_NAME
+from langsteer.mgsm import split
+from langsteer.paths import RESULTS
 
 OUT = Path(__file__).resolve().parent / "static" / "data"
-MGSM = EXPERIMENTS / "mgsm" / "results"
+MGSM = RESULTS / "mgsm"
 MODELS = {"llama-3.1-8b": "Llama-3.1-8B", "qwen3-8b": "Qwen3-8B", "qwen3-32b": "Qwen3-32B", "gemma3-12b": "Gemma-3-12B"}
 DEMO_MODEL, N_ITEMS, MAX_CHARS = "llama-3.1-8b", 4, 1600
 FIRST = "mgsm-0168"  # the paper figure's question; the demo opens on it, Spanish -> English
@@ -76,7 +76,7 @@ def pairs():
 
 
 def tradeoff():
-    """Dev means over the tuning pairs along each method's strength grid (experiments.mgsm.strength_tradeoff)."""
+    """Dev means over the tuning pairs along each method's strength grid (langsteer.mgsm.strength_tradeoff)."""
     d = json.loads((MGSM / "strength_tradeoff.json").read_text())
     out = {}
     for m, name in MODELS.items():

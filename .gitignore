@@ -3,16 +3,16 @@ __pycache__/
 *.egg-info/
 logs/
 
-# raw data: python -m pols.data
+# raw data: python -m langsteer.data
 /data/
 
-# per-item generations, steering vectors and claim files (regenerable, tens of GB); the summaries in results/ are kept
-experiments/*/results/*/generations/
-experiments/mmlu_prox/results/*/*_items.json
-experiments/lape/results/*/activations/
-experiments/lape/results/*/masks/
-experiments/lape/results/*/claims/
-experiments/validation/results/*.jsonl
+# per-item generations, steering vectors and claim files (regenerable, tens of GB); the summaries are kept
+experiments/results/*/*/generations/
+experiments/results/mmlu_prox/*/*_items.json
+experiments/results/lape/*/activations/
+experiments/results/lape/*/masks/
+experiments/results/lape/*/claims/
+experiments/results/validation/*.jsonl
 
-# the paper's LaTeX source (a separate repository); the paper_*.py scripts write its tables into paper/figures/
+# the paper's LaTeX source (a separate repository); langsteer.paper writes its tables into paper/figures/
 /paper/
