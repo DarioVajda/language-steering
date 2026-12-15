@@ -27,10 +27,9 @@ language identifier).
   straight to the test runs: per model, in `results/mgsm/<model>/generations/`, the language vectors (`vectors.pt`,
   `recover/vectors.pt`), the chosen settings (`chosen*.json`, `*/chosen.json`, with the dev grids in
   `*/dev_grid.json`), and in `results/lape/<model>/masks/` the LAPE neurons with the average activations their
-  intervention adds. A study skips its dev grid while its
-  choice exists; delete the `chosen*.json` files to tune again, or `masks/` to identify the neurons again. MMLU-ProX
-  reuses these settings; LCB tunes its own on its dev split. Rebuilding `mgsm.steering`'s summary needs the dev
-  generations, since it reports the dev grid from them.
+  intervention adds. A study skips its dev grid while its choice exists; delete the `chosen*.json` files to tune
+  again, or `masks/` to identify the neurons again. MMLU-ProX reuses these settings; LCB tunes its own on its dev
+  split. Rebuilding `mgsm.steering`'s summary needs the dev generations, since it reports the dev grid from them.
 * **The evaluation data** (the MGSM, MMLU-ProX and LCB items with their dev/test splits, and the language pairs) is on
   Hugging Face: [`DarioVajda/language-steering-eval`](https://huggingface.co/datasets/DarioVajda/language-steering-eval).
   The code builds the same items from the original datasets (`python -m langsteer.data`).
