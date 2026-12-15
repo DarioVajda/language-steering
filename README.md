@@ -1,6 +1,7 @@
 <h1 align="center">Steering the Output Language of LLMs without Sacrificing Reasoning Capabilities</h1>
 
 <p align="center">
+  <a href="website/static/language-steering.pdf"><img src="https://img.shields.io/badge/Paper-PDF-b31b1b" alt="Paper (PDF)"></a>
   <a href="https://dariovajda.github.io/language-steering/"><img src="https://img.shields.io/badge/Project-Page-5b2a86" alt="Project Page"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue" alt="License: MIT"></a>
 </p>
