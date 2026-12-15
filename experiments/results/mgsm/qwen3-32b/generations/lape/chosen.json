@@ -1,0 +1,7 @@
+{
+ "config": "additive_act_1",
+ "method": "additive",
+ "deactivate": false,
+ "ratio": 1,
+ "mean_success": 0.7963636363636364
+}

@@ -1,0 +1,6 @@
+{
+ "alpha": 0.5,
+ "restore_norm": true,
+ "mean_success": 0.5836363636363637,
+ "at_grid_edge": false
+}

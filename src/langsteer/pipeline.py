@@ -2,7 +2,8 @@
 
 A study is a list of stages (dev grid, selection, test, analysis, ...), each a list of tasks; a task writes one
 output file, and is done when that file exists. The tasks of a stage are known once the stages before it are done (a
-selection decides what a test runs), so a worker works on the first stage that is not done:
+selection decides what a test runs), so a worker works on the first stage that is not done. A stage with `until` is
+done once that file exists: a dev grid is skipped when its choice is already made (as for the shipped MGSM settings):
 
     work(stages, claims, prepare)
 
@@ -49,6 +50,7 @@ class Stage:
     name: str
     tasks: Callable[[], list]  # [Task], called once the stages before are done
     gpu: bool = True  # whether its tasks need a GPU (for when a helper can leave)
+    until: object = None  # a Path: once it exists, the stage is not needed (a dev grid once its choice is made)
 
 
 class Claim:
@@ -87,6 +89,8 @@ def scan(stages, claims):
     """(free tasks, whether every stage is done, whether a later stage needs a GPU): the tasks of the first stage that
     is not done whose output does not exist and whose claim is not held."""
     for k, stage in enumerate(stages):
+        if stage.until is not None and stage.until.exists():
+            continue
         tasks = stage.tasks()
         todo = [t for t in tasks if not t.output.exists()]
         if todo:

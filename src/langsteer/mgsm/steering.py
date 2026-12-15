@@ -168,7 +168,7 @@ def vectors():
 def stages():
     task = lambda stage: lambda: [unit_task(stage, n, u) for n, u in units(stage).items()]
     return [pipeline.Stage("vectors", lambda: [pipeline.Task("vectors", GEN / "vectors.pt", vectors)]),
-            pipeline.Stage("dev", task("dev")),
+            pipeline.Stage("dev", task("dev"), until=GEN / "chosen_instruction.json"),
             pipeline.Stage("select", lambda: [pipeline.Task("select", GEN / "chosen_instruction.json", select,
                                                             gpu=False)], gpu=False),
             pipeline.Stage("test", task("test")),

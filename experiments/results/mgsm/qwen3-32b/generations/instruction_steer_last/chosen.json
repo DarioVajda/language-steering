@@ -1,0 +1,138 @@
+{
+ "layer": 32,
+ "alpha": 2,
+ "mean_success": 0.7600000000000001,
+ "pols": {
+  "layer": 40,
+  "alpha": 1,
+  "mean_success_pols": 0.7927272727272728,
+  "mean_success_last": 0.7454545454545454
+ },
+ "grid": [
+  {
+   "layer": 16,
+   "alpha": 0.25,
+   "mean_success": 0.6272727272727272
+  },
+  {
+   "layer": 16,
+   "alpha": 0.5,
+   "mean_success": 0.6345454545454545
+  },
+  {
+   "layer": 16,
+   "alpha": 1,
+   "mean_success": 0.6563636363636364
+  },
+  {
+   "layer": 16,
+   "alpha": 2,
+   "mean_success": 0.6909090909090908
+  },
+  {
+   "layer": 16,
+   "alpha": 3,
+   "mean_success": 0.7036363636363635
+  },
+  {
+   "layer": 24,
+   "alpha": 0.25,
+   "mean_success": 0.6345454545454545
+  },
+  {
+   "layer": 24,
+   "alpha": 0.5,
+   "mean_success": 0.6454545454545454
+  },
+  {
+   "layer": 24,
+   "alpha": 1,
+   "mean_success": 0.6672727272727271
+  },
+  {
+   "layer": 24,
+   "alpha": 2,
+   "mean_success": 0.7090909090909091
+  },
+  {
+   "layer": 24,
+   "alpha": 3,
+   "mean_success": 0.6781818181818182
+  },
+  {
+   "layer": 32,
+   "alpha": 0.25,
+   "mean_success": 0.650909090909091
+  },
+  {
+   "layer": 32,
+   "alpha": 0.5,
+   "mean_success": 0.6763636363636364
+  },
+  {
+   "layer": 32,
+   "alpha": 1,
+   "mean_success": 0.729090909090909
+  },
+  {
+   "layer": 32,
+   "alpha": 2,
+   "mean_success": 0.7600000000000001
+  },
+  {
+   "layer": 32,
+   "alpha": 3,
+   "mean_success": 0.7436363636363637
+  },
+  {
+   "layer": 40,
+   "alpha": 0.25,
+   "mean_success": 0.6636363636363637
+  },
+  {
+   "layer": 40,
+   "alpha": 0.5,
+   "mean_success": 0.6963636363636364
+  },
+  {
+   "layer": 40,
+   "alpha": 1,
+   "mean_success": 0.7454545454545454
+  },
+  {
+   "layer": 40,
+   "alpha": 2,
+   "mean_success": 0.7581818181818182
+  },
+  {
+   "layer": 40,
+   "alpha": 3,
+   "mean_success": 0.7163636363636363
+  },
+  {
+   "layer": 48,
+   "alpha": 0.25,
+   "mean_success": 0.6581818181818182
+  },
+  {
+   "layer": 48,
+   "alpha": 0.5,
+   "mean_success": 0.7036363636363636
+  },
+  {
+   "layer": 48,
+   "alpha": 1,
+   "mean_success": 0.7545454545454546
+  },
+  {
+   "layer": 48,
+   "alpha": 2,
+   "mean_success": 0.7036363636363636
+  },
+  {
+   "layer": 48,
+   "alpha": 3,
+   "mean_success": 0.7
+  }
+ ]
+}

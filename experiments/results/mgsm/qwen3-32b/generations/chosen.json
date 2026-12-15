@@ -1,0 +1,27 @@
+{
+ "steer": {
+  "layer": 16,
+  "alpha": 1,
+  "mean_success": 0.6109090909090908
+ },
+ "instruction_steer": {
+  "layer": 40,
+  "alpha": 0.5,
+  "mean_success": 0.7890909090909091
+ },
+ "steer_prompt": {
+  "layer": 48,
+  "alpha": 2,
+  "mean_success": 0.6509090909090909
+ },
+ "instruction_steer_prompt": {
+  "layer": 40,
+  "alpha": 1,
+  "mean_success": 0.7927272727272728
+ },
+ "instruction_en_steer_prompt": {
+  "layer": 48,
+  "alpha": 1,
+  "mean_success": 0.8018181818181819
+ }
+}

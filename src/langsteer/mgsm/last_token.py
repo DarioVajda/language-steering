@@ -135,7 +135,7 @@ def task(name, path, layer, alpha, items):
 def stages():
     dev = lambda: [task(f"dev/{n}", OUT / "dev" / f"{n}.jsonl", *u) for n, u in dev_units().items()]
     test = lambda: [task(f"test/{n}", OUT / "test" / f"{n}.jsonl", *u) for n, u in test_units().items()]
-    return [pipeline.Stage("dev", dev),
+    return [pipeline.Stage("dev", dev, until=OUT / "chosen.json"),
             pipeline.Stage("select", lambda: [pipeline.Task("select", OUT / "chosen.json", select, gpu=False)],
                            gpu=False),
             pipeline.Stage("test", test),

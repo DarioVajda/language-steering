@@ -1,0 +1,163 @@
+{
+ "layer": 24,
+ "alpha": 1,
+ "mean_success": 0.6745454545454547,
+ "pols": {
+  "layer": 28,
+  "alpha": 1,
+  "mean_success_pols": 0.6781818181818182,
+  "mean_success_last": 0.64
+ },
+ "grid": [
+  {
+   "layer": 8,
+   "alpha": 0.25,
+   "mean_success": 0.3781818181818182
+  },
+  {
+   "layer": 8,
+   "alpha": 0.5,
+   "mean_success": 0.4218181818181818
+  },
+  {
+   "layer": 8,
+   "alpha": 1,
+   "mean_success": 0.46181818181818185
+  },
+  {
+   "layer": 8,
+   "alpha": 2,
+   "mean_success": 0.5690909090909092
+  },
+  {
+   "layer": 8,
+   "alpha": 3,
+   "mean_success": 0.5745454545454545
+  },
+  {
+   "layer": 12,
+   "alpha": 0.25,
+   "mean_success": 0.3854545454545455
+  },
+  {
+   "layer": 12,
+   "alpha": 0.5,
+   "mean_success": 0.4290909090909091
+  },
+  {
+   "layer": 12,
+   "alpha": 1,
+   "mean_success": 0.5363636363636364
+  },
+  {
+   "layer": 12,
+   "alpha": 2,
+   "mean_success": 0.5545454545454546
+  },
+  {
+   "layer": 12,
+   "alpha": 3,
+   "mean_success": 0.450909090909091
+  },
+  {
+   "layer": 16,
+   "alpha": 0.25,
+   "mean_success": 0.4
+  },
+  {
+   "layer": 16,
+   "alpha": 0.5,
+   "mean_success": 0.43818181818181823
+  },
+  {
+   "layer": 16,
+   "alpha": 1,
+   "mean_success": 0.5218181818181816
+  },
+  {
+   "layer": 16,
+   "alpha": 2,
+   "mean_success": 0.6127272727272727
+  },
+  {
+   "layer": 16,
+   "alpha": 3,
+   "mean_success": 0.5927272727272728
+  },
+  {
+   "layer": 20,
+   "alpha": 0.25,
+   "mean_success": 0.3945454545454546
+  },
+  {
+   "layer": 20,
+   "alpha": 0.5,
+   "mean_success": 0.43636363636363634
+  },
+  {
+   "layer": 20,
+   "alpha": 1,
+   "mean_success": 0.6018181818181818
+  },
+  {
+   "layer": 20,
+   "alpha": 2,
+   "mean_success": 0.5981818181818181
+  },
+  {
+   "layer": 20,
+   "alpha": 3,
+   "mean_success": 0.5618181818181818
+  },
+  {
+   "layer": 24,
+   "alpha": 0.25,
+   "mean_success": 0.4454545454545455
+  },
+  {
+   "layer": 24,
+   "alpha": 0.5,
+   "mean_success": 0.5636363636363636
+  },
+  {
+   "layer": 24,
+   "alpha": 1,
+   "mean_success": 0.6745454545454547
+  },
+  {
+   "layer": 24,
+   "alpha": 2,
+   "mean_success": 0.6581818181818182
+  },
+  {
+   "layer": 24,
+   "alpha": 3,
+   "mean_success": 0.6363636363636364
+  },
+  {
+   "layer": 28,
+   "alpha": 0.25,
+   "mean_success": 0.4454545454545455
+  },
+  {
+   "layer": 28,
+   "alpha": 0.5,
+   "mean_success": 0.5236363636363637
+  },
+  {
+   "layer": 28,
+   "alpha": 1,
+   "mean_success": 0.64
+  },
+  {
+   "layer": 28,
+   "alpha": 2,
+   "mean_success": 0.6436363636363637
+  },
+  {
+   "layer": 28,
+   "alpha": 3,
+   "mean_success": 0.6272727272727273
+  }
+ ]
+}

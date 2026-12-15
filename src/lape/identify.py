@@ -234,7 +234,7 @@ def stages(model):
         for r in TOP_RATES:  # the last one last: it marks the task done
             pipeline.save_torch(masks_path(model, r), masks[r])
 
-    return [pipeline.Stage("record", lambda: [record_task(L) for L in LANGS]),
+    return [pipeline.Stage("record", lambda: [record_task(L) for L in LANGS], until=masks_path(model, max(TOP_RATES))),
             pipeline.Stage("identify", lambda: [pipeline.Task("identify", masks_path(model, max(TOP_RATES)),
                                                                identify_all, gpu=False)], gpu=False)]
 

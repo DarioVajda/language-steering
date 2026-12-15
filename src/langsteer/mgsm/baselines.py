@@ -165,7 +165,7 @@ class Method:
         else:
             first = pipeline.Stage("vectors", lambda: [pipeline.Task("vectors", VECTORS, make_vectors)])
         return [first,
-                pipeline.Stage("dev", self.dev_tasks),
+                pipeline.Stage("dev", self.dev_tasks, until=self.out / "chosen.json"),
                 pipeline.Stage("select", lambda: [pipeline.Task("select", self.out / "chosen.json", self.select,
                                                                 gpu=False)], gpu=False),
                 pipeline.Stage("test", self.test_tasks),
