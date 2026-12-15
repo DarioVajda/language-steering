@@ -14,5 +14,5 @@ experiments/results/lape/*/masks/
 experiments/results/lape/*/claims/
 experiments/results/validation/*.jsonl
 
-# the paper's LaTeX source (a separate repository); langsteer.paper writes its tables into paper/figures/
+# the paper's LaTeX source (a separate repository)
 /paper/

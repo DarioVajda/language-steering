@@ -121,7 +121,7 @@ src/
   recover/           the ReCoVeR baseline
   lape/              the LAPE baseline: neuron identification and intervention
   langsteer/         the experiments: generation, scoring, statistics, the task engine, and one subpackage per
-                     benchmark (mgsm, lcb, mmlu_prox), the analyses, the LLM-judge audit and the paper's tables
+                     benchmark (mgsm, lcb, mmlu_prox), the analyses and the LLM-judge audit
 experiments/
   *.sh               one script per benchmark or group of studies, and slurm.sh to submit one
   results/           the summaries of every run: mgsm, lcb, mmlu_prox, lape, checks, validation

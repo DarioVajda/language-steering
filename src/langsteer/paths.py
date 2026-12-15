@@ -8,4 +8,3 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 RAW = ROOT / "data" / "raw_data"
 RESULTS = Path(os.environ.get("LANGSTEER_RESULTS", ROOT / "experiments" / "results"))
-PAPER_FIGURES = ROOT / "paper" / "figures"  # where langsteer.paper writes the paper's tables and figures

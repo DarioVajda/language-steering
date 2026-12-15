@@ -18,9 +18,9 @@ machine (or in another job), run the same command there with --helper, which mak
 more can come their way instead of waiting for the end of the study. Each line of a worker's output is prefixed
 with its GPU and model.
 
---models defaults to the four models of the paper. Commands that take no model (langsteer.data, langsteer.paper.*,
-and the checks over all models: analysis.check_instructions, analysis.sensitivity, analysis.switch_check) are run
-directly, e.g. python -m langsteer.paper.per_pair.
+--models defaults to the four models of the paper. Commands that take no model (langsteer.data and the checks over all
+models: analysis.check_instructions, analysis.sensitivity, analysis.switch_check) are run directly, e.g.
+python -m langsteer.analysis.sensitivity.
 """
 import argparse
 import os

@@ -17,14 +17,13 @@ language identifier).
   from another machine (the same command with `--helper`). An analysis task is skipped like any other once its output
   exists: after adding arms or runs, rerun the analysis itself (e.g. `mmlu_prox.experiment analyse`).
 * **The scripts** in this folder run the studies in order, one line per study: `mgsm.sh`, `lape.sh`, `lcb.sh`,
-  `mmlu_prox.sh`, `ablation.sh`, `analysis.sh`, `validation.sh` and `paper.sh`. Each takes the models as arguments
+  `mmlu_prox.sh`, `ablation.sh`, `analysis.sh` and `validation.sh`. Each takes the models as arguments
   and the number of GPUs in `GPUS`, e.g. `GPUS=4 bash experiments/mgsm.sh llama-3.1-8b`. On a Slurm cluster,
   `bash experiments/slurm.sh <gpus> [sbatch options --] <script> [models]` submits one as a job on one node.
 * **Models** are loaded from the Hugging Face cache; download them first (`hf download <model id>`).
 * **Outputs**: `results/<benchmark>/<model>/`. The per-item generations (`generations/`, about 35 GB in all) are not in
   the repository; the JSON summaries computed from them are, and every table can be rebuilt from those.
-* **The paper's tables**: `langsteer.paper` (`paper.sh`) writes LaTeX into `paper/figures/` (the paper's source, not
-  part of this repository). The other figures were typed in from the JSON summaries named below.
+* **The paper's tables and figures** were made from the JSON summaries named below.
 
 The order: `mgsm.sh` (it chooses the layer and α every other benchmark reuses), `lape.sh` (the LAPE neurons, before the
 LAPE runs of `mgsm.sh`, `lcb.sh` and `mmlu_prox.sh`), `lcb.sh`, `mmlu_prox.sh`, then the ablations, analyses and
@@ -149,7 +148,7 @@ effect on the language without its cost to reasoning (`langsteer.lcb`).
 
 LPR on test (%), mean over the six languages: the instruction reaches 90.4, 87.3, 92.6 and 15.7 (Llama-3.1-8B,
 Qwen3-8B, Qwen3-32B, Gemma-3-12B), POLS 95.6, 95.9, 95.6 and 94.9, and ReCoVeR 98.5, 96.8, 98.0 and 97.8. The
-per-language table is in the paper's appendix (`langsteer.paper.lcb`).
+per-language table is in the paper's appendix.
 
 ## LAPE: language-specific neurons
 
@@ -192,7 +191,7 @@ gpt-oss-120b, re-labels random samples, without being told the languages involve
    on MMLU-ProX, stratified by how the parser read the letter.
 2. `judge`: the judge's labels (one GPU node; resumable).
 3. `analyse`: agreement, Cohen's κ, and the change of success or accuracy if the judge were right, with bootstrap
-   CIs -> `results/validation/summary.json`; `langsteer.paper.validation` writes the paper's table.
+   CIs -> `results/validation/summary.json`.
 
 The language check never accepts a response the judge rejects. It rejects some correct ones, mostly in Swahili, so
 success is slightly underestimated for all methods alike. The parser almost always agrees with the judge when it reads
@@ -226,7 +225,6 @@ src/langsteer/
   mmlu_prox/             MMLU-ProX: data, prompts and parsing, the experiment, tests
   analysis/              Section 5 and the appendix checks
   validation/            the LLM-judge audit
-  paper/                 the paper's generated tables and figures
 src/pols/, src/recover/, src/lape/   the three methods: vectors (or neurons), hooks, checks
 ```
 
