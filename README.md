@@ -76,7 +76,7 @@ Recommended environment: **Python 3.10, PyTorch 2.14.1+cu130 and transformers 5.
 
 ```bash
 pip install -r requirements.txt && pip install -e .
-python -m pols.data          # MGSM, MMLU-ProX, LCB, FLORES-200 and the fastText language identifier -> data/raw_data/
+python -m langsteer.data     # MGSM, MMLU-ProX, LCB, FLORES-200 and the fastText language identifier -> data/raw_data/
 ```
 
 ---
@@ -95,35 +95,36 @@ print(pols([question], src="es", tgt="en", steer=False)[0])  # the instruction a
 ```
 
 The first call computes the two language means from FLORES-200 (a few seconds on one GPU). Any of the 11 MGSM
-languages can be the source or the target: `en bn de es fr ja ru sw te th zh`. Lower-level pieces are in
-[`src/pols/`](src/pols): `Model.generate` takes any steering vector, layer(s) and prompt/answer span, and also runs the
-ReCoVeR and LAPE baselines.
+languages can be the source or the target: `en bn de es fr ja ru sw te th zh`. The method's pieces (the vectors and
+the steering hook) are in [`src/pols/`](src/pols), and the two baselines in [`src/recover/`](src/recover) (ReCoVeR) and
+[`src/lape/`](src/lape) (LAPE); each is an intervention of `langsteer.model.Model.generate`, which takes any of them.
 
 ---
 
 ## 🔁 Reproducing the paper
 
-Every table and figure comes from a script in [`experiments/`](experiments/README.md), which also maps each one to its
-command. The generations (about 35 GB) are not in the repository, but the summaries every table is computed from are,
-in `experiments/*/results/`. For example, the main MGSM run of one model on a node with 4 GPUs:
+Every table and figure comes from the experiment harness in [`src/langsteer/`](src/langsteer), run by the scripts in
+[`experiments/`](experiments/README.md), whose README maps each table and figure to its command. The generations
+(about 35 GB) are not in the repository, but the summaries every table is computed from are, in
+`experiments/results/`. For example, the MGSM study of one model on a node with 4 GPUs:
 
 ```bash
-bash experiments/mgsm/run.sh llama-3.1-8b 4 1        # vectors, dev grid, selection, test, tables
+GPUS=4 bash experiments/mgsm.sh llama-3.1-8b   # vectors, dev grid, selection, test, baselines, tests
 ```
 
 The study's history, including the experiments that did not make it into the paper, is in
 [`experiments/LOG.md`](experiments/LOG.md).
 
 ```
-src/pols/            the library: model and steering, languages, MGSM, scoring, statistics, LAPE neurons, downloads
+src/
+  pols/              POLS: the language vectors and the steering hook
+  recover/           the ReCoVeR baseline
+  lape/              the LAPE baseline: neuron identification and intervention
+  langsteer/         the experiments: generation, scoring, statistics, the task engine, and one subpackage per
+                     benchmark (mgsm, lcb, mmlu_prox), the analyses, the LLM-judge audit and the paper's tables
 experiments/
-  mgsm/              main results on MGSM, the baselines (ReCoVeR, LAPE, prefill), ablations, per-pair results, speed
-  mmlu_prox/         MMLU-ProX (STEM and HSS)
-  lcb/               the Language Confusion Benchmark
-  analysis/          where the language is decided: teacher forcing, forced start, logit lens, FLORES subsets
-  lape/              the LAPE neuron identification, for every benchmark
-  validation/        the LLM-judge audit of our language check and answer parser
-  checks/            one-off checks of the implementation and the claims in the appendix
+  *.sh               one script per benchmark or group of studies, and slurm.sh to submit one
+  results/           the summaries of every run: mgsm, lcb, mmlu_prox, lape, checks, validation
 website/             the project page
 ```
 
