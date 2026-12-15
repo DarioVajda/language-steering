@@ -1,0 +1,7 @@
+{
+ "alpha": 0.05,
+ "restore_norm": false,
+ "prompt_only": true,
+ "mean_success": 0.6581818181818182,
+ "at_grid_edge": false
+}

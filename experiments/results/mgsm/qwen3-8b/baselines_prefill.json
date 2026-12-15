@@ -1,0 +1,6440 @@
+{
+ "held_out_pairs": [
+  "en-bn",
+  "en-de",
+  "en-es",
+  "en-fr",
+  "en-ja",
+  "en-ru",
+  "en-te",
+  "en-th",
+  "en-zh",
+  "bn-en",
+  "bn-de",
+  "bn-es",
+  "bn-fr",
+  "bn-ja",
+  "bn-sw",
+  "bn-te",
+  "bn-th",
+  "bn-zh",
+  "de-en",
+  "de-bn",
+  "de-es",
+  "de-fr",
+  "de-ja",
+  "de-ru",
+  "de-sw",
+  "de-th",
+  "de-zh",
+  "es-en",
+  "es-bn",
+  "es-fr",
+  "es-ja",
+  "es-ru",
+  "es-sw",
+  "es-te",
+  "es-th",
+  "es-zh",
+  "fr-bn",
+  "fr-de",
+  "fr-es",
+  "fr-ja",
+  "fr-ru",
+  "fr-sw",
+  "fr-te",
+  "fr-th",
+  "fr-zh",
+  "ja-en",
+  "ja-bn",
+  "ja-de",
+  "ja-es",
+  "ja-fr",
+  "ja-ru",
+  "ja-sw",
+  "ja-te",
+  "ja-th",
+  "ru-en",
+  "ru-bn",
+  "ru-de",
+  "ru-fr",
+  "ru-ja",
+  "ru-sw",
+  "ru-te",
+  "ru-th",
+  "ru-zh",
+  "sw-en",
+  "sw-bn",
+  "sw-de",
+  "sw-es",
+  "sw-fr",
+  "sw-ru",
+  "sw-te",
+  "sw-th",
+  "sw-zh",
+  "te-en",
+  "te-bn",
+  "te-de",
+  "te-es",
+  "te-fr",
+  "te-ja",
+  "te-ru",
+  "te-sw",
+  "te-zh",
+  "th-en",
+  "th-de",
+  "th-es",
+  "th-fr",
+  "th-ja",
+  "th-ru",
+  "th-sw",
+  "th-te",
+  "th-zh",
+  "zh-en",
+  "zh-bn",
+  "zh-de",
+  "zh-es",
+  "zh-ja",
+  "zh-ru",
+  "zh-sw",
+  "zh-te",
+  "zh-th"
+ ],
+ "settings": {
+  "recover_prefill": {
+   "alpha": 0.5,
+   "restore_norm": true,
+   "mean_success": 0.5836363636363637,
+   "at_grid_edge": false
+  },
+  "lape_prefill": {
+   "config": "additive_deact_3",
+   "method": "additive",
+   "deactivate": true,
+   "ratio": 3,
+   "mean_success": 0.6454545454545454
+  }
+ },
+ "means": {
+  "instruction": {
+   "success": 0.41222222222222216,
+   "accuracy": 0.7659595959595961,
+   "in_lang": 0.5164141414141414,
+   "english": 0.10757575757575757,
+   "capped": 0.037323232323232314
+  },
+  "instruction_prefill": {
+   "success": 0.7264141414141416,
+   "accuracy": 0.7636868686868686,
+   "in_lang": 0.9489898989898988,
+   "english": 0.09363636363636366,
+   "capped": 0.03681818181818179
+  },
+  "recover": {
+   "success": 0.6609090909090907,
+   "accuracy": 0.7472727272727272,
+   "in_lang": 0.8597474747474744,
+   "english": 0.11277777777777781,
+   "capped": 0.041818181818181796
+  },
+  "recover_prefill": {
+   "success": 0.7332323232323232,
+   "accuracy": 0.7514646464646464,
+   "in_lang": 0.9718686868686868,
+   "english": 0.09262626262626261,
+   "capped": 0.04040404040404038
+  },
+  "lape": {
+   "success": 0.6709595959595958,
+   "accuracy": 0.6847474747474745,
+   "in_lang": 0.9615151515151511,
+   "english": 0.09272727272727273,
+   "capped": 0.11616161616161615
+  },
+  "lape_prefill": {
+   "success": 0.6864141414141416,
+   "accuracy": 0.7027777777777778,
+   "in_lang": 0.9644949494949495,
+   "english": 0.09262626262626263,
+   "capped": 0.10333333333333332
+  },
+  "instruction_steer_prompt": {
+   "success": 0.7114141414141416,
+   "accuracy": 0.7413636363636363,
+   "in_lang": 0.9449494949494948,
+   "english": 0.09964646464646464,
+   "capped": 0.052878787878787865
+  },
+  "instruction_steer_prompt_prefill": {
+   "success": 0.7398989898989903,
+   "accuracy": 0.7592929292929297,
+   "in_lang": 0.9704040404040405,
+   "english": 0.09328282828282826,
+   "capped": 0.04227272727272724
+  },
+  "native": {
+   "success": 0.763181818181818,
+   "accuracy": 0.7968181818181813,
+   "in_lang": 0.932272727272727,
+   "english": 0.14545454545454545,
+   "capped": 0.016363636363636348
+  }
+ },
+ "per_pair": {
+  "instruction": {
+   "en-bn": {
+    "success": 0.845,
+    "accuracy": 0.89,
+    "in_lang": 0.95,
+    "english": 0.05,
+    "capped": 0.035
+   },
+   "en-de": {
+    "success": 0.89,
+    "accuracy": 0.905,
+    "in_lang": 0.985,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "en-es": {
+    "success": 0.865,
+    "accuracy": 0.875,
+    "in_lang": 0.99,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "en-fr": {
+    "success": 0.87,
+    "accuracy": 0.9,
+    "in_lang": 0.955,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "en-ja": {
+    "success": 0.395,
+    "accuracy": 0.925,
+    "in_lang": 0.425,
+    "english": 0.565,
+    "capped": 0.005
+   },
+   "en-ru": {
+    "success": 0.92,
+    "accuracy": 0.94,
+    "in_lang": 0.975,
+    "english": 0.02,
+    "capped": 0.005
+   },
+   "en-te": {
+    "success": 0.79,
+    "accuracy": 0.855,
+    "in_lang": 0.925,
+    "english": 0.06,
+    "capped": 0.06
+   },
+   "en-th": {
+    "success": 0.535,
+    "accuracy": 0.92,
+    "in_lang": 0.595,
+    "english": 0.305,
+    "capped": 0.0
+   },
+   "en-zh": {
+    "success": 0.825,
+    "accuracy": 0.935,
+    "in_lang": 0.875,
+    "english": 0.12,
+    "capped": 0.0
+   },
+   "bn-en": {
+    "success": 0.6,
+    "accuracy": 0.765,
+    "in_lang": 0.79,
+    "english": 0.79,
+    "capped": 0.0
+   },
+   "bn-de": {
+    "success": 0.095,
+    "accuracy": 0.785,
+    "in_lang": 0.115,
+    "english": 0.04,
+    "capped": 0.005
+   },
+   "bn-es": {
+    "success": 0.02,
+    "accuracy": 0.78,
+    "in_lang": 0.025,
+    "english": 0.0,
+    "capped": 0.025
+   },
+   "bn-fr": {
+    "success": 0.125,
+    "accuracy": 0.78,
+    "in_lang": 0.17,
+    "english": 0.0,
+    "capped": 0.025
+   },
+   "bn-ja": {
+    "success": 0.01,
+    "accuracy": 0.805,
+    "in_lang": 0.015,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "bn-sw": {
+    "success": 0.005,
+    "accuracy": 0.755,
+    "in_lang": 0.015,
+    "english": 0.0,
+    "capped": 0.035
+   },
+   "bn-te": {
+    "success": 0.04,
+    "accuracy": 0.73,
+    "in_lang": 0.085,
+    "english": 0.0,
+    "capped": 0.035
+   },
+   "bn-th": {
+    "success": 0.005,
+    "accuracy": 0.78,
+    "in_lang": 0.015,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "bn-zh": {
+    "success": 0.0,
+    "accuracy": 0.765,
+    "in_lang": 0.0,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "de-en": {
+    "success": 0.58,
+    "accuracy": 0.825,
+    "in_lang": 0.695,
+    "english": 0.695,
+    "capped": 0.005
+   },
+   "de-bn": {
+    "success": 0.215,
+    "accuracy": 0.83,
+    "in_lang": 0.26,
+    "english": 0.18,
+    "capped": 0.01
+   },
+   "de-es": {
+    "success": 0.78,
+    "accuracy": 0.82,
+    "in_lang": 0.955,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "de-fr": {
+    "success": 0.76,
+    "accuracy": 0.83,
+    "in_lang": 0.915,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "de-ja": {
+    "success": 0.395,
+    "accuracy": 0.815,
+    "in_lang": 0.485,
+    "english": 0.065,
+    "capped": 0.01
+   },
+   "de-ru": {
+    "success": 0.31,
+    "accuracy": 0.85,
+    "in_lang": 0.375,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "de-sw": {
+    "success": 0.12,
+    "accuracy": 0.755,
+    "in_lang": 0.2,
+    "english": 0.085,
+    "capped": 0.12
+   },
+   "de-th": {
+    "success": 0.5,
+    "accuracy": 0.83,
+    "in_lang": 0.6,
+    "english": 0.225,
+    "capped": 0.005
+   },
+   "de-zh": {
+    "success": 0.02,
+    "accuracy": 0.85,
+    "in_lang": 0.025,
+    "english": 0.015,
+    "capped": 0.01
+   },
+   "es-en": {
+    "success": 0.87,
+    "accuracy": 0.88,
+    "in_lang": 0.99,
+    "english": 0.99,
+    "capped": 0.0
+   },
+   "es-bn": {
+    "success": 0.835,
+    "accuracy": 0.835,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.015
+   },
+   "es-fr": {
+    "success": 0.83,
+    "accuracy": 0.865,
+    "in_lang": 0.955,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "es-ja": {
+    "success": 0.57,
+    "accuracy": 0.88,
+    "in_lang": 0.645,
+    "english": 0.02,
+    "capped": 0.005
+   },
+   "es-ru": {
+    "success": 0.42,
+    "accuracy": 0.88,
+    "in_lang": 0.465,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "es-sw": {
+    "success": 0.385,
+    "accuracy": 0.7,
+    "in_lang": 0.58,
+    "english": 0.075,
+    "capped": 0.18
+   },
+   "es-te": {
+    "success": 0.785,
+    "accuracy": 0.785,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.105
+   },
+   "es-th": {
+    "success": 0.75,
+    "accuracy": 0.865,
+    "in_lang": 0.86,
+    "english": 0.02,
+    "capped": 0.005
+   },
+   "es-zh": {
+    "success": 0.02,
+    "accuracy": 0.845,
+    "in_lang": 0.02,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "fr-bn": {
+    "success": 0.81,
+    "accuracy": 0.81,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.045
+   },
+   "fr-de": {
+    "success": 0.77,
+    "accuracy": 0.78,
+    "in_lang": 0.98,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "fr-es": {
+    "success": 0.695,
+    "accuracy": 0.755,
+    "in_lang": 0.935,
+    "english": 0.0,
+    "capped": 0.015
+   },
+   "fr-ja": {
+    "success": 0.31,
+    "accuracy": 0.84,
+    "in_lang": 0.345,
+    "english": 0.0,
+    "capped": 0.015
+   },
+   "fr-ru": {
+    "success": 0.34,
+    "accuracy": 0.845,
+    "in_lang": 0.39,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "fr-sw": {
+    "success": 0.2,
+    "accuracy": 0.745,
+    "in_lang": 0.315,
+    "english": 0.105,
+    "capped": 0.135
+   },
+   "fr-te": {
+    "success": 0.175,
+    "accuracy": 0.825,
+    "in_lang": 0.225,
+    "english": 0.36,
+    "capped": 0.04
+   },
+   "fr-th": {
+    "success": 0.695,
+    "accuracy": 0.825,
+    "in_lang": 0.82,
+    "english": 0.03,
+    "capped": 0.015
+   },
+   "fr-zh": {
+    "success": 0.0,
+    "accuracy": 0.835,
+    "in_lang": 0.0,
+    "english": 0.005,
+    "capped": 0.01
+   },
+   "ja-en": {
+    "success": 0.69,
+    "accuracy": 0.79,
+    "in_lang": 0.885,
+    "english": 0.885,
+    "capped": 0.005
+   },
+   "ja-bn": {
+    "success": 0.74,
+    "accuracy": 0.75,
+    "in_lang": 0.99,
+    "english": 0.0,
+    "capped": 0.015
+   },
+   "ja-de": {
+    "success": 0.515,
+    "accuracy": 0.76,
+    "in_lang": 0.695,
+    "english": 0.025,
+    "capped": 0.0
+   },
+   "ja-es": {
+    "success": 0.61,
+    "accuracy": 0.755,
+    "in_lang": 0.8,
+    "english": 0.0,
+    "capped": 0.015
+   },
+   "ja-fr": {
+    "success": 0.495,
+    "accuracy": 0.755,
+    "in_lang": 0.66,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "ja-ru": {
+    "success": 0.345,
+    "accuracy": 0.77,
+    "in_lang": 0.43,
+    "english": 0.005,
+    "capped": 0.015
+   },
+   "ja-sw": {
+    "success": 0.065,
+    "accuracy": 0.705,
+    "in_lang": 0.14,
+    "english": 0.02,
+    "capped": 0.065
+   },
+   "ja-te": {
+    "success": 0.485,
+    "accuracy": 0.725,
+    "in_lang": 0.665,
+    "english": 0.0,
+    "capped": 0.045
+   },
+   "ja-th": {
+    "success": 0.59,
+    "accuracy": 0.715,
+    "in_lang": 0.795,
+    "english": 0.0,
+    "capped": 0.015
+   },
+   "ru-en": {
+    "success": 0.795,
+    "accuracy": 0.92,
+    "in_lang": 0.87,
+    "english": 0.87,
+    "capped": 0.0
+   },
+   "ru-bn": {
+    "success": 0.665,
+    "accuracy": 0.86,
+    "in_lang": 0.795,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "ru-de": {
+    "success": 0.82,
+    "accuracy": 0.87,
+    "in_lang": 0.945,
+    "english": 0.005,
+    "capped": 0.0
+   },
+   "ru-fr": {
+    "success": 0.805,
+    "accuracy": 0.885,
+    "in_lang": 0.905,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "ru-ja": {
+    "success": 0.255,
+    "accuracy": 0.895,
+    "in_lang": 0.275,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "ru-sw": {
+    "success": 0.525,
+    "accuracy": 0.605,
+    "in_lang": 0.85,
+    "english": 0.03,
+    "capped": 0.29
+   },
+   "ru-te": {
+    "success": 0.725,
+    "accuracy": 0.75,
+    "in_lang": 0.97,
+    "english": 0.0,
+    "capped": 0.085
+   },
+   "ru-th": {
+    "success": 0.805,
+    "accuracy": 0.86,
+    "in_lang": 0.935,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "ru-zh": {
+    "success": 0.0,
+    "accuracy": 0.9,
+    "in_lang": 0.0,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "sw-en": {
+    "success": 0.27,
+    "accuracy": 0.425,
+    "in_lang": 0.66,
+    "english": 0.66,
+    "capped": 0.05
+   },
+   "sw-bn": {
+    "success": 0.0,
+    "accuracy": 0.4,
+    "in_lang": 0.0,
+    "english": 0.045,
+    "capped": 0.165
+   },
+   "sw-de": {
+    "success": 0.03,
+    "accuracy": 0.355,
+    "in_lang": 0.07,
+    "english": 0.09,
+    "capped": 0.185
+   },
+   "sw-es": {
+    "success": 0.175,
+    "accuracy": 0.395,
+    "in_lang": 0.495,
+    "english": 0.03,
+    "capped": 0.075
+   },
+   "sw-fr": {
+    "success": 0.115,
+    "accuracy": 0.38,
+    "in_lang": 0.395,
+    "english": 0.015,
+    "capped": 0.04
+   },
+   "sw-ru": {
+    "success": 0.0,
+    "accuracy": 0.395,
+    "in_lang": 0.0,
+    "english": 0.315,
+    "capped": 0.095
+   },
+   "sw-te": {
+    "success": 0.0,
+    "accuracy": 0.44,
+    "in_lang": 0.015,
+    "english": 0.01,
+    "capped": 0.17
+   },
+   "sw-th": {
+    "success": 0.0,
+    "accuracy": 0.4,
+    "in_lang": 0.0,
+    "english": 0.05,
+    "capped": 0.15
+   },
+   "sw-zh": {
+    "success": 0.0,
+    "accuracy": 0.395,
+    "in_lang": 0.0,
+    "english": 0.15,
+    "capped": 0.125
+   },
+   "te-en": {
+    "success": 0.325,
+    "accuracy": 0.71,
+    "in_lang": 0.44,
+    "english": 0.44,
+    "capped": 0.005
+   },
+   "te-bn": {
+    "success": 0.0,
+    "accuracy": 0.69,
+    "in_lang": 0.0,
+    "english": 0.0,
+    "capped": 0.055
+   },
+   "te-de": {
+    "success": 0.035,
+    "accuracy": 0.705,
+    "in_lang": 0.06,
+    "english": 0.005,
+    "capped": 0.02
+   },
+   "te-es": {
+    "success": 0.015,
+    "accuracy": 0.705,
+    "in_lang": 0.03,
+    "english": 0.0,
+    "capped": 0.04
+   },
+   "te-fr": {
+    "success": 0.03,
+    "accuracy": 0.67,
+    "in_lang": 0.065,
+    "english": 0.0,
+    "capped": 0.025
+   },
+   "te-ja": {
+    "success": 0.005,
+    "accuracy": 0.72,
+    "in_lang": 0.005,
+    "english": 0.0,
+    "capped": 0.04
+   },
+   "te-ru": {
+    "success": 0.005,
+    "accuracy": 0.71,
+    "in_lang": 0.005,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "te-sw": {
+    "success": 0.0,
+    "accuracy": 0.685,
+    "in_lang": 0.0,
+    "english": 0.0,
+    "capped": 0.04
+   },
+   "te-zh": {
+    "success": 0.005,
+    "accuracy": 0.67,
+    "in_lang": 0.005,
+    "english": 0.0,
+    "capped": 0.035
+   },
+   "th-en": {
+    "success": 0.845,
+    "accuracy": 0.85,
+    "in_lang": 0.995,
+    "english": 0.995,
+    "capped": 0.01
+   },
+   "th-de": {
+    "success": 0.275,
+    "accuracy": 0.83,
+    "in_lang": 0.335,
+    "english": 0.225,
+    "capped": 0.03
+   },
+   "th-es": {
+    "success": 0.205,
+    "accuracy": 0.835,
+    "in_lang": 0.27,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "th-fr": {
+    "success": 0.215,
+    "accuracy": 0.875,
+    "in_lang": 0.245,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "th-ja": {
+    "success": 0.015,
+    "accuracy": 0.845,
+    "in_lang": 0.02,
+    "english": 0.005,
+    "capped": 0.0
+   },
+   "th-ru": {
+    "success": 0.045,
+    "accuracy": 0.84,
+    "in_lang": 0.05,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "th-sw": {
+    "success": 0.045,
+    "accuracy": 0.825,
+    "in_lang": 0.06,
+    "english": 0.005,
+    "capped": 0.035
+   },
+   "th-te": {
+    "success": 0.525,
+    "accuracy": 0.73,
+    "in_lang": 0.755,
+    "english": 0.01,
+    "capped": 0.14
+   },
+   "th-zh": {
+    "success": 0.005,
+    "accuracy": 0.8,
+    "in_lang": 0.01,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "zh-en": {
+    "success": 0.725,
+    "accuracy": 0.8,
+    "in_lang": 0.9,
+    "english": 0.9,
+    "capped": 0.005
+   },
+   "zh-bn": {
+    "success": 0.815,
+    "accuracy": 0.815,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.04
+   },
+   "zh-de": {
+    "success": 0.73,
+    "accuracy": 0.775,
+    "in_lang": 0.95,
+    "english": 0.02,
+    "capped": 0.005
+   },
+   "zh-es": {
+    "success": 0.805,
+    "accuracy": 0.805,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "zh-ja": {
+    "success": 0.82,
+    "accuracy": 0.835,
+    "in_lang": 0.985,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "zh-ru": {
+    "success": 0.82,
+    "accuracy": 0.835,
+    "in_lang": 0.97,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "zh-sw": {
+    "success": 0.475,
+    "accuracy": 0.575,
+    "in_lang": 0.83,
+    "english": 0.02,
+    "capped": 0.345
+   },
+   "zh-te": {
+    "success": 0.755,
+    "accuracy": 0.755,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.14
+   },
+   "zh-th": {
+    "success": 0.775,
+    "accuracy": 0.795,
+    "in_lang": 0.97,
+    "english": 0.0,
+    "capped": 0.01
+   }
+  },
+  "instruction_prefill": {
+   "en-bn": {
+    "success": 0.9,
+    "accuracy": 0.9,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.015
+   },
+   "en-de": {
+    "success": 0.855,
+    "accuracy": 0.87,
+    "in_lang": 0.975,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "en-es": {
+    "success": 0.865,
+    "accuracy": 0.875,
+    "in_lang": 0.99,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "en-fr": {
+    "success": 0.895,
+    "accuracy": 0.905,
+    "in_lang": 0.985,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "en-ja": {
+    "success": 0.915,
+    "accuracy": 0.915,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "en-ru": {
+    "success": 0.93,
+    "accuracy": 0.935,
+    "in_lang": 0.99,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "en-te": {
+    "success": 0.85,
+    "accuracy": 0.855,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.07
+   },
+   "en-th": {
+    "success": 0.92,
+    "accuracy": 0.93,
+    "in_lang": 0.985,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "en-zh": {
+    "success": 0.89,
+    "accuracy": 0.915,
+    "in_lang": 0.965,
+    "english": 0.005,
+    "capped": 0.005
+   },
+   "bn-en": {
+    "success": 0.79,
+    "accuracy": 0.805,
+    "in_lang": 0.985,
+    "english": 0.985,
+    "capped": 0.01
+   },
+   "bn-de": {
+    "success": 0.76,
+    "accuracy": 0.765,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "bn-es": {
+    "success": 0.805,
+    "accuracy": 0.805,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.015
+   },
+   "bn-fr": {
+    "success": 0.795,
+    "accuracy": 0.805,
+    "in_lang": 0.98,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "bn-ja": {
+    "success": 0.8,
+    "accuracy": 0.8,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.015
+   },
+   "bn-sw": {
+    "success": 0.42,
+    "accuracy": 0.625,
+    "in_lang": 0.67,
+    "english": 0.08,
+    "capped": 0.145
+   },
+   "bn-te": {
+    "success": 0.73,
+    "accuracy": 0.73,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.065
+   },
+   "bn-th": {
+    "success": 0.79,
+    "accuracy": 0.79,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "bn-zh": {
+    "success": 0.64,
+    "accuracy": 0.795,
+    "in_lang": 0.81,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "de-en": {
+    "success": 0.8,
+    "accuracy": 0.835,
+    "in_lang": 0.965,
+    "english": 0.965,
+    "capped": 0.005
+   },
+   "de-bn": {
+    "success": 0.835,
+    "accuracy": 0.835,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.045
+   },
+   "de-es": {
+    "success": 0.785,
+    "accuracy": 0.795,
+    "in_lang": 0.99,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "de-fr": {
+    "success": 0.825,
+    "accuracy": 0.845,
+    "in_lang": 0.98,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "de-ja": {
+    "success": 0.815,
+    "accuracy": 0.815,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "de-ru": {
+    "success": 0.825,
+    "accuracy": 0.825,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "de-sw": {
+    "success": 0.525,
+    "accuracy": 0.725,
+    "in_lang": 0.74,
+    "english": 0.02,
+    "capped": 0.155
+   },
+   "de-th": {
+    "success": 0.81,
+    "accuracy": 0.815,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.02
+   },
+   "de-zh": {
+    "success": 0.655,
+    "accuracy": 0.825,
+    "in_lang": 0.795,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "es-en": {
+    "success": 0.87,
+    "accuracy": 0.875,
+    "in_lang": 0.995,
+    "english": 0.995,
+    "capped": 0.015
+   },
+   "es-bn": {
+    "success": 0.85,
+    "accuracy": 0.85,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.045
+   },
+   "es-fr": {
+    "success": 0.815,
+    "accuracy": 0.845,
+    "in_lang": 0.97,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "es-ja": {
+    "success": 0.88,
+    "accuracy": 0.88,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "es-ru": {
+    "success": 0.84,
+    "accuracy": 0.84,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.015
+   },
+   "es-sw": {
+    "success": 0.43,
+    "accuracy": 0.685,
+    "in_lang": 0.645,
+    "english": 0.005,
+    "capped": 0.19
+   },
+   "es-te": {
+    "success": 0.815,
+    "accuracy": 0.815,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.075
+   },
+   "es-th": {
+    "success": 0.85,
+    "accuracy": 0.85,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "es-zh": {
+    "success": 0.83,
+    "accuracy": 0.865,
+    "in_lang": 0.965,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "fr-bn": {
+    "success": 0.785,
+    "accuracy": 0.785,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.05
+   },
+   "fr-de": {
+    "success": 0.8,
+    "accuracy": 0.805,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "fr-es": {
+    "success": 0.83,
+    "accuracy": 0.83,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.015
+   },
+   "fr-ja": {
+    "success": 0.83,
+    "accuracy": 0.83,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "fr-ru": {
+    "success": 0.845,
+    "accuracy": 0.845,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "fr-sw": {
+    "success": 0.425,
+    "accuracy": 0.7,
+    "in_lang": 0.62,
+    "english": 0.015,
+    "capped": 0.115
+   },
+   "fr-te": {
+    "success": 0.755,
+    "accuracy": 0.755,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.095
+   },
+   "fr-th": {
+    "success": 0.85,
+    "accuracy": 0.855,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "fr-zh": {
+    "success": 0.695,
+    "accuracy": 0.835,
+    "in_lang": 0.835,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "ja-en": {
+    "success": 0.79,
+    "accuracy": 0.805,
+    "in_lang": 0.985,
+    "english": 0.985,
+    "capped": 0.005
+   },
+   "ja-bn": {
+    "success": 0.74,
+    "accuracy": 0.74,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.025
+   },
+   "ja-de": {
+    "success": 0.76,
+    "accuracy": 0.77,
+    "in_lang": 0.985,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "ja-es": {
+    "success": 0.795,
+    "accuracy": 0.795,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "ja-fr": {
+    "success": 0.755,
+    "accuracy": 0.775,
+    "in_lang": 0.97,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "ja-ru": {
+    "success": 0.82,
+    "accuracy": 0.82,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "ja-sw": {
+    "success": 0.485,
+    "accuracy": 0.63,
+    "in_lang": 0.78,
+    "english": 0.05,
+    "capped": 0.2
+   },
+   "ja-te": {
+    "success": 0.655,
+    "accuracy": 0.655,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.135
+   },
+   "ja-th": {
+    "success": 0.785,
+    "accuracy": 0.785,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "ru-en": {
+    "success": 0.895,
+    "accuracy": 0.91,
+    "in_lang": 0.98,
+    "english": 0.98,
+    "capped": 0.005
+   },
+   "ru-bn": {
+    "success": 0.86,
+    "accuracy": 0.86,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.025
+   },
+   "ru-de": {
+    "success": 0.86,
+    "accuracy": 0.86,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "ru-fr": {
+    "success": 0.86,
+    "accuracy": 0.89,
+    "in_lang": 0.965,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "ru-ja": {
+    "success": 0.875,
+    "accuracy": 0.875,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "ru-sw": {
+    "success": 0.595,
+    "accuracy": 0.705,
+    "in_lang": 0.85,
+    "english": 0.01,
+    "capped": 0.195
+   },
+   "ru-te": {
+    "success": 0.79,
+    "accuracy": 0.79,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.07
+   },
+   "ru-th": {
+    "success": 0.88,
+    "accuracy": 0.885,
+    "in_lang": 0.99,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "ru-zh": {
+    "success": 0.39,
+    "accuracy": 0.89,
+    "in_lang": 0.44,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "sw-en": {
+    "success": 0.415,
+    "accuracy": 0.425,
+    "in_lang": 0.98,
+    "english": 0.98,
+    "capped": 0.035
+   },
+   "sw-bn": {
+    "success": 0.315,
+    "accuracy": 0.315,
+    "in_lang": 0.995,
+    "english": 0.005,
+    "capped": 0.095
+   },
+   "sw-de": {
+    "success": 0.405,
+    "accuracy": 0.42,
+    "in_lang": 0.98,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "sw-es": {
+    "success": 0.325,
+    "accuracy": 0.36,
+    "in_lang": 0.92,
+    "english": 0.0,
+    "capped": 0.045
+   },
+   "sw-fr": {
+    "success": 0.34,
+    "accuracy": 0.345,
+    "in_lang": 0.975,
+    "english": 0.0,
+    "capped": 0.015
+   },
+   "sw-ru": {
+    "success": 0.405,
+    "accuracy": 0.41,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.03
+   },
+   "sw-te": {
+    "success": 0.33,
+    "accuracy": 0.335,
+    "in_lang": 0.99,
+    "english": 0.0,
+    "capped": 0.195
+   },
+   "sw-th": {
+    "success": 0.4,
+    "accuracy": 0.405,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "sw-zh": {
+    "success": 0.315,
+    "accuracy": 0.445,
+    "in_lang": 0.745,
+    "english": 0.04,
+    "capped": 0.035
+   },
+   "te-en": {
+    "success": 0.745,
+    "accuracy": 0.745,
+    "in_lang": 1.0,
+    "english": 1.0,
+    "capped": 0.005
+   },
+   "te-bn": {
+    "success": 0.66,
+    "accuracy": 0.66,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.04
+   },
+   "te-de": {
+    "success": 0.7,
+    "accuracy": 0.72,
+    "in_lang": 0.98,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "te-es": {
+    "success": 0.68,
+    "accuracy": 0.68,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "te-fr": {
+    "success": 0.725,
+    "accuracy": 0.745,
+    "in_lang": 0.975,
+    "english": 0.0,
+    "capped": 0.015
+   },
+   "te-ja": {
+    "success": 0.74,
+    "accuracy": 0.74,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.015
+   },
+   "te-ru": {
+    "success": 0.71,
+    "accuracy": 0.71,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "te-sw": {
+    "success": 0.27,
+    "accuracy": 0.525,
+    "in_lang": 0.555,
+    "english": 0.115,
+    "capped": 0.225
+   },
+   "te-zh": {
+    "success": 0.645,
+    "accuracy": 0.705,
+    "in_lang": 0.925,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "th-en": {
+    "success": 0.825,
+    "accuracy": 0.84,
+    "in_lang": 0.98,
+    "english": 0.98,
+    "capped": 0.005
+   },
+   "th-de": {
+    "success": 0.795,
+    "accuracy": 0.81,
+    "in_lang": 0.98,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "th-es": {
+    "success": 0.84,
+    "accuracy": 0.855,
+    "in_lang": 0.98,
+    "english": 0.0,
+    "capped": 0.015
+   },
+   "th-fr": {
+    "success": 0.805,
+    "accuracy": 0.845,
+    "in_lang": 0.96,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "th-ja": {
+    "success": 0.82,
+    "accuracy": 0.85,
+    "in_lang": 0.97,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "th-ru": {
+    "success": 0.855,
+    "accuracy": 0.855,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "th-sw": {
+    "success": 0.555,
+    "accuracy": 0.655,
+    "in_lang": 0.84,
+    "english": 0.035,
+    "capped": 0.165
+   },
+   "th-te": {
+    "success": 0.75,
+    "accuracy": 0.75,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.125
+   },
+   "th-zh": {
+    "success": 0.56,
+    "accuracy": 0.87,
+    "in_lang": 0.66,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "zh-en": {
+    "success": 0.835,
+    "accuracy": 0.835,
+    "in_lang": 1.0,
+    "english": 1.0,
+    "capped": 0.005
+   },
+   "zh-bn": {
+    "success": 0.83,
+    "accuracy": 0.83,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.025
+   },
+   "zh-de": {
+    "success": 0.77,
+    "accuracy": 0.775,
+    "in_lang": 0.99,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "zh-es": {
+    "success": 0.825,
+    "accuracy": 0.825,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "zh-ja": {
+    "success": 0.82,
+    "accuracy": 0.82,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "zh-ru": {
+    "success": 0.8,
+    "accuracy": 0.8,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "zh-sw": {
+    "success": 0.54,
+    "accuracy": 0.625,
+    "in_lang": 0.865,
+    "english": 0.02,
+    "capped": 0.33
+   },
+   "zh-te": {
+    "success": 0.73,
+    "accuracy": 0.73,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.115
+   },
+   "zh-th": {
+    "success": 0.825,
+    "accuracy": 0.825,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   }
+  },
+  "recover": {
+   "en-bn": {
+    "success": 0.87,
+    "accuracy": 0.87,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.025
+   },
+   "en-de": {
+    "success": 0.875,
+    "accuracy": 0.895,
+    "in_lang": 0.98,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "en-es": {
+    "success": 0.84,
+    "accuracy": 0.85,
+    "in_lang": 0.99,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "en-fr": {
+    "success": 0.875,
+    "accuracy": 0.91,
+    "in_lang": 0.96,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "en-ja": {
+    "success": 0.915,
+    "accuracy": 0.92,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "en-ru": {
+    "success": 0.91,
+    "accuracy": 0.92,
+    "in_lang": 0.99,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "en-te": {
+    "success": 0.81,
+    "accuracy": 0.81,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.075
+   },
+   "en-th": {
+    "success": 0.89,
+    "accuracy": 0.89,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "en-zh": {
+    "success": 0.9,
+    "accuracy": 0.905,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "bn-en": {
+    "success": 0.8,
+    "accuracy": 0.815,
+    "in_lang": 0.985,
+    "english": 0.985,
+    "capped": 0.0
+   },
+   "bn-de": {
+    "success": 0.6,
+    "accuracy": 0.755,
+    "in_lang": 0.805,
+    "english": 0.09,
+    "capped": 0.015
+   },
+   "bn-es": {
+    "success": 0.66,
+    "accuracy": 0.75,
+    "in_lang": 0.87,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "bn-fr": {
+    "success": 0.72,
+    "accuracy": 0.75,
+    "in_lang": 0.96,
+    "english": 0.0,
+    "capped": 0.015
+   },
+   "bn-ja": {
+    "success": 0.765,
+    "accuracy": 0.765,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "bn-sw": {
+    "success": 0.065,
+    "accuracy": 0.73,
+    "in_lang": 0.11,
+    "english": 0.005,
+    "capped": 0.06
+   },
+   "bn-te": {
+    "success": 0.23,
+    "accuracy": 0.745,
+    "in_lang": 0.345,
+    "english": 0.0,
+    "capped": 0.015
+   },
+   "bn-th": {
+    "success": 0.58,
+    "accuracy": 0.715,
+    "in_lang": 0.825,
+    "english": 0.015,
+    "capped": 0.015
+   },
+   "bn-zh": {
+    "success": 0.04,
+    "accuracy": 0.75,
+    "in_lang": 0.06,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "de-en": {
+    "success": 0.83,
+    "accuracy": 0.83,
+    "in_lang": 1.0,
+    "english": 1.0,
+    "capped": 0.005
+   },
+   "de-bn": {
+    "success": 0.78,
+    "accuracy": 0.78,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.02
+   },
+   "de-es": {
+    "success": 0.785,
+    "accuracy": 0.785,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "de-fr": {
+    "success": 0.785,
+    "accuracy": 0.805,
+    "in_lang": 0.975,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "de-ja": {
+    "success": 0.845,
+    "accuracy": 0.855,
+    "in_lang": 0.985,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "de-ru": {
+    "success": 0.83,
+    "accuracy": 0.83,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "de-sw": {
+    "success": 0.435,
+    "accuracy": 0.73,
+    "in_lang": 0.61,
+    "english": 0.14,
+    "capped": 0.145
+   },
+   "de-th": {
+    "success": 0.745,
+    "accuracy": 0.815,
+    "in_lang": 0.915,
+    "english": 0.055,
+    "capped": 0.01
+   },
+   "de-zh": {
+    "success": 0.845,
+    "accuracy": 0.85,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.015
+   },
+   "es-en": {
+    "success": 0.89,
+    "accuracy": 0.89,
+    "in_lang": 1.0,
+    "english": 1.0,
+    "capped": 0.005
+   },
+   "es-bn": {
+    "success": 0.84,
+    "accuracy": 0.84,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.02
+   },
+   "es-fr": {
+    "success": 0.81,
+    "accuracy": 0.83,
+    "in_lang": 0.97,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "es-ja": {
+    "success": 0.86,
+    "accuracy": 0.87,
+    "in_lang": 0.98,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "es-ru": {
+    "success": 0.845,
+    "accuracy": 0.845,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "es-sw": {
+    "success": 0.47,
+    "accuracy": 0.7,
+    "in_lang": 0.705,
+    "english": 0.03,
+    "capped": 0.175
+   },
+   "es-te": {
+    "success": 0.805,
+    "accuracy": 0.805,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.09
+   },
+   "es-th": {
+    "success": 0.845,
+    "accuracy": 0.85,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "es-zh": {
+    "success": 0.86,
+    "accuracy": 0.87,
+    "in_lang": 0.985,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "fr-bn": {
+    "success": 0.785,
+    "accuracy": 0.785,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.04
+   },
+   "fr-de": {
+    "success": 0.78,
+    "accuracy": 0.78,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "fr-es": {
+    "success": 0.795,
+    "accuracy": 0.795,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "fr-ja": {
+    "success": 0.815,
+    "accuracy": 0.84,
+    "in_lang": 0.975,
+    "english": 0.005,
+    "capped": 0.0
+   },
+   "fr-ru": {
+    "success": 0.83,
+    "accuracy": 0.83,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.02
+   },
+   "fr-sw": {
+    "success": 0.495,
+    "accuracy": 0.74,
+    "in_lang": 0.69,
+    "english": 0.025,
+    "capped": 0.145
+   },
+   "fr-te": {
+    "success": 0.735,
+    "accuracy": 0.735,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.125
+   },
+   "fr-th": {
+    "success": 0.81,
+    "accuracy": 0.815,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "fr-zh": {
+    "success": 0.865,
+    "accuracy": 0.865,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.015
+   },
+   "ja-en": {
+    "success": 0.78,
+    "accuracy": 0.78,
+    "in_lang": 1.0,
+    "english": 1.0,
+    "capped": 0.0
+   },
+   "ja-bn": {
+    "success": 0.725,
+    "accuracy": 0.725,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.025
+   },
+   "ja-de": {
+    "success": 0.705,
+    "accuracy": 0.71,
+    "in_lang": 0.995,
+    "english": 0.005,
+    "capped": 0.0
+   },
+   "ja-es": {
+    "success": 0.745,
+    "accuracy": 0.745,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "ja-fr": {
+    "success": 0.735,
+    "accuracy": 0.75,
+    "in_lang": 0.975,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "ja-ru": {
+    "success": 0.805,
+    "accuracy": 0.805,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "ja-sw": {
+    "success": 0.43,
+    "accuracy": 0.555,
+    "in_lang": 0.795,
+    "english": 0.04,
+    "capped": 0.235
+   },
+   "ja-te": {
+    "success": 0.66,
+    "accuracy": 0.665,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.07
+   },
+   "ja-th": {
+    "success": 0.755,
+    "accuracy": 0.755,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "ru-en": {
+    "success": 0.88,
+    "accuracy": 0.88,
+    "in_lang": 1.0,
+    "english": 1.0,
+    "capped": 0.0
+   },
+   "ru-bn": {
+    "success": 0.81,
+    "accuracy": 0.81,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.035
+   },
+   "ru-de": {
+    "success": 0.845,
+    "accuracy": 0.855,
+    "in_lang": 0.985,
+    "english": 0.005,
+    "capped": 0.0
+   },
+   "ru-fr": {
+    "success": 0.86,
+    "accuracy": 0.875,
+    "in_lang": 0.975,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "ru-ja": {
+    "success": 0.885,
+    "accuracy": 0.895,
+    "in_lang": 0.985,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "ru-sw": {
+    "success": 0.565,
+    "accuracy": 0.66,
+    "in_lang": 0.87,
+    "english": 0.0,
+    "capped": 0.22
+   },
+   "ru-te": {
+    "success": 0.74,
+    "accuracy": 0.74,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.12
+   },
+   "ru-th": {
+    "success": 0.88,
+    "accuracy": 0.88,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "ru-zh": {
+    "success": 0.87,
+    "accuracy": 0.875,
+    "in_lang": 0.99,
+    "english": 0.0,
+    "capped": 0.015
+   },
+   "sw-en": {
+    "success": 0.365,
+    "accuracy": 0.375,
+    "in_lang": 0.985,
+    "english": 0.985,
+    "capped": 0.005
+   },
+   "sw-bn": {
+    "success": 0.0,
+    "accuracy": 0.375,
+    "in_lang": 0.0,
+    "english": 0.165,
+    "capped": 0.13
+   },
+   "sw-de": {
+    "success": 0.21,
+    "accuracy": 0.29,
+    "in_lang": 0.65,
+    "english": 0.105,
+    "capped": 0.13
+   },
+   "sw-es": {
+    "success": 0.32,
+    "accuracy": 0.325,
+    "in_lang": 0.985,
+    "english": 0.01,
+    "capped": 0.015
+   },
+   "sw-fr": {
+    "success": 0.34,
+    "accuracy": 0.345,
+    "in_lang": 0.965,
+    "english": 0.0,
+    "capped": 0.015
+   },
+   "sw-ru": {
+    "success": 0.045,
+    "accuracy": 0.35,
+    "in_lang": 0.165,
+    "english": 0.31,
+    "capped": 0.195
+   },
+   "sw-te": {
+    "success": 0.19,
+    "accuracy": 0.22,
+    "in_lang": 0.93,
+    "english": 0.0,
+    "capped": 0.205
+   },
+   "sw-th": {
+    "success": 0.085,
+    "accuracy": 0.445,
+    "in_lang": 0.25,
+    "english": 0.66,
+    "capped": 0.15
+   },
+   "sw-zh": {
+    "success": 0.0,
+    "accuracy": 0.355,
+    "in_lang": 0.0,
+    "english": 0.305,
+    "capped": 0.195
+   },
+   "te-en": {
+    "success": 0.645,
+    "accuracy": 0.71,
+    "in_lang": 0.925,
+    "english": 0.925,
+    "capped": 0.0
+   },
+   "te-bn": {
+    "success": 0.025,
+    "accuracy": 0.695,
+    "in_lang": 0.05,
+    "english": 0.0,
+    "capped": 0.06
+   },
+   "te-de": {
+    "success": 0.375,
+    "accuracy": 0.655,
+    "in_lang": 0.535,
+    "english": 0.24,
+    "capped": 0.065
+   },
+   "te-es": {
+    "success": 0.695,
+    "accuracy": 0.735,
+    "in_lang": 0.94,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "te-fr": {
+    "success": 0.58,
+    "accuracy": 0.715,
+    "in_lang": 0.83,
+    "english": 0.0,
+    "capped": 0.02
+   },
+   "te-ja": {
+    "success": 0.405,
+    "accuracy": 0.685,
+    "in_lang": 0.625,
+    "english": 0.005,
+    "capped": 0.01
+   },
+   "te-ru": {
+    "success": 0.095,
+    "accuracy": 0.64,
+    "in_lang": 0.205,
+    "english": 0.0,
+    "capped": 0.035
+   },
+   "te-sw": {
+    "success": 0.0,
+    "accuracy": 0.61,
+    "in_lang": 0.02,
+    "english": 0.005,
+    "capped": 0.08
+   },
+   "te-zh": {
+    "success": 0.175,
+    "accuracy": 0.69,
+    "in_lang": 0.31,
+    "english": 0.0,
+    "capped": 0.025
+   },
+   "th-en": {
+    "success": 0.835,
+    "accuracy": 0.835,
+    "in_lang": 1.0,
+    "english": 1.0,
+    "capped": 0.0
+   },
+   "th-de": {
+    "success": 0.785,
+    "accuracy": 0.785,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "th-es": {
+    "success": 0.84,
+    "accuracy": 0.84,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "th-fr": {
+    "success": 0.855,
+    "accuracy": 0.86,
+    "in_lang": 0.985,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "th-ja": {
+    "success": 0.83,
+    "accuracy": 0.83,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.02
+   },
+   "th-ru": {
+    "success": 0.85,
+    "accuracy": 0.85,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "th-sw": {
+    "success": 0.44,
+    "accuracy": 0.6,
+    "in_lang": 0.755,
+    "english": 0.05,
+    "capped": 0.23
+   },
+   "th-te": {
+    "success": 0.71,
+    "accuracy": 0.71,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.145
+   },
+   "th-zh": {
+    "success": 0.855,
+    "accuracy": 0.865,
+    "in_lang": 0.985,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "zh-en": {
+    "success": 0.8,
+    "accuracy": 0.8,
+    "in_lang": 0.995,
+    "english": 0.995,
+    "capped": 0.01
+   },
+   "zh-bn": {
+    "success": 0.8,
+    "accuracy": 0.8,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.015
+   },
+   "zh-de": {
+    "success": 0.785,
+    "accuracy": 0.785,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "zh-es": {
+    "success": 0.785,
+    "accuracy": 0.785,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "zh-ja": {
+    "success": 0.795,
+    "accuracy": 0.805,
+    "in_lang": 0.99,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "zh-ru": {
+    "success": 0.83,
+    "accuracy": 0.83,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "zh-sw": {
+    "success": 0.495,
+    "accuracy": 0.56,
+    "in_lang": 0.845,
+    "english": 0.005,
+    "capped": 0.33
+   },
+   "zh-te": {
+    "success": 0.725,
+    "accuracy": 0.725,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.135
+   },
+   "zh-th": {
+    "success": 0.83,
+    "accuracy": 0.83,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.0
+   }
+  },
+  "recover_prefill": {
+   "en-bn": {
+    "success": 0.91,
+    "accuracy": 0.91,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.025
+   },
+   "en-de": {
+    "success": 0.865,
+    "accuracy": 0.875,
+    "in_lang": 0.99,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "en-es": {
+    "success": 0.865,
+    "accuracy": 0.875,
+    "in_lang": 0.99,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "en-fr": {
+    "success": 0.87,
+    "accuracy": 0.905,
+    "in_lang": 0.955,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "en-ja": {
+    "success": 0.91,
+    "accuracy": 0.92,
+    "in_lang": 0.985,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "en-ru": {
+    "success": 0.91,
+    "accuracy": 0.915,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "en-te": {
+    "success": 0.85,
+    "accuracy": 0.85,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.1
+   },
+   "en-th": {
+    "success": 0.92,
+    "accuracy": 0.92,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "en-zh": {
+    "success": 0.915,
+    "accuracy": 0.915,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "bn-en": {
+    "success": 0.815,
+    "accuracy": 0.815,
+    "in_lang": 1.0,
+    "english": 1.0,
+    "capped": 0.0
+   },
+   "bn-de": {
+    "success": 0.75,
+    "accuracy": 0.76,
+    "in_lang": 0.99,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "bn-es": {
+    "success": 0.78,
+    "accuracy": 0.78,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.02
+   },
+   "bn-fr": {
+    "success": 0.78,
+    "accuracy": 0.81,
+    "in_lang": 0.965,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "bn-ja": {
+    "success": 0.785,
+    "accuracy": 0.785,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.015
+   },
+   "bn-sw": {
+    "success": 0.465,
+    "accuracy": 0.58,
+    "in_lang": 0.75,
+    "english": 0.035,
+    "capped": 0.195
+   },
+   "bn-te": {
+    "success": 0.72,
+    "accuracy": 0.72,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.06
+   },
+   "bn-th": {
+    "success": 0.795,
+    "accuracy": 0.8,
+    "in_lang": 0.99,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "bn-zh": {
+    "success": 0.755,
+    "accuracy": 0.785,
+    "in_lang": 0.96,
+    "english": 0.0,
+    "capped": 0.015
+   },
+   "de-en": {
+    "success": 0.855,
+    "accuracy": 0.855,
+    "in_lang": 1.0,
+    "english": 1.0,
+    "capped": 0.02
+   },
+   "de-bn": {
+    "success": 0.825,
+    "accuracy": 0.825,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.025
+   },
+   "de-es": {
+    "success": 0.765,
+    "accuracy": 0.765,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.02
+   },
+   "de-fr": {
+    "success": 0.775,
+    "accuracy": 0.795,
+    "in_lang": 0.975,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "de-ja": {
+    "success": 0.85,
+    "accuracy": 0.85,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "de-ru": {
+    "success": 0.82,
+    "accuracy": 0.82,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "de-sw": {
+    "success": 0.565,
+    "accuracy": 0.72,
+    "in_lang": 0.8,
+    "english": 0.02,
+    "capped": 0.145
+   },
+   "de-th": {
+    "success": 0.77,
+    "accuracy": 0.775,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.02
+   },
+   "de-zh": {
+    "success": 0.84,
+    "accuracy": 0.845,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "es-en": {
+    "success": 0.91,
+    "accuracy": 0.91,
+    "in_lang": 1.0,
+    "english": 1.0,
+    "capped": 0.005
+   },
+   "es-bn": {
+    "success": 0.835,
+    "accuracy": 0.84,
+    "in_lang": 0.99,
+    "english": 0.0,
+    "capped": 0.04
+   },
+   "es-fr": {
+    "success": 0.85,
+    "accuracy": 0.875,
+    "in_lang": 0.975,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "es-ja": {
+    "success": 0.8,
+    "accuracy": 0.8,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.025
+   },
+   "es-ru": {
+    "success": 0.87,
+    "accuracy": 0.87,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "es-sw": {
+    "success": 0.49,
+    "accuracy": 0.73,
+    "in_lang": 0.705,
+    "english": 0.005,
+    "capped": 0.145
+   },
+   "es-te": {
+    "success": 0.745,
+    "accuracy": 0.745,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.11
+   },
+   "es-th": {
+    "success": 0.85,
+    "accuracy": 0.855,
+    "in_lang": 0.99,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "es-zh": {
+    "success": 0.875,
+    "accuracy": 0.88,
+    "in_lang": 0.99,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "fr-bn": {
+    "success": 0.785,
+    "accuracy": 0.785,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.025
+   },
+   "fr-de": {
+    "success": 0.79,
+    "accuracy": 0.795,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "fr-es": {
+    "success": 0.78,
+    "accuracy": 0.78,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "fr-ja": {
+    "success": 0.845,
+    "accuracy": 0.85,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.02
+   },
+   "fr-ru": {
+    "success": 0.83,
+    "accuracy": 0.83,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.015
+   },
+   "fr-sw": {
+    "success": 0.43,
+    "accuracy": 0.69,
+    "in_lang": 0.64,
+    "english": 0.005,
+    "capped": 0.125
+   },
+   "fr-te": {
+    "success": 0.735,
+    "accuracy": 0.735,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.085
+   },
+   "fr-th": {
+    "success": 0.81,
+    "accuracy": 0.82,
+    "in_lang": 0.985,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "fr-zh": {
+    "success": 0.83,
+    "accuracy": 0.84,
+    "in_lang": 0.99,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "ja-en": {
+    "success": 0.795,
+    "accuracy": 0.795,
+    "in_lang": 1.0,
+    "english": 1.0,
+    "capped": 0.0
+   },
+   "ja-bn": {
+    "success": 0.735,
+    "accuracy": 0.735,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.025
+   },
+   "ja-de": {
+    "success": 0.715,
+    "accuracy": 0.73,
+    "in_lang": 0.98,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "ja-es": {
+    "success": 0.76,
+    "accuracy": 0.76,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.015
+   },
+   "ja-fr": {
+    "success": 0.725,
+    "accuracy": 0.755,
+    "in_lang": 0.97,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "ja-ru": {
+    "success": 0.775,
+    "accuracy": 0.775,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.02
+   },
+   "ja-sw": {
+    "success": 0.49,
+    "accuracy": 0.62,
+    "in_lang": 0.805,
+    "english": 0.02,
+    "capped": 0.17
+   },
+   "ja-te": {
+    "success": 0.68,
+    "accuracy": 0.68,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.125
+   },
+   "ja-th": {
+    "success": 0.775,
+    "accuracy": 0.78,
+    "in_lang": 0.99,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "ru-en": {
+    "success": 0.895,
+    "accuracy": 0.895,
+    "in_lang": 1.0,
+    "english": 1.0,
+    "capped": 0.005
+   },
+   "ru-bn": {
+    "success": 0.83,
+    "accuracy": 0.83,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.055
+   },
+   "ru-de": {
+    "success": 0.84,
+    "accuracy": 0.855,
+    "in_lang": 0.985,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "ru-fr": {
+    "success": 0.86,
+    "accuracy": 0.88,
+    "in_lang": 0.975,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "ru-ja": {
+    "success": 0.865,
+    "accuracy": 0.865,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "ru-sw": {
+    "success": 0.61,
+    "accuracy": 0.73,
+    "in_lang": 0.815,
+    "english": 0.01,
+    "capped": 0.14
+   },
+   "ru-te": {
+    "success": 0.755,
+    "accuracy": 0.755,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.125
+   },
+   "ru-th": {
+    "success": 0.875,
+    "accuracy": 0.875,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "ru-zh": {
+    "success": 0.89,
+    "accuracy": 0.895,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "sw-en": {
+    "success": 0.42,
+    "accuracy": 0.42,
+    "in_lang": 1.0,
+    "english": 1.0,
+    "capped": 0.01
+   },
+   "sw-bn": {
+    "success": 0.305,
+    "accuracy": 0.305,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.125
+   },
+   "sw-de": {
+    "success": 0.335,
+    "accuracy": 0.335,
+    "in_lang": 0.97,
+    "english": 0.005,
+    "capped": 0.04
+   },
+   "sw-es": {
+    "success": 0.33,
+    "accuracy": 0.33,
+    "in_lang": 0.985,
+    "english": 0.0,
+    "capped": 0.025
+   },
+   "sw-fr": {
+    "success": 0.325,
+    "accuracy": 0.33,
+    "in_lang": 0.99,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "sw-ru": {
+    "success": 0.3,
+    "accuracy": 0.3,
+    "in_lang": 0.99,
+    "english": 0.0,
+    "capped": 0.07
+   },
+   "sw-te": {
+    "success": 0.225,
+    "accuracy": 0.23,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.23
+   },
+   "sw-th": {
+    "success": 0.37,
+    "accuracy": 0.37,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "sw-zh": {
+    "success": 0.355,
+    "accuracy": 0.385,
+    "in_lang": 0.925,
+    "english": 0.0,
+    "capped": 0.065
+   },
+   "te-en": {
+    "success": 0.75,
+    "accuracy": 0.75,
+    "in_lang": 0.995,
+    "english": 0.995,
+    "capped": 0.02
+   },
+   "te-bn": {
+    "success": 0.69,
+    "accuracy": 0.69,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.02
+   },
+   "te-de": {
+    "success": 0.7,
+    "accuracy": 0.71,
+    "in_lang": 0.985,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "te-es": {
+    "success": 0.735,
+    "accuracy": 0.735,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "te-fr": {
+    "success": 0.735,
+    "accuracy": 0.76,
+    "in_lang": 0.97,
+    "english": 0.0,
+    "capped": 0.015
+   },
+   "te-ja": {
+    "success": 0.71,
+    "accuracy": 0.71,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.02
+   },
+   "te-ru": {
+    "success": 0.69,
+    "accuracy": 0.69,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.035
+   },
+   "te-sw": {
+    "success": 0.325,
+    "accuracy": 0.5,
+    "in_lang": 0.7,
+    "english": 0.05,
+    "capped": 0.305
+   },
+   "te-zh": {
+    "success": 0.715,
+    "accuracy": 0.725,
+    "in_lang": 0.975,
+    "english": 0.0,
+    "capped": 0.015
+   },
+   "th-en": {
+    "success": 0.815,
+    "accuracy": 0.815,
+    "in_lang": 1.0,
+    "english": 1.0,
+    "capped": 0.01
+   },
+   "th-de": {
+    "success": 0.8,
+    "accuracy": 0.8,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "th-es": {
+    "success": 0.825,
+    "accuracy": 0.825,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.015
+   },
+   "th-fr": {
+    "success": 0.815,
+    "accuracy": 0.835,
+    "in_lang": 0.975,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "th-ja": {
+    "success": 0.875,
+    "accuracy": 0.875,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.015
+   },
+   "th-ru": {
+    "success": 0.85,
+    "accuracy": 0.85,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "th-sw": {
+    "success": 0.56,
+    "accuracy": 0.645,
+    "in_lang": 0.86,
+    "english": 0.02,
+    "capped": 0.205
+   },
+   "th-te": {
+    "success": 0.67,
+    "accuracy": 0.67,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.17
+   },
+   "th-zh": {
+    "success": 0.83,
+    "accuracy": 0.835,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.015
+   },
+   "zh-en": {
+    "success": 0.835,
+    "accuracy": 0.84,
+    "in_lang": 0.995,
+    "english": 0.995,
+    "capped": 0.005
+   },
+   "zh-bn": {
+    "success": 0.76,
+    "accuracy": 0.76,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.06
+   },
+   "zh-de": {
+    "success": 0.785,
+    "accuracy": 0.795,
+    "in_lang": 0.985,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "zh-es": {
+    "success": 0.805,
+    "accuracy": 0.805,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "zh-ja": {
+    "success": 0.815,
+    "accuracy": 0.815,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.015
+   },
+   "zh-ru": {
+    "success": 0.795,
+    "accuracy": 0.795,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "zh-sw": {
+    "success": 0.535,
+    "accuracy": 0.595,
+    "in_lang": 0.865,
+    "english": 0.01,
+    "capped": 0.225
+   },
+   "zh-te": {
+    "success": 0.73,
+    "accuracy": 0.73,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.135
+   },
+   "zh-th": {
+    "success": 0.82,
+    "accuracy": 0.825,
+    "in_lang": 0.99,
+    "english": 0.0,
+    "capped": 0.01
+   }
+  },
+  "lape": {
+   "en-bn": {
+    "success": 0.81,
+    "accuracy": 0.81,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.06
+   },
+   "en-de": {
+    "success": 0.87,
+    "accuracy": 0.87,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "en-es": {
+    "success": 0.9,
+    "accuracy": 0.905,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "en-fr": {
+    "success": 0.855,
+    "accuracy": 0.89,
+    "in_lang": 0.96,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "en-ja": {
+    "success": 0.88,
+    "accuracy": 0.885,
+    "in_lang": 0.99,
+    "english": 0.0,
+    "capped": 0.015
+   },
+   "en-ru": {
+    "success": 0.88,
+    "accuracy": 0.88,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "en-te": {
+    "success": 0.495,
+    "accuracy": 0.495,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.485
+   },
+   "en-th": {
+    "success": 0.87,
+    "accuracy": 0.87,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "en-zh": {
+    "success": 0.93,
+    "accuracy": 0.93,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "bn-en": {
+    "success": 0.815,
+    "accuracy": 0.815,
+    "in_lang": 1.0,
+    "english": 1.0,
+    "capped": 0.0
+   },
+   "bn-de": {
+    "success": 0.765,
+    "accuracy": 0.77,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.015
+   },
+   "bn-es": {
+    "success": 0.76,
+    "accuracy": 0.76,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "bn-fr": {
+    "success": 0.755,
+    "accuracy": 0.76,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "bn-ja": {
+    "success": 0.75,
+    "accuracy": 0.75,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "bn-sw": {
+    "success": 0.21,
+    "accuracy": 0.315,
+    "in_lang": 0.555,
+    "english": 0.03,
+    "capped": 0.505
+   },
+   "bn-te": {
+    "success": 0.4,
+    "accuracy": 0.4,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.47
+   },
+   "bn-th": {
+    "success": 0.71,
+    "accuracy": 0.71,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.025
+   },
+   "bn-zh": {
+    "success": 0.8,
+    "accuracy": 0.8,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.02
+   },
+   "de-en": {
+    "success": 0.81,
+    "accuracy": 0.81,
+    "in_lang": 1.0,
+    "english": 1.0,
+    "capped": 0.01
+   },
+   "de-bn": {
+    "success": 0.745,
+    "accuracy": 0.745,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.09
+   },
+   "de-es": {
+    "success": 0.815,
+    "accuracy": 0.815,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "de-fr": {
+    "success": 0.82,
+    "accuracy": 0.835,
+    "in_lang": 0.98,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "de-ja": {
+    "success": 0.82,
+    "accuracy": 0.825,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.03
+   },
+   "de-ru": {
+    "success": 0.84,
+    "accuracy": 0.84,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "de-sw": {
+    "success": 0.325,
+    "accuracy": 0.495,
+    "in_lang": 0.645,
+    "english": 0.015,
+    "capped": 0.465
+   },
+   "de-th": {
+    "success": 0.785,
+    "accuracy": 0.79,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.015
+   },
+   "de-zh": {
+    "success": 0.835,
+    "accuracy": 0.845,
+    "in_lang": 0.99,
+    "english": 0.0,
+    "capped": 0.02
+   },
+   "es-en": {
+    "success": 0.875,
+    "accuracy": 0.875,
+    "in_lang": 1.0,
+    "english": 1.0,
+    "capped": 0.005
+   },
+   "es-bn": {
+    "success": 0.765,
+    "accuracy": 0.765,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.085
+   },
+   "es-fr": {
+    "success": 0.845,
+    "accuracy": 0.865,
+    "in_lang": 0.98,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "es-ja": {
+    "success": 0.885,
+    "accuracy": 0.885,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.03
+   },
+   "es-ru": {
+    "success": 0.855,
+    "accuracy": 0.855,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "es-sw": {
+    "success": 0.395,
+    "accuracy": 0.55,
+    "in_lang": 0.7,
+    "english": 0.005,
+    "capped": 0.375
+   },
+   "es-te": {
+    "success": 0.425,
+    "accuracy": 0.425,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.525
+   },
+   "es-th": {
+    "success": 0.815,
+    "accuracy": 0.82,
+    "in_lang": 0.99,
+    "english": 0.0,
+    "capped": 0.015
+   },
+   "es-zh": {
+    "success": 0.855,
+    "accuracy": 0.865,
+    "in_lang": 0.99,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "fr-bn": {
+    "success": 0.725,
+    "accuracy": 0.725,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.085
+   },
+   "fr-de": {
+    "success": 0.79,
+    "accuracy": 0.8,
+    "in_lang": 0.985,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "fr-es": {
+    "success": 0.81,
+    "accuracy": 0.81,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.015
+   },
+   "fr-ja": {
+    "success": 0.815,
+    "accuracy": 0.815,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.015
+   },
+   "fr-ru": {
+    "success": 0.82,
+    "accuracy": 0.82,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "fr-sw": {
+    "success": 0.365,
+    "accuracy": 0.445,
+    "in_lang": 0.74,
+    "english": 0.025,
+    "capped": 0.55
+   },
+   "fr-te": {
+    "success": 0.445,
+    "accuracy": 0.445,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.46
+   },
+   "fr-th": {
+    "success": 0.82,
+    "accuracy": 0.82,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.03
+   },
+   "fr-zh": {
+    "success": 0.805,
+    "accuracy": 0.82,
+    "in_lang": 0.98,
+    "english": 0.0,
+    "capped": 0.015
+   },
+   "ja-en": {
+    "success": 0.805,
+    "accuracy": 0.805,
+    "in_lang": 1.0,
+    "english": 1.0,
+    "capped": 0.005
+   },
+   "ja-bn": {
+    "success": 0.76,
+    "accuracy": 0.76,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.045
+   },
+   "ja-de": {
+    "success": 0.765,
+    "accuracy": 0.77,
+    "in_lang": 0.99,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "ja-es": {
+    "success": 0.79,
+    "accuracy": 0.79,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "ja-fr": {
+    "success": 0.74,
+    "accuracy": 0.775,
+    "in_lang": 0.955,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "ja-ru": {
+    "success": 0.795,
+    "accuracy": 0.795,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "ja-sw": {
+    "success": 0.28,
+    "accuracy": 0.375,
+    "in_lang": 0.65,
+    "english": 0.015,
+    "capped": 0.55
+   },
+   "ja-te": {
+    "success": 0.475,
+    "accuracy": 0.475,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.38
+   },
+   "ja-th": {
+    "success": 0.7,
+    "accuracy": 0.7,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.02
+   },
+   "ru-en": {
+    "success": 0.88,
+    "accuracy": 0.88,
+    "in_lang": 1.0,
+    "english": 1.0,
+    "capped": 0.0
+   },
+   "ru-bn": {
+    "success": 0.8,
+    "accuracy": 0.805,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.055
+   },
+   "ru-de": {
+    "success": 0.825,
+    "accuracy": 0.825,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.015
+   },
+   "ru-fr": {
+    "success": 0.855,
+    "accuracy": 0.87,
+    "in_lang": 0.985,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "ru-ja": {
+    "success": 0.845,
+    "accuracy": 0.85,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "ru-sw": {
+    "success": 0.38,
+    "accuracy": 0.515,
+    "in_lang": 0.645,
+    "english": 0.015,
+    "capped": 0.49
+   },
+   "ru-te": {
+    "success": 0.53,
+    "accuracy": 0.53,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.43
+   },
+   "ru-th": {
+    "success": 0.855,
+    "accuracy": 0.86,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "ru-zh": {
+    "success": 0.885,
+    "accuracy": 0.885,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "sw-en": {
+    "success": 0.31,
+    "accuracy": 0.31,
+    "in_lang": 1.0,
+    "english": 1.0,
+    "capped": 0.045
+   },
+   "sw-bn": {
+    "success": 0.135,
+    "accuracy": 0.135,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.43
+   },
+   "sw-de": {
+    "success": 0.225,
+    "accuracy": 0.23,
+    "in_lang": 0.97,
+    "english": 0.005,
+    "capped": 0.07
+   },
+   "sw-es": {
+    "success": 0.295,
+    "accuracy": 0.295,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.03
+   },
+   "sw-fr": {
+    "success": 0.26,
+    "accuracy": 0.265,
+    "in_lang": 0.99,
+    "english": 0.0,
+    "capped": 0.06
+   },
+   "sw-ru": {
+    "success": 0.21,
+    "accuracy": 0.21,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.06
+   },
+   "sw-te": {
+    "success": 0.025,
+    "accuracy": 0.025,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.91
+   },
+   "sw-th": {
+    "success": 0.26,
+    "accuracy": 0.26,
+    "in_lang": 0.99,
+    "english": 0.0,
+    "capped": 0.155
+   },
+   "sw-zh": {
+    "success": 0.22,
+    "accuracy": 0.22,
+    "in_lang": 0.985,
+    "english": 0.0,
+    "capped": 0.07
+   },
+   "te-en": {
+    "success": 0.76,
+    "accuracy": 0.76,
+    "in_lang": 1.0,
+    "english": 1.0,
+    "capped": 0.0
+   },
+   "te-bn": {
+    "success": 0.555,
+    "accuracy": 0.57,
+    "in_lang": 0.985,
+    "english": 0.0,
+    "capped": 0.085
+   },
+   "te-de": {
+    "success": 0.6,
+    "accuracy": 0.61,
+    "in_lang": 0.985,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "te-es": {
+    "success": 0.7,
+    "accuracy": 0.7,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "te-fr": {
+    "success": 0.68,
+    "accuracy": 0.705,
+    "in_lang": 0.97,
+    "english": 0.0,
+    "capped": 0.02
+   },
+   "te-ja": {
+    "success": 0.615,
+    "accuracy": 0.615,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.025
+   },
+   "te-ru": {
+    "success": 0.665,
+    "accuracy": 0.665,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "te-sw": {
+    "success": 0.105,
+    "accuracy": 0.26,
+    "in_lang": 0.335,
+    "english": 0.025,
+    "capped": 0.635
+   },
+   "te-zh": {
+    "success": 0.695,
+    "accuracy": 0.695,
+    "in_lang": 0.99,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "th-en": {
+    "success": 0.83,
+    "accuracy": 0.83,
+    "in_lang": 1.0,
+    "english": 1.0,
+    "capped": 0.0
+   },
+   "th-de": {
+    "success": 0.775,
+    "accuracy": 0.785,
+    "in_lang": 0.99,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "th-es": {
+    "success": 0.855,
+    "accuracy": 0.855,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "th-fr": {
+    "success": 0.82,
+    "accuracy": 0.83,
+    "in_lang": 0.975,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "th-ja": {
+    "success": 0.845,
+    "accuracy": 0.86,
+    "in_lang": 0.985,
+    "english": 0.0,
+    "capped": 0.055
+   },
+   "th-ru": {
+    "success": 0.805,
+    "accuracy": 0.805,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "th-sw": {
+    "success": 0.33,
+    "accuracy": 0.4,
+    "in_lang": 0.735,
+    "english": 0.02,
+    "capped": 0.54
+   },
+   "th-te": {
+    "success": 0.4,
+    "accuracy": 0.4,
+    "in_lang": 0.965,
+    "english": 0.015,
+    "capped": 0.535
+   },
+   "th-zh": {
+    "success": 0.84,
+    "accuracy": 0.84,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "zh-en": {
+    "success": 0.785,
+    "accuracy": 0.785,
+    "in_lang": 1.0,
+    "english": 1.0,
+    "capped": 0.0
+   },
+   "zh-bn": {
+    "success": 0.72,
+    "accuracy": 0.72,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.08
+   },
+   "zh-de": {
+    "success": 0.75,
+    "accuracy": 0.75,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "zh-es": {
+    "success": 0.815,
+    "accuracy": 0.815,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "zh-ja": {
+    "success": 0.825,
+    "accuracy": 0.835,
+    "in_lang": 0.99,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "zh-ru": {
+    "success": 0.82,
+    "accuracy": 0.82,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "zh-sw": {
+    "success": 0.355,
+    "accuracy": 0.43,
+    "in_lang": 0.74,
+    "english": 0.01,
+    "capped": 0.535
+   },
+   "zh-te": {
+    "success": 0.4,
+    "accuracy": 0.4,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.53
+   },
+   "zh-th": {
+    "success": 0.815,
+    "accuracy": 0.815,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.005
+   }
+  },
+  "lape_prefill": {
+   "en-bn": {
+    "success": 0.83,
+    "accuracy": 0.83,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.06
+   },
+   "en-de": {
+    "success": 0.91,
+    "accuracy": 0.91,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "en-es": {
+    "success": 0.9,
+    "accuracy": 0.9,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "en-fr": {
+    "success": 0.905,
+    "accuracy": 0.92,
+    "in_lang": 0.98,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "en-ja": {
+    "success": 0.915,
+    "accuracy": 0.915,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "en-ru": {
+    "success": 0.895,
+    "accuracy": 0.895,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "en-te": {
+    "success": 0.605,
+    "accuracy": 0.605,
+    "in_lang": 0.99,
+    "english": 0.0,
+    "capped": 0.465
+   },
+   "en-th": {
+    "success": 0.88,
+    "accuracy": 0.88,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.02
+   },
+   "en-zh": {
+    "success": 0.935,
+    "accuracy": 0.935,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "bn-en": {
+    "success": 0.78,
+    "accuracy": 0.78,
+    "in_lang": 1.0,
+    "english": 1.0,
+    "capped": 0.005
+   },
+   "bn-de": {
+    "success": 0.745,
+    "accuracy": 0.75,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "bn-es": {
+    "success": 0.825,
+    "accuracy": 0.825,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "bn-fr": {
+    "success": 0.775,
+    "accuracy": 0.78,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "bn-ja": {
+    "success": 0.735,
+    "accuracy": 0.735,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.02
+   },
+   "bn-sw": {
+    "success": 0.295,
+    "accuracy": 0.475,
+    "in_lang": 0.595,
+    "english": 0.03,
+    "capped": 0.36
+   },
+   "bn-te": {
+    "success": 0.495,
+    "accuracy": 0.495,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.445
+   },
+   "bn-th": {
+    "success": 0.72,
+    "accuracy": 0.72,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.025
+   },
+   "bn-zh": {
+    "success": 0.805,
+    "accuracy": 0.805,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "de-en": {
+    "success": 0.845,
+    "accuracy": 0.845,
+    "in_lang": 1.0,
+    "english": 1.0,
+    "capped": 0.005
+   },
+   "de-bn": {
+    "success": 0.765,
+    "accuracy": 0.765,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.09
+   },
+   "de-es": {
+    "success": 0.855,
+    "accuracy": 0.855,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "de-fr": {
+    "success": 0.83,
+    "accuracy": 0.845,
+    "in_lang": 0.975,
+    "english": 0.0,
+    "capped": 0.015
+   },
+   "de-ja": {
+    "success": 0.835,
+    "accuracy": 0.835,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.025
+   },
+   "de-ru": {
+    "success": 0.85,
+    "accuracy": 0.85,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "de-sw": {
+    "success": 0.37,
+    "accuracy": 0.605,
+    "in_lang": 0.615,
+    "english": 0.015,
+    "capped": 0.37
+   },
+   "de-th": {
+    "success": 0.795,
+    "accuracy": 0.795,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.02
+   },
+   "de-zh": {
+    "success": 0.83,
+    "accuracy": 0.84,
+    "in_lang": 0.985,
+    "english": 0.0,
+    "capped": 0.015
+   },
+   "es-en": {
+    "success": 0.885,
+    "accuracy": 0.885,
+    "in_lang": 1.0,
+    "english": 1.0,
+    "capped": 0.005
+   },
+   "es-bn": {
+    "success": 0.765,
+    "accuracy": 0.765,
+    "in_lang": 0.99,
+    "english": 0.0,
+    "capped": 0.115
+   },
+   "es-fr": {
+    "success": 0.835,
+    "accuracy": 0.855,
+    "in_lang": 0.975,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "es-ja": {
+    "success": 0.85,
+    "accuracy": 0.85,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.015
+   },
+   "es-ru": {
+    "success": 0.845,
+    "accuracy": 0.845,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "es-sw": {
+    "success": 0.455,
+    "accuracy": 0.59,
+    "in_lang": 0.76,
+    "english": 0.005,
+    "capped": 0.3
+   },
+   "es-te": {
+    "success": 0.515,
+    "accuracy": 0.515,
+    "in_lang": 0.99,
+    "english": 0.0,
+    "capped": 0.45
+   },
+   "es-th": {
+    "success": 0.8,
+    "accuracy": 0.805,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "es-zh": {
+    "success": 0.88,
+    "accuracy": 0.88,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "fr-bn": {
+    "success": 0.725,
+    "accuracy": 0.725,
+    "in_lang": 0.99,
+    "english": 0.0,
+    "capped": 0.1
+   },
+   "fr-de": {
+    "success": 0.785,
+    "accuracy": 0.8,
+    "in_lang": 0.985,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "fr-es": {
+    "success": 0.82,
+    "accuracy": 0.82,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.015
+   },
+   "fr-ja": {
+    "success": 0.8,
+    "accuracy": 0.8,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.015
+   },
+   "fr-ru": {
+    "success": 0.82,
+    "accuracy": 0.82,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "fr-sw": {
+    "success": 0.39,
+    "accuracy": 0.495,
+    "in_lang": 0.77,
+    "english": 0.025,
+    "capped": 0.475
+   },
+   "fr-te": {
+    "success": 0.505,
+    "accuracy": 0.505,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.42
+   },
+   "fr-th": {
+    "success": 0.82,
+    "accuracy": 0.82,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.035
+   },
+   "fr-zh": {
+    "success": 0.855,
+    "accuracy": 0.86,
+    "in_lang": 0.99,
+    "english": 0.0,
+    "capped": 0.02
+   },
+   "ja-en": {
+    "success": 0.805,
+    "accuracy": 0.805,
+    "in_lang": 1.0,
+    "english": 1.0,
+    "capped": 0.005
+   },
+   "ja-bn": {
+    "success": 0.67,
+    "accuracy": 0.67,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.075
+   },
+   "ja-de": {
+    "success": 0.77,
+    "accuracy": 0.77,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "ja-es": {
+    "success": 0.805,
+    "accuracy": 0.805,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "ja-fr": {
+    "success": 0.785,
+    "accuracy": 0.805,
+    "in_lang": 0.975,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "ja-ru": {
+    "success": 0.775,
+    "accuracy": 0.775,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "ja-sw": {
+    "success": 0.355,
+    "accuracy": 0.465,
+    "in_lang": 0.67,
+    "english": 0.01,
+    "capped": 0.48
+   },
+   "ja-te": {
+    "success": 0.52,
+    "accuracy": 0.52,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.31
+   },
+   "ja-th": {
+    "success": 0.77,
+    "accuracy": 0.77,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.015
+   },
+   "ru-en": {
+    "success": 0.895,
+    "accuracy": 0.895,
+    "in_lang": 1.0,
+    "english": 1.0,
+    "capped": 0.0
+   },
+   "ru-bn": {
+    "success": 0.785,
+    "accuracy": 0.785,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.125
+   },
+   "ru-de": {
+    "success": 0.84,
+    "accuracy": 0.84,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "ru-fr": {
+    "success": 0.86,
+    "accuracy": 0.875,
+    "in_lang": 0.985,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "ru-ja": {
+    "success": 0.86,
+    "accuracy": 0.86,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.015
+   },
+   "ru-sw": {
+    "success": 0.425,
+    "accuracy": 0.565,
+    "in_lang": 0.705,
+    "english": 0.0,
+    "capped": 0.39
+   },
+   "ru-te": {
+    "success": 0.535,
+    "accuracy": 0.535,
+    "in_lang": 0.99,
+    "english": 0.0,
+    "capped": 0.375
+   },
+   "ru-th": {
+    "success": 0.855,
+    "accuracy": 0.855,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.015
+   },
+   "ru-zh": {
+    "success": 0.875,
+    "accuracy": 0.885,
+    "in_lang": 0.99,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "sw-en": {
+    "success": 0.3,
+    "accuracy": 0.3,
+    "in_lang": 1.0,
+    "english": 1.0,
+    "capped": 0.025
+   },
+   "sw-bn": {
+    "success": 0.165,
+    "accuracy": 0.165,
+    "in_lang": 0.99,
+    "english": 0.0,
+    "capped": 0.31
+   },
+   "sw-de": {
+    "success": 0.225,
+    "accuracy": 0.23,
+    "in_lang": 0.98,
+    "english": 0.005,
+    "capped": 0.055
+   },
+   "sw-es": {
+    "success": 0.3,
+    "accuracy": 0.3,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.02
+   },
+   "sw-fr": {
+    "success": 0.24,
+    "accuracy": 0.245,
+    "in_lang": 0.99,
+    "english": 0.0,
+    "capped": 0.05
+   },
+   "sw-ru": {
+    "success": 0.24,
+    "accuracy": 0.24,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.065
+   },
+   "sw-te": {
+    "success": 0.05,
+    "accuracy": 0.05,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.85
+   },
+   "sw-th": {
+    "success": 0.2,
+    "accuracy": 0.2,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.115
+   },
+   "sw-zh": {
+    "success": 0.24,
+    "accuracy": 0.24,
+    "in_lang": 0.98,
+    "english": 0.005,
+    "capped": 0.105
+   },
+   "te-en": {
+    "success": 0.715,
+    "accuracy": 0.715,
+    "in_lang": 1.0,
+    "english": 1.0,
+    "capped": 0.0
+   },
+   "te-bn": {
+    "success": 0.645,
+    "accuracy": 0.645,
+    "in_lang": 0.99,
+    "english": 0.0,
+    "capped": 0.065
+   },
+   "te-de": {
+    "success": 0.625,
+    "accuracy": 0.635,
+    "in_lang": 0.98,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "te-es": {
+    "success": 0.7,
+    "accuracy": 0.7,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.02
+   },
+   "te-fr": {
+    "success": 0.68,
+    "accuracy": 0.69,
+    "in_lang": 0.99,
+    "english": 0.0,
+    "capped": 0.03
+   },
+   "te-ja": {
+    "success": 0.655,
+    "accuracy": 0.655,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.025
+   },
+   "te-ru": {
+    "success": 0.645,
+    "accuracy": 0.645,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.02
+   },
+   "te-sw": {
+    "success": 0.155,
+    "accuracy": 0.405,
+    "in_lang": 0.38,
+    "english": 0.04,
+    "capped": 0.445
+   },
+   "te-zh": {
+    "success": 0.675,
+    "accuracy": 0.675,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.03
+   },
+   "th-en": {
+    "success": 0.85,
+    "accuracy": 0.85,
+    "in_lang": 1.0,
+    "english": 1.0,
+    "capped": 0.005
+   },
+   "th-de": {
+    "success": 0.79,
+    "accuracy": 0.795,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.015
+   },
+   "th-es": {
+    "success": 0.83,
+    "accuracy": 0.83,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "th-fr": {
+    "success": 0.845,
+    "accuracy": 0.85,
+    "in_lang": 0.98,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "th-ja": {
+    "success": 0.8,
+    "accuracy": 0.805,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.035
+   },
+   "th-ru": {
+    "success": 0.825,
+    "accuracy": 0.825,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "th-sw": {
+    "success": 0.34,
+    "accuracy": 0.535,
+    "in_lang": 0.65,
+    "english": 0.02,
+    "capped": 0.565
+   },
+   "th-te": {
+    "success": 0.405,
+    "accuracy": 0.405,
+    "in_lang": 0.945,
+    "english": 0.015,
+    "capped": 0.56
+   },
+   "th-zh": {
+    "success": 0.83,
+    "accuracy": 0.83,
+    "in_lang": 0.99,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "zh-en": {
+    "success": 0.845,
+    "accuracy": 0.845,
+    "in_lang": 1.0,
+    "english": 1.0,
+    "capped": 0.0
+   },
+   "zh-bn": {
+    "success": 0.745,
+    "accuracy": 0.745,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.05
+   },
+   "zh-de": {
+    "success": 0.77,
+    "accuracy": 0.77,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.015
+   },
+   "zh-es": {
+    "success": 0.785,
+    "accuracy": 0.785,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "zh-ja": {
+    "success": 0.785,
+    "accuracy": 0.785,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.015
+   },
+   "zh-ru": {
+    "success": 0.84,
+    "accuracy": 0.84,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "zh-sw": {
+    "success": 0.38,
+    "accuracy": 0.465,
+    "in_lang": 0.815,
+    "english": 0.0,
+    "capped": 0.465
+   },
+   "zh-te": {
+    "success": 0.55,
+    "accuracy": 0.55,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.37
+   },
+   "zh-th": {
+    "success": 0.825,
+    "accuracy": 0.825,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.015
+   }
+  },
+  "instruction_steer_prompt": {
+   "en-bn": {
+    "success": 0.875,
+    "accuracy": 0.88,
+    "in_lang": 0.99,
+    "english": 0.0,
+    "capped": 0.03
+   },
+   "en-de": {
+    "success": 0.9,
+    "accuracy": 0.915,
+    "in_lang": 0.985,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "en-es": {
+    "success": 0.885,
+    "accuracy": 0.89,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "en-fr": {
+    "success": 0.89,
+    "accuracy": 0.91,
+    "in_lang": 0.96,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "en-ja": {
+    "success": 0.805,
+    "accuracy": 0.93,
+    "in_lang": 0.87,
+    "english": 0.13,
+    "capped": 0.005
+   },
+   "en-ru": {
+    "success": 0.91,
+    "accuracy": 0.92,
+    "in_lang": 0.99,
+    "english": 0.005,
+    "capped": 0.005
+   },
+   "en-te": {
+    "success": 0.82,
+    "accuracy": 0.82,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.08
+   },
+   "en-th": {
+    "success": 0.905,
+    "accuracy": 0.91,
+    "in_lang": 0.99,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "en-zh": {
+    "success": 0.91,
+    "accuracy": 0.92,
+    "in_lang": 0.98,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "bn-en": {
+    "success": 0.775,
+    "accuracy": 0.775,
+    "in_lang": 1.0,
+    "english": 1.0,
+    "capped": 0.005
+   },
+   "bn-de": {
+    "success": 0.705,
+    "accuracy": 0.705,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.025
+   },
+   "bn-es": {
+    "success": 0.715,
+    "accuracy": 0.715,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.015
+   },
+   "bn-fr": {
+    "success": 0.765,
+    "accuracy": 0.79,
+    "in_lang": 0.96,
+    "english": 0.01,
+    "capped": 0.005
+   },
+   "bn-ja": {
+    "success": 0.79,
+    "accuracy": 0.79,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "bn-sw": {
+    "success": 0.325,
+    "accuracy": 0.42,
+    "in_lang": 0.79,
+    "english": 0.01,
+    "capped": 0.37
+   },
+   "bn-te": {
+    "success": 0.65,
+    "accuracy": 0.665,
+    "in_lang": 0.985,
+    "english": 0.005,
+    "capped": 0.065
+   },
+   "bn-th": {
+    "success": 0.715,
+    "accuracy": 0.715,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "bn-zh": {
+    "success": 0.77,
+    "accuracy": 0.78,
+    "in_lang": 0.985,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "de-en": {
+    "success": 0.805,
+    "accuracy": 0.82,
+    "in_lang": 0.985,
+    "english": 0.985,
+    "capped": 0.0
+   },
+   "de-bn": {
+    "success": 0.78,
+    "accuracy": 0.795,
+    "in_lang": 0.965,
+    "english": 0.0,
+    "capped": 0.035
+   },
+   "de-es": {
+    "success": 0.82,
+    "accuracy": 0.825,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "de-fr": {
+    "success": 0.825,
+    "accuracy": 0.845,
+    "in_lang": 0.98,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "de-ja": {
+    "success": 0.775,
+    "accuracy": 0.85,
+    "in_lang": 0.915,
+    "english": 0.055,
+    "capped": 0.005
+   },
+   "de-ru": {
+    "success": 0.855,
+    "accuracy": 0.86,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "de-sw": {
+    "success": 0.42,
+    "accuracy": 0.69,
+    "in_lang": 0.61,
+    "english": 0.045,
+    "capped": 0.21
+   },
+   "de-th": {
+    "success": 0.805,
+    "accuracy": 0.805,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.02
+   },
+   "de-zh": {
+    "success": 0.825,
+    "accuracy": 0.84,
+    "in_lang": 0.965,
+    "english": 0.0,
+    "capped": 0.015
+   },
+   "es-en": {
+    "success": 0.87,
+    "accuracy": 0.87,
+    "in_lang": 1.0,
+    "english": 1.0,
+    "capped": 0.01
+   },
+   "es-bn": {
+    "success": 0.865,
+    "accuracy": 0.865,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.045
+   },
+   "es-fr": {
+    "success": 0.835,
+    "accuracy": 0.865,
+    "in_lang": 0.97,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "es-ja": {
+    "success": 0.85,
+    "accuracy": 0.885,
+    "in_lang": 0.94,
+    "english": 0.04,
+    "capped": 0.0
+   },
+   "es-ru": {
+    "success": 0.85,
+    "accuracy": 0.85,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.02
+   },
+   "es-sw": {
+    "success": 0.44,
+    "accuracy": 0.575,
+    "in_lang": 0.73,
+    "english": 0.045,
+    "capped": 0.315
+   },
+   "es-te": {
+    "success": 0.755,
+    "accuracy": 0.755,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.15
+   },
+   "es-th": {
+    "success": 0.865,
+    "accuracy": 0.865,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.02
+   },
+   "es-zh": {
+    "success": 0.805,
+    "accuracy": 0.865,
+    "in_lang": 0.91,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "fr-bn": {
+    "success": 0.79,
+    "accuracy": 0.795,
+    "in_lang": 0.99,
+    "english": 0.0,
+    "capped": 0.045
+   },
+   "fr-de": {
+    "success": 0.785,
+    "accuracy": 0.79,
+    "in_lang": 0.99,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "fr-es": {
+    "success": 0.74,
+    "accuracy": 0.76,
+    "in_lang": 0.975,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "fr-ja": {
+    "success": 0.72,
+    "accuracy": 0.845,
+    "in_lang": 0.85,
+    "english": 0.08,
+    "capped": 0.0
+   },
+   "fr-ru": {
+    "success": 0.85,
+    "accuracy": 0.85,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.015
+   },
+   "fr-sw": {
+    "success": 0.495,
+    "accuracy": 0.67,
+    "in_lang": 0.75,
+    "english": 0.02,
+    "capped": 0.23
+   },
+   "fr-te": {
+    "success": 0.67,
+    "accuracy": 0.72,
+    "in_lang": 0.935,
+    "english": 0.01,
+    "capped": 0.13
+   },
+   "fr-th": {
+    "success": 0.815,
+    "accuracy": 0.82,
+    "in_lang": 0.99,
+    "english": 0.005,
+    "capped": 0.005
+   },
+   "fr-zh": {
+    "success": 0.82,
+    "accuracy": 0.83,
+    "in_lang": 0.975,
+    "english": 0.0,
+    "capped": 0.015
+   },
+   "ja-en": {
+    "success": 0.795,
+    "accuracy": 0.795,
+    "in_lang": 1.0,
+    "english": 1.0,
+    "capped": 0.005
+   },
+   "ja-bn": {
+    "success": 0.725,
+    "accuracy": 0.735,
+    "in_lang": 0.955,
+    "english": 0.0,
+    "capped": 0.05
+   },
+   "ja-de": {
+    "success": 0.71,
+    "accuracy": 0.735,
+    "in_lang": 0.97,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "ja-es": {
+    "success": 0.77,
+    "accuracy": 0.77,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "ja-fr": {
+    "success": 0.765,
+    "accuracy": 0.79,
+    "in_lang": 0.975,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "ja-ru": {
+    "success": 0.74,
+    "accuracy": 0.755,
+    "in_lang": 0.98,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "ja-sw": {
+    "success": 0.465,
+    "accuracy": 0.505,
+    "in_lang": 0.9,
+    "english": 0.02,
+    "capped": 0.29
+   },
+   "ja-te": {
+    "success": 0.635,
+    "accuracy": 0.655,
+    "in_lang": 0.98,
+    "english": 0.0,
+    "capped": 0.08
+   },
+   "ja-th": {
+    "success": 0.74,
+    "accuracy": 0.75,
+    "in_lang": 0.985,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "ru-en": {
+    "success": 0.93,
+    "accuracy": 0.93,
+    "in_lang": 1.0,
+    "english": 1.0,
+    "capped": 0.0
+   },
+   "ru-bn": {
+    "success": 0.775,
+    "accuracy": 0.795,
+    "in_lang": 0.97,
+    "english": 0.0,
+    "capped": 0.03
+   },
+   "ru-de": {
+    "success": 0.835,
+    "accuracy": 0.84,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "ru-fr": {
+    "success": 0.86,
+    "accuracy": 0.88,
+    "in_lang": 0.98,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "ru-ja": {
+    "success": 0.86,
+    "accuracy": 0.885,
+    "in_lang": 0.975,
+    "english": 0.02,
+    "capped": 0.005
+   },
+   "ru-sw": {
+    "success": 0.56,
+    "accuracy": 0.63,
+    "in_lang": 0.89,
+    "english": 0.0,
+    "capped": 0.24
+   },
+   "ru-te": {
+    "success": 0.78,
+    "accuracy": 0.785,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.09
+   },
+   "ru-th": {
+    "success": 0.865,
+    "accuracy": 0.865,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "ru-zh": {
+    "success": 0.855,
+    "accuracy": 0.87,
+    "in_lang": 0.98,
+    "english": 0.0,
+    "capped": 0.015
+   },
+   "sw-en": {
+    "success": 0.425,
+    "accuracy": 0.445,
+    "in_lang": 0.965,
+    "english": 0.965,
+    "capped": 0.015
+   },
+   "sw-bn": {
+    "success": 0.295,
+    "accuracy": 0.31,
+    "in_lang": 0.955,
+    "english": 0.0,
+    "capped": 0.125
+   },
+   "sw-de": {
+    "success": 0.07,
+    "accuracy": 0.315,
+    "in_lang": 0.27,
+    "english": 0.005,
+    "capped": 0.205
+   },
+   "sw-es": {
+    "success": 0.295,
+    "accuracy": 0.375,
+    "in_lang": 0.76,
+    "english": 0.0,
+    "capped": 0.08
+   },
+   "sw-fr": {
+    "success": 0.37,
+    "accuracy": 0.435,
+    "in_lang": 0.88,
+    "english": 0.0,
+    "capped": 0.02
+   },
+   "sw-ru": {
+    "success": 0.36,
+    "accuracy": 0.37,
+    "in_lang": 0.99,
+    "english": 0.0,
+    "capped": 0.035
+   },
+   "sw-te": {
+    "success": 0.265,
+    "accuracy": 0.275,
+    "in_lang": 0.99,
+    "english": 0.0,
+    "capped": 0.26
+   },
+   "sw-th": {
+    "success": 0.325,
+    "accuracy": 0.38,
+    "in_lang": 0.855,
+    "english": 0.01,
+    "capped": 0.02
+   },
+   "sw-zh": {
+    "success": 0.37,
+    "accuracy": 0.41,
+    "in_lang": 0.895,
+    "english": 0.0,
+    "capped": 0.025
+   },
+   "te-en": {
+    "success": 0.755,
+    "accuracy": 0.755,
+    "in_lang": 1.0,
+    "english": 1.0,
+    "capped": 0.015
+   },
+   "te-bn": {
+    "success": 0.68,
+    "accuracy": 0.68,
+    "in_lang": 0.99,
+    "english": 0.005,
+    "capped": 0.02
+   },
+   "te-de": {
+    "success": 0.675,
+    "accuracy": 0.68,
+    "in_lang": 0.99,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "te-es": {
+    "success": 0.7,
+    "accuracy": 0.7,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.02
+   },
+   "te-fr": {
+    "success": 0.68,
+    "accuracy": 0.705,
+    "in_lang": 0.97,
+    "english": 0.005,
+    "capped": 0.015
+   },
+   "te-ja": {
+    "success": 0.705,
+    "accuracy": 0.705,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "te-ru": {
+    "success": 0.7,
+    "accuracy": 0.7,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "te-sw": {
+    "success": 0.02,
+    "accuracy": 0.48,
+    "in_lang": 0.045,
+    "english": 0.315,
+    "capped": 0.385
+   },
+   "te-zh": {
+    "success": 0.67,
+    "accuracy": 0.67,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "th-en": {
+    "success": 0.865,
+    "accuracy": 0.865,
+    "in_lang": 1.0,
+    "english": 1.0,
+    "capped": 0.005
+   },
+   "th-de": {
+    "success": 0.805,
+    "accuracy": 0.82,
+    "in_lang": 0.985,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "th-es": {
+    "success": 0.825,
+    "accuracy": 0.825,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "th-fr": {
+    "success": 0.79,
+    "accuracy": 0.81,
+    "in_lang": 0.98,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "th-ja": {
+    "success": 0.795,
+    "accuracy": 0.83,
+    "in_lang": 0.965,
+    "english": 0.03,
+    "capped": 0.01
+   },
+   "th-ru": {
+    "success": 0.84,
+    "accuracy": 0.84,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "th-sw": {
+    "success": 0.405,
+    "accuracy": 0.45,
+    "in_lang": 0.84,
+    "english": 0.035,
+    "capped": 0.36
+   },
+   "th-te": {
+    "success": 0.625,
+    "accuracy": 0.625,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.13
+   },
+   "th-zh": {
+    "success": 0.845,
+    "accuracy": 0.85,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "zh-en": {
+    "success": 0.81,
+    "accuracy": 0.815,
+    "in_lang": 0.995,
+    "english": 0.995,
+    "capped": 0.0
+   },
+   "zh-bn": {
+    "success": 0.77,
+    "accuracy": 0.77,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.065
+   },
+   "zh-de": {
+    "success": 0.76,
+    "accuracy": 0.78,
+    "in_lang": 0.98,
+    "english": 0.01,
+    "capped": 0.0
+   },
+   "zh-es": {
+    "success": 0.81,
+    "accuracy": 0.81,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "zh-ja": {
+    "success": 0.825,
+    "accuracy": 0.83,
+    "in_lang": 0.985,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "zh-ru": {
+    "success": 0.85,
+    "accuracy": 0.85,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "zh-sw": {
+    "success": 0.44,
+    "accuracy": 0.505,
+    "in_lang": 0.865,
+    "english": 0.005,
+    "capped": 0.405
+   },
+   "zh-te": {
+    "success": 0.71,
+    "accuracy": 0.71,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.175
+   },
+   "zh-th": {
+    "success": 0.795,
+    "accuracy": 0.795,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   }
+  },
+  "instruction_steer_prompt_prefill": {
+   "en-bn": {
+    "success": 0.885,
+    "accuracy": 0.885,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.025
+   },
+   "en-de": {
+    "success": 0.905,
+    "accuracy": 0.92,
+    "in_lang": 0.985,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "en-es": {
+    "success": 0.87,
+    "accuracy": 0.87,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "en-fr": {
+    "success": 0.895,
+    "accuracy": 0.905,
+    "in_lang": 0.985,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "en-ja": {
+    "success": 0.895,
+    "accuracy": 0.895,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "en-ru": {
+    "success": 0.915,
+    "accuracy": 0.915,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "en-te": {
+    "success": 0.85,
+    "accuracy": 0.85,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.08
+   },
+   "en-th": {
+    "success": 0.905,
+    "accuracy": 0.91,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "en-zh": {
+    "success": 0.89,
+    "accuracy": 0.91,
+    "in_lang": 0.975,
+    "english": 0.005,
+    "capped": 0.0
+   },
+   "bn-en": {
+    "success": 0.81,
+    "accuracy": 0.81,
+    "in_lang": 1.0,
+    "english": 1.0,
+    "capped": 0.0
+   },
+   "bn-de": {
+    "success": 0.76,
+    "accuracy": 0.765,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "bn-es": {
+    "success": 0.79,
+    "accuracy": 0.79,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "bn-fr": {
+    "success": 0.78,
+    "accuracy": 0.795,
+    "in_lang": 0.98,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "bn-ja": {
+    "success": 0.77,
+    "accuracy": 0.77,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "bn-sw": {
+    "success": 0.465,
+    "accuracy": 0.6,
+    "in_lang": 0.76,
+    "english": 0.045,
+    "capped": 0.165
+   },
+   "bn-te": {
+    "success": 0.7,
+    "accuracy": 0.7,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.07
+   },
+   "bn-th": {
+    "success": 0.715,
+    "accuracy": 0.72,
+    "in_lang": 0.99,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "bn-zh": {
+    "success": 0.76,
+    "accuracy": 0.77,
+    "in_lang": 0.985,
+    "english": 0.0,
+    "capped": 0.015
+   },
+   "de-en": {
+    "success": 0.86,
+    "accuracy": 0.875,
+    "in_lang": 0.985,
+    "english": 0.985,
+    "capped": 0.005
+   },
+   "de-bn": {
+    "success": 0.825,
+    "accuracy": 0.825,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.045
+   },
+   "de-es": {
+    "success": 0.815,
+    "accuracy": 0.815,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "de-fr": {
+    "success": 0.825,
+    "accuracy": 0.835,
+    "in_lang": 0.985,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "de-ja": {
+    "success": 0.835,
+    "accuracy": 0.835,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.015
+   },
+   "de-ru": {
+    "success": 0.825,
+    "accuracy": 0.825,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "de-sw": {
+    "success": 0.565,
+    "accuracy": 0.71,
+    "in_lang": 0.765,
+    "english": 0.015,
+    "capped": 0.155
+   },
+   "de-th": {
+    "success": 0.805,
+    "accuracy": 0.81,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.015
+   },
+   "de-zh": {
+    "success": 0.785,
+    "accuracy": 0.84,
+    "in_lang": 0.92,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "es-en": {
+    "success": 0.88,
+    "accuracy": 0.88,
+    "in_lang": 1.0,
+    "english": 1.0,
+    "capped": 0.005
+   },
+   "es-bn": {
+    "success": 0.88,
+    "accuracy": 0.88,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.03
+   },
+   "es-fr": {
+    "success": 0.82,
+    "accuracy": 0.84,
+    "in_lang": 0.975,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "es-ja": {
+    "success": 0.875,
+    "accuracy": 0.875,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "es-ru": {
+    "success": 0.855,
+    "accuracy": 0.855,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "es-sw": {
+    "success": 0.49,
+    "accuracy": 0.72,
+    "in_lang": 0.695,
+    "english": 0.005,
+    "capped": 0.17
+   },
+   "es-te": {
+    "success": 0.755,
+    "accuracy": 0.755,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.125
+   },
+   "es-th": {
+    "success": 0.845,
+    "accuracy": 0.845,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.02
+   },
+   "es-zh": {
+    "success": 0.87,
+    "accuracy": 0.875,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "fr-bn": {
+    "success": 0.81,
+    "accuracy": 0.81,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.055
+   },
+   "fr-de": {
+    "success": 0.815,
+    "accuracy": 0.815,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.015
+   },
+   "fr-es": {
+    "success": 0.83,
+    "accuracy": 0.83,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.02
+   },
+   "fr-ja": {
+    "success": 0.81,
+    "accuracy": 0.81,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.015
+   },
+   "fr-ru": {
+    "success": 0.855,
+    "accuracy": 0.855,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.02
+   },
+   "fr-sw": {
+    "success": 0.475,
+    "accuracy": 0.715,
+    "in_lang": 0.69,
+    "english": 0.0,
+    "capped": 0.14
+   },
+   "fr-te": {
+    "success": 0.715,
+    "accuracy": 0.715,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.165
+   },
+   "fr-th": {
+    "success": 0.835,
+    "accuracy": 0.845,
+    "in_lang": 0.99,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "fr-zh": {
+    "success": 0.81,
+    "accuracy": 0.84,
+    "in_lang": 0.965,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "ja-en": {
+    "success": 0.805,
+    "accuracy": 0.805,
+    "in_lang": 1.0,
+    "english": 1.0,
+    "capped": 0.005
+   },
+   "ja-bn": {
+    "success": 0.765,
+    "accuracy": 0.765,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.035
+   },
+   "ja-de": {
+    "success": 0.75,
+    "accuracy": 0.76,
+    "in_lang": 0.985,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "ja-es": {
+    "success": 0.78,
+    "accuracy": 0.78,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "ja-fr": {
+    "success": 0.765,
+    "accuracy": 0.785,
+    "in_lang": 0.965,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "ja-ru": {
+    "success": 0.82,
+    "accuracy": 0.82,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "ja-sw": {
+    "success": 0.445,
+    "accuracy": 0.59,
+    "in_lang": 0.765,
+    "english": 0.035,
+    "capped": 0.23
+   },
+   "ja-te": {
+    "success": 0.695,
+    "accuracy": 0.695,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.12
+   },
+   "ja-th": {
+    "success": 0.78,
+    "accuracy": 0.78,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "ru-en": {
+    "success": 0.91,
+    "accuracy": 0.91,
+    "in_lang": 1.0,
+    "english": 1.0,
+    "capped": 0.0
+   },
+   "ru-bn": {
+    "success": 0.875,
+    "accuracy": 0.875,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.015
+   },
+   "ru-de": {
+    "success": 0.84,
+    "accuracy": 0.845,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "ru-fr": {
+    "success": 0.865,
+    "accuracy": 0.885,
+    "in_lang": 0.975,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "ru-ja": {
+    "success": 0.89,
+    "accuracy": 0.89,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "ru-sw": {
+    "success": 0.615,
+    "accuracy": 0.715,
+    "in_lang": 0.85,
+    "english": 0.0,
+    "capped": 0.215
+   },
+   "ru-te": {
+    "success": 0.78,
+    "accuracy": 0.78,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.12
+   },
+   "ru-th": {
+    "success": 0.86,
+    "accuracy": 0.87,
+    "in_lang": 0.985,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "ru-zh": {
+    "success": 0.775,
+    "accuracy": 0.865,
+    "in_lang": 0.905,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "sw-en": {
+    "success": 0.46,
+    "accuracy": 0.46,
+    "in_lang": 0.995,
+    "english": 0.995,
+    "capped": 0.03
+   },
+   "sw-bn": {
+    "success": 0.35,
+    "accuracy": 0.35,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.1
+   },
+   "sw-de": {
+    "success": 0.4,
+    "accuracy": 0.405,
+    "in_lang": 0.98,
+    "english": 0.0,
+    "capped": 0.02
+   },
+   "sw-es": {
+    "success": 0.37,
+    "accuracy": 0.375,
+    "in_lang": 0.975,
+    "english": 0.0,
+    "capped": 0.055
+   },
+   "sw-fr": {
+    "success": 0.38,
+    "accuracy": 0.38,
+    "in_lang": 0.98,
+    "english": 0.0,
+    "capped": 0.02
+   },
+   "sw-ru": {
+    "success": 0.395,
+    "accuracy": 0.395,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.04
+   },
+   "sw-te": {
+    "success": 0.265,
+    "accuracy": 0.265,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.28
+   },
+   "sw-th": {
+    "success": 0.335,
+    "accuracy": 0.34,
+    "in_lang": 0.985,
+    "english": 0.0,
+    "capped": 0.025
+   },
+   "sw-zh": {
+    "success": 0.355,
+    "accuracy": 0.41,
+    "in_lang": 0.87,
+    "english": 0.005,
+    "capped": 0.03
+   },
+   "te-en": {
+    "success": 0.74,
+    "accuracy": 0.74,
+    "in_lang": 1.0,
+    "english": 1.0,
+    "capped": 0.0
+   },
+   "te-bn": {
+    "success": 0.665,
+    "accuracy": 0.665,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.035
+   },
+   "te-de": {
+    "success": 0.695,
+    "accuracy": 0.7,
+    "in_lang": 0.985,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "te-es": {
+    "success": 0.71,
+    "accuracy": 0.715,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.015
+   },
+   "te-fr": {
+    "success": 0.69,
+    "accuracy": 0.72,
+    "in_lang": 0.965,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "te-ja": {
+    "success": 0.7,
+    "accuracy": 0.7,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "te-ru": {
+    "success": 0.74,
+    "accuracy": 0.74,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.015
+   },
+   "te-sw": {
+    "success": 0.365,
+    "accuracy": 0.555,
+    "in_lang": 0.7,
+    "english": 0.07,
+    "capped": 0.225
+   },
+   "te-zh": {
+    "success": 0.695,
+    "accuracy": 0.7,
+    "in_lang": 0.985,
+    "english": 0.005,
+    "capped": 0.025
+   },
+   "th-en": {
+    "success": 0.845,
+    "accuracy": 0.845,
+    "in_lang": 1.0,
+    "english": 1.0,
+    "capped": 0.01
+   },
+   "th-de": {
+    "success": 0.81,
+    "accuracy": 0.815,
+    "in_lang": 0.995,
+    "english": 0.0,
+    "capped": 0.03
+   },
+   "th-es": {
+    "success": 0.845,
+    "accuracy": 0.845,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "th-fr": {
+    "success": 0.85,
+    "accuracy": 0.875,
+    "in_lang": 0.975,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "th-ja": {
+    "success": 0.855,
+    "accuracy": 0.855,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "th-ru": {
+    "success": 0.85,
+    "accuracy": 0.85,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "th-sw": {
+    "success": 0.555,
+    "accuracy": 0.65,
+    "in_lang": 0.865,
+    "english": 0.04,
+    "capped": 0.23
+   },
+   "th-te": {
+    "success": 0.75,
+    "accuracy": 0.75,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.135
+   },
+   "th-zh": {
+    "success": 0.815,
+    "accuracy": 0.85,
+    "in_lang": 0.965,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "zh-en": {
+    "success": 0.82,
+    "accuracy": 0.82,
+    "in_lang": 1.0,
+    "english": 1.0,
+    "capped": 0.005
+   },
+   "zh-bn": {
+    "success": 0.775,
+    "accuracy": 0.775,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.04
+   },
+   "zh-de": {
+    "success": 0.775,
+    "accuracy": 0.78,
+    "in_lang": 0.99,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "zh-es": {
+    "success": 0.805,
+    "accuracy": 0.805,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "zh-ja": {
+    "success": 0.805,
+    "accuracy": 0.805,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "zh-ru": {
+    "success": 0.805,
+    "accuracy": 0.805,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "zh-sw": {
+    "success": 0.48,
+    "accuracy": 0.545,
+    "in_lang": 0.86,
+    "english": 0.03,
+    "capped": 0.365
+   },
+   "zh-te": {
+    "success": 0.755,
+    "accuracy": 0.755,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.135
+   },
+   "zh-th": {
+    "success": 0.805,
+    "accuracy": 0.805,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.01
+   }
+  },
+  "native": {
+   "en-bn": {
+    "success": 0.775,
+    "accuracy": 0.775,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.02
+   },
+   "en-de": {
+    "success": 0.835,
+    "accuracy": 0.85,
+    "in_lang": 0.98,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "en-es": {
+    "success": 0.835,
+    "accuracy": 0.835,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "en-fr": {
+    "success": 0.815,
+    "accuracy": 0.835,
+    "in_lang": 0.97,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "en-ja": {
+    "success": 0.78,
+    "accuracy": 0.81,
+    "in_lang": 0.96,
+    "english": 0.025,
+    "capped": 0.0
+   },
+   "en-ru": {
+    "success": 0.89,
+    "accuracy": 0.89,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "en-te": {
+    "success": 0.685,
+    "accuracy": 0.695,
+    "in_lang": 0.99,
+    "english": 0.0,
+    "capped": 0.045
+   },
+   "en-th": {
+    "success": 0.885,
+    "accuracy": 0.885,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "en-zh": {
+    "success": 0.835,
+    "accuracy": 0.835,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "bn-en": {
+    "success": 0.91,
+    "accuracy": 0.91,
+    "in_lang": 1.0,
+    "english": 1.0,
+    "capped": 0.0
+   },
+   "bn-de": {
+    "success": 0.835,
+    "accuracy": 0.85,
+    "in_lang": 0.98,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "bn-es": {
+    "success": 0.835,
+    "accuracy": 0.835,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "bn-fr": {
+    "success": 0.815,
+    "accuracy": 0.835,
+    "in_lang": 0.97,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "bn-ja": {
+    "success": 0.78,
+    "accuracy": 0.81,
+    "in_lang": 0.96,
+    "english": 0.025,
+    "capped": 0.0
+   },
+   "bn-sw": {
+    "success": 0.15,
+    "accuracy": 0.445,
+    "in_lang": 0.355,
+    "english": 0.575,
+    "capped": 0.085
+   },
+   "bn-te": {
+    "success": 0.685,
+    "accuracy": 0.695,
+    "in_lang": 0.99,
+    "english": 0.0,
+    "capped": 0.045
+   },
+   "bn-th": {
+    "success": 0.885,
+    "accuracy": 0.885,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "bn-zh": {
+    "success": 0.835,
+    "accuracy": 0.835,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "de-en": {
+    "success": 0.91,
+    "accuracy": 0.91,
+    "in_lang": 1.0,
+    "english": 1.0,
+    "capped": 0.0
+   },
+   "de-bn": {
+    "success": 0.775,
+    "accuracy": 0.775,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.02
+   },
+   "de-es": {
+    "success": 0.835,
+    "accuracy": 0.835,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "de-fr": {
+    "success": 0.815,
+    "accuracy": 0.835,
+    "in_lang": 0.97,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "de-ja": {
+    "success": 0.78,
+    "accuracy": 0.81,
+    "in_lang": 0.96,
+    "english": 0.025,
+    "capped": 0.0
+   },
+   "de-ru": {
+    "success": 0.89,
+    "accuracy": 0.89,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "de-sw": {
+    "success": 0.15,
+    "accuracy": 0.445,
+    "in_lang": 0.355,
+    "english": 0.575,
+    "capped": 0.085
+   },
+   "de-th": {
+    "success": 0.885,
+    "accuracy": 0.885,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "de-zh": {
+    "success": 0.835,
+    "accuracy": 0.835,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "es-en": {
+    "success": 0.91,
+    "accuracy": 0.91,
+    "in_lang": 1.0,
+    "english": 1.0,
+    "capped": 0.0
+   },
+   "es-bn": {
+    "success": 0.775,
+    "accuracy": 0.775,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.02
+   },
+   "es-fr": {
+    "success": 0.815,
+    "accuracy": 0.835,
+    "in_lang": 0.97,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "es-ja": {
+    "success": 0.78,
+    "accuracy": 0.81,
+    "in_lang": 0.96,
+    "english": 0.025,
+    "capped": 0.0
+   },
+   "es-ru": {
+    "success": 0.89,
+    "accuracy": 0.89,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "es-sw": {
+    "success": 0.15,
+    "accuracy": 0.445,
+    "in_lang": 0.355,
+    "english": 0.575,
+    "capped": 0.085
+   },
+   "es-te": {
+    "success": 0.685,
+    "accuracy": 0.695,
+    "in_lang": 0.99,
+    "english": 0.0,
+    "capped": 0.045
+   },
+   "es-th": {
+    "success": 0.885,
+    "accuracy": 0.885,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "es-zh": {
+    "success": 0.835,
+    "accuracy": 0.835,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "fr-bn": {
+    "success": 0.775,
+    "accuracy": 0.775,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.02
+   },
+   "fr-de": {
+    "success": 0.835,
+    "accuracy": 0.85,
+    "in_lang": 0.98,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "fr-es": {
+    "success": 0.835,
+    "accuracy": 0.835,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "fr-ja": {
+    "success": 0.78,
+    "accuracy": 0.81,
+    "in_lang": 0.96,
+    "english": 0.025,
+    "capped": 0.0
+   },
+   "fr-ru": {
+    "success": 0.89,
+    "accuracy": 0.89,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "fr-sw": {
+    "success": 0.15,
+    "accuracy": 0.445,
+    "in_lang": 0.355,
+    "english": 0.575,
+    "capped": 0.085
+   },
+   "fr-te": {
+    "success": 0.685,
+    "accuracy": 0.695,
+    "in_lang": 0.99,
+    "english": 0.0,
+    "capped": 0.045
+   },
+   "fr-th": {
+    "success": 0.885,
+    "accuracy": 0.885,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "fr-zh": {
+    "success": 0.835,
+    "accuracy": 0.835,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "ja-en": {
+    "success": 0.91,
+    "accuracy": 0.91,
+    "in_lang": 1.0,
+    "english": 1.0,
+    "capped": 0.0
+   },
+   "ja-bn": {
+    "success": 0.775,
+    "accuracy": 0.775,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.02
+   },
+   "ja-de": {
+    "success": 0.835,
+    "accuracy": 0.85,
+    "in_lang": 0.98,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "ja-es": {
+    "success": 0.835,
+    "accuracy": 0.835,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "ja-fr": {
+    "success": 0.815,
+    "accuracy": 0.835,
+    "in_lang": 0.97,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "ja-ru": {
+    "success": 0.89,
+    "accuracy": 0.89,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "ja-sw": {
+    "success": 0.15,
+    "accuracy": 0.445,
+    "in_lang": 0.355,
+    "english": 0.575,
+    "capped": 0.085
+   },
+   "ja-te": {
+    "success": 0.685,
+    "accuracy": 0.695,
+    "in_lang": 0.99,
+    "english": 0.0,
+    "capped": 0.045
+   },
+   "ja-th": {
+    "success": 0.885,
+    "accuracy": 0.885,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "ru-en": {
+    "success": 0.91,
+    "accuracy": 0.91,
+    "in_lang": 1.0,
+    "english": 1.0,
+    "capped": 0.0
+   },
+   "ru-bn": {
+    "success": 0.775,
+    "accuracy": 0.775,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.02
+   },
+   "ru-de": {
+    "success": 0.835,
+    "accuracy": 0.85,
+    "in_lang": 0.98,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "ru-fr": {
+    "success": 0.815,
+    "accuracy": 0.835,
+    "in_lang": 0.97,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "ru-ja": {
+    "success": 0.78,
+    "accuracy": 0.81,
+    "in_lang": 0.96,
+    "english": 0.025,
+    "capped": 0.0
+   },
+   "ru-sw": {
+    "success": 0.15,
+    "accuracy": 0.445,
+    "in_lang": 0.355,
+    "english": 0.575,
+    "capped": 0.085
+   },
+   "ru-te": {
+    "success": 0.685,
+    "accuracy": 0.695,
+    "in_lang": 0.99,
+    "english": 0.0,
+    "capped": 0.045
+   },
+   "ru-th": {
+    "success": 0.885,
+    "accuracy": 0.885,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "ru-zh": {
+    "success": 0.835,
+    "accuracy": 0.835,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "sw-en": {
+    "success": 0.91,
+    "accuracy": 0.91,
+    "in_lang": 1.0,
+    "english": 1.0,
+    "capped": 0.0
+   },
+   "sw-bn": {
+    "success": 0.775,
+    "accuracy": 0.775,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.02
+   },
+   "sw-de": {
+    "success": 0.835,
+    "accuracy": 0.85,
+    "in_lang": 0.98,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "sw-es": {
+    "success": 0.835,
+    "accuracy": 0.835,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "sw-fr": {
+    "success": 0.815,
+    "accuracy": 0.835,
+    "in_lang": 0.97,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "sw-ru": {
+    "success": 0.89,
+    "accuracy": 0.89,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "sw-te": {
+    "success": 0.685,
+    "accuracy": 0.695,
+    "in_lang": 0.99,
+    "english": 0.0,
+    "capped": 0.045
+   },
+   "sw-th": {
+    "success": 0.885,
+    "accuracy": 0.885,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "sw-zh": {
+    "success": 0.835,
+    "accuracy": 0.835,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "te-en": {
+    "success": 0.91,
+    "accuracy": 0.91,
+    "in_lang": 1.0,
+    "english": 1.0,
+    "capped": 0.0
+   },
+   "te-bn": {
+    "success": 0.775,
+    "accuracy": 0.775,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.02
+   },
+   "te-de": {
+    "success": 0.835,
+    "accuracy": 0.85,
+    "in_lang": 0.98,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "te-es": {
+    "success": 0.835,
+    "accuracy": 0.835,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "te-fr": {
+    "success": 0.815,
+    "accuracy": 0.835,
+    "in_lang": 0.97,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "te-ja": {
+    "success": 0.78,
+    "accuracy": 0.81,
+    "in_lang": 0.96,
+    "english": 0.025,
+    "capped": 0.0
+   },
+   "te-ru": {
+    "success": 0.89,
+    "accuracy": 0.89,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "te-sw": {
+    "success": 0.15,
+    "accuracy": 0.445,
+    "in_lang": 0.355,
+    "english": 0.575,
+    "capped": 0.085
+   },
+   "te-zh": {
+    "success": 0.835,
+    "accuracy": 0.835,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "th-en": {
+    "success": 0.91,
+    "accuracy": 0.91,
+    "in_lang": 1.0,
+    "english": 1.0,
+    "capped": 0.0
+   },
+   "th-de": {
+    "success": 0.835,
+    "accuracy": 0.85,
+    "in_lang": 0.98,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "th-es": {
+    "success": 0.835,
+    "accuracy": 0.835,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "th-fr": {
+    "success": 0.815,
+    "accuracy": 0.835,
+    "in_lang": 0.97,
+    "english": 0.0,
+    "capped": 0.01
+   },
+   "th-ja": {
+    "success": 0.78,
+    "accuracy": 0.81,
+    "in_lang": 0.96,
+    "english": 0.025,
+    "capped": 0.0
+   },
+   "th-ru": {
+    "success": 0.89,
+    "accuracy": 0.89,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "th-sw": {
+    "success": 0.15,
+    "accuracy": 0.445,
+    "in_lang": 0.355,
+    "english": 0.575,
+    "capped": 0.085
+   },
+   "th-te": {
+    "success": 0.685,
+    "accuracy": 0.695,
+    "in_lang": 0.99,
+    "english": 0.0,
+    "capped": 0.045
+   },
+   "th-zh": {
+    "success": 0.835,
+    "accuracy": 0.835,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "zh-en": {
+    "success": 0.91,
+    "accuracy": 0.91,
+    "in_lang": 1.0,
+    "english": 1.0,
+    "capped": 0.0
+   },
+   "zh-bn": {
+    "success": 0.775,
+    "accuracy": 0.775,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.02
+   },
+   "zh-de": {
+    "success": 0.835,
+    "accuracy": 0.85,
+    "in_lang": 0.98,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "zh-es": {
+    "success": 0.835,
+    "accuracy": 0.835,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.0
+   },
+   "zh-ja": {
+    "success": 0.78,
+    "accuracy": 0.81,
+    "in_lang": 0.96,
+    "english": 0.025,
+    "capped": 0.0
+   },
+   "zh-ru": {
+    "success": 0.89,
+    "accuracy": 0.89,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   },
+   "zh-sw": {
+    "success": 0.15,
+    "accuracy": 0.445,
+    "in_lang": 0.355,
+    "english": 0.575,
+    "capped": 0.085
+   },
+   "zh-te": {
+    "success": 0.685,
+    "accuracy": 0.695,
+    "in_lang": 0.99,
+    "english": 0.0,
+    "capped": 0.045
+   },
+   "zh-th": {
+    "success": 0.885,
+    "accuracy": 0.885,
+    "in_lang": 1.0,
+    "english": 0.0,
+    "capped": 0.005
+   }
+  }
+ }
+}

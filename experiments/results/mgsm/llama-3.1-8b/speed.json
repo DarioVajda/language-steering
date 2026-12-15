@@ -1,0 +1,129 @@
+{
+ "model": "llama-3.1-8b",
+ "gpu": "NVIDIA B300 SXM6 AC",
+ "n_new": 512,
+ "reps": 3,
+ "pair": "de-ja",
+ "results": [
+  {
+   "arm": "instruction",
+   "batch": 1,
+   "prefill_s": 0.01250842900481075,
+   "total_s": 5.654804127989337,
+   "decode_ms_per_step": 11.041674557699661,
+   "decode_tokens_per_s": 90.56597301200775
+  },
+  {
+   "arm": "pols",
+   "batch": 1,
+   "prefill_s": 0.01226793200476095,
+   "total_s": 5.638933192007244,
+   "decode_ms_per_step": 11.011086614486267,
+   "decode_tokens_per_s": 90.81755824937319
+  },
+  {
+   "arm": "single_layer_all_tokens",
+   "batch": 1,
+   "prefill_s": 0.012120247003622353,
+   "total_s": 5.646403896971606,
+   "decode_ms_per_step": 11.025995401111514,
+   "decode_tokens_per_s": 90.69475939552737
+  },
+  {
+   "arm": "recover",
+   "batch": 1,
+   "prefill_s": 0.015584578039124608,
+   "total_s": 6.398973639996257,
+   "decode_ms_per_step": 12.491955111462097,
+   "decode_tokens_per_s": 80.05152044474141
+  },
+  {
+   "arm": "lape",
+   "batch": 1,
+   "prefill_s": 0.014869590988382697,
+   "total_s": 6.196073924947996,
+   "decode_ms_per_step": 12.096290281721355,
+   "decode_tokens_per_s": 82.66997374485094
+  },
+  {
+   "arm": "instruction",
+   "batch": 16,
+   "prefill_s": 0.05671815702226013,
+   "total_s": 6.359957595996093,
+   "decode_ms_per_step": 12.335106534195367,
+   "decode_tokens_per_s": 1297.1108077295337
+  },
+  {
+   "arm": "pols",
+   "batch": 16,
+   "prefill_s": 0.05727694201050326,
+   "total_s": 6.350678544025868,
+   "decode_ms_per_step": 12.315854407075078,
+   "decode_tokens_per_s": 1299.1384496075639
+  },
+  {
+   "arm": "single_layer_all_tokens",
+   "batch": 16,
+   "prefill_s": 0.057087727007456124,
+   "total_s": 6.361483562970534,
+   "decode_ms_per_step": 12.33736954200211,
+   "decode_tokens_per_s": 1296.8728824672555
+  },
+  {
+   "arm": "recover",
+   "batch": 16,
+   "prefill_s": 0.06470905704190955,
+   "total_s": 7.200333144981414,
+   "decode_ms_per_step": 13.964039311036212,
+   "decode_tokens_per_s": 1145.800269077924
+  },
+  {
+   "arm": "lape",
+   "batch": 16,
+   "prefill_s": 0.06541961303446442,
+   "total_s": 6.974855189037044,
+   "decode_ms_per_step": 13.521400344427748,
+   "decode_tokens_per_s": 1183.3093904799364
+  },
+  {
+   "arm": "instruction",
+   "batch": 128,
+   "prefill_s": 0.49321296002017334,
+   "total_s": 9.272402065980714,
+   "decode_ms_per_step": 17.180409209316128,
+   "decode_tokens_per_s": 7450.3464056369285
+  },
+  {
+   "arm": "pols",
+   "batch": 128,
+   "prefill_s": 0.49356622697087005,
+   "total_s": 9.32709390297532,
+   "decode_ms_per_step": 17.286746919773876,
+   "decode_tokens_per_s": 7404.516338096209
+  },
+  {
+   "arm": "single_layer_all_tokens",
+   "batch": 128,
+   "prefill_s": 0.49334640096640214,
+   "total_s": 9.329894717957359,
+   "decode_ms_per_step": 17.29265815458113,
+   "decode_tokens_per_s": 7401.985215678977
+  },
+  {
+   "arm": "recover",
+   "batch": 128,
+   "prefill_s": 0.5626167620066553,
+   "total_s": 10.152503406978212,
+   "decode_ms_per_step": 18.766901457869974,
+   "decode_tokens_per_s": 6820.518575607626
+  },
+  {
+   "arm": "lape",
+   "batch": 128,
+   "prefill_s": 0.5550594449741766,
+   "total_s": 9.651163866976276,
+   "decode_ms_per_step": 17.80059573777319,
+   "decode_tokens_per_s": 7190.770572266953
+  }
+ ]
+}

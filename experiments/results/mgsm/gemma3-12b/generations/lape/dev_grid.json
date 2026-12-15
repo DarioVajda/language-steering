@@ -1,0 +1,50 @@
+[
+ {
+  "config": "additive_act_1",
+  "mean_success": 0.7272727272727273
+ },
+ {
+  "config": "replacement_act_1",
+  "mean_success": 0.7145454545454544
+ },
+ {
+  "config": "additive_deact_1",
+  "mean_success": 0.68
+ },
+ {
+  "config": "replacement_deact_1",
+  "mean_success": 0.6927272727272727
+ },
+ {
+  "config": "additive_act_3",
+  "mean_success": 0.7145454545454545
+ },
+ {
+  "config": "replacement_act_3",
+  "mean_success": 0.7345454545454545
+ },
+ {
+  "config": "additive_deact_3",
+  "mean_success": 0.6945454545454545
+ },
+ {
+  "config": "replacement_deact_3",
+  "mean_success": 0.6818181818181818
+ },
+ {
+  "config": "additive_act_5",
+  "mean_success": 0.7054545454545453
+ },
+ {
+  "config": "replacement_act_5",
+  "mean_success": 0.7054545454545454
+ },
+ {
+  "config": "additive_deact_5",
+  "mean_success": 0.6563636363636363
+ },
+ {
+  "config": "replacement_deact_5",
+  "mean_success": 0.6545454545454544
+ }
+]

@@ -1,0 +1,54 @@
+[
+ {
+  "alpha": 0.05,
+  "mean_success": 0.7145454545454545
+ },
+ {
+  "alpha": 0.1,
+  "mean_success": 0.72
+ },
+ {
+  "alpha": 0.2,
+  "mean_success": 0.7145454545454545
+ },
+ {
+  "alpha": 0.5,
+  "mean_success": 0.7072727272727273
+ },
+ {
+  "alpha": 1,
+  "mean_success": 0.7036363636363637
+ },
+ {
+  "alpha": 2,
+  "mean_success": 0.6963636363636363
+ },
+ {
+  "alpha": 4,
+  "mean_success": 0.6963636363636364
+ },
+ {
+  "alpha": 8,
+  "mean_success": 0.7090909090909091
+ },
+ {
+  "alpha": 16,
+  "mean_success": 0.7218181818181818
+ },
+ {
+  "alpha": 32,
+  "mean_success": 0.649090909090909
+ },
+ {
+  "alpha": 64,
+  "mean_success": 0.27454545454545454
+ },
+ {
+  "alpha": 128,
+  "mean_success": 0.0
+ },
+ {
+  "alpha": 256,
+  "mean_success": 0.005454545454545454
+ }
+]

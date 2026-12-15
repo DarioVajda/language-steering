@@ -1,0 +1,9 @@
+{
+ "arm": "instruction_target",
+ "mean_success": {
+  "instruction": 0.33818181818181825,
+  "instruction_en": 0.37454545454545457,
+  "instruction_system": 0.2727272727272727,
+  "instruction_target": 0.3981818181818182
+ }
+}

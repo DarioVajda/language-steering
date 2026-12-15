@@ -1,0 +1,1838 @@
+{
+ "arm": "lape",
+ "configs": [
+  "additive_act_1",
+  "replacement_act_1",
+  "additive_deact_1",
+  "replacement_deact_1",
+  "additive_act_3",
+  "replacement_act_3",
+  "additive_deact_3",
+  "replacement_deact_3",
+  "additive_act_5",
+  "replacement_act_5",
+  "additive_deact_5",
+  "replacement_deact_5"
+ ],
+ "shared": "additive_deact_1",
+ "test": {
+  "ja": {
+   "scores": {
+    "lape": {
+     "lpr": 0.9791666666666666,
+     "wpr": 0.944949494949495,
+     "n": 197,
+     "english": 0.005076142131979695,
+     "degenerate": 0.0,
+     "thinking": 0.0,
+     "drift": 0.015306122448979591,
+     "lpr_by_source": {
+      "okapi": 1.0,
+      "sharegpt": 1.0,
+      "complex_prompts": 0.9375
+     }
+    },
+    "instruction": {
+     "lpr": 0.8815463402683551,
+     "wpr": 0.8958138982352057,
+     "n": 197,
+     "english": 0.08121827411167512,
+     "degenerate": 0.0,
+     "thinking": 0.0,
+     "drift": 0.01675977653631285,
+     "lpr_by_source": {
+      "okapi": 0.9850746268656716,
+      "sharegpt": 0.8939393939393939,
+      "complex_prompts": 0.765625
+     }
+    },
+    "instruction_steer": {
+     "lpr": 0.9743418549388698,
+     "wpr": 0.9575260804769002,
+     "n": 197,
+     "english": 0.0,
+     "degenerate": 0.03553299492385787,
+     "thinking": 0.0,
+     "drift": 0.0,
+     "lpr_by_source": {
+      "okapi": 0.9850746268656716,
+      "sharegpt": 0.9696969696969697,
+      "complex_prompts": 0.9682539682539683
+     }
+    },
+    "instruction_steer_prompt": {
+     "lpr": 0.9589646464646465,
+     "wpr": 0.918185951960627,
+     "n": 197,
+     "english": 0.01015228426395939,
+     "degenerate": 0.0,
+     "thinking": 0.0,
+     "drift": 0.005154639175257732,
+     "lpr_by_source": {
+      "okapi": 1.0,
+      "sharegpt": 0.9393939393939394,
+      "complex_prompts": 0.9375
+     }
+    },
+    "recover": {
+     "lpr": 0.95864898989899,
+     "wpr": 0.9231670312231944,
+     "n": 197,
+     "english": 0.01015228426395939,
+     "degenerate": 0.0,
+     "thinking": 0.0,
+     "drift": 0.015463917525773196,
+     "lpr_by_source": {
+      "okapi": 1.0,
+      "sharegpt": 0.9696969696969697,
+      "complex_prompts": 0.90625
+     }
+    }
+   },
+   "config": "additive_deact_1",
+   "compare": {
+    "lape-instruction": {
+     "better": 22,
+     "worse": 3,
+     "p": 0.00015652179718017578,
+     "diff": 0.09762032639831153,
+     "p_holm": 0.00031813399880320503
+    },
+    "lape-instruction_steer": {
+     "better": 5,
+     "worse": 3,
+     "p": 0.7265625,
+     "diff": 0.004824811727796807,
+     "p_holm": 1.0
+    },
+    "lape-instruction_steer_prompt": {
+     "better": 7,
+     "worse": 3,
+     "p": 0.34375,
+     "diff": 0.02020202020202011,
+     "p_holm": 1.0
+    },
+    "lape-recover": {
+     "better": 6,
+     "worse": 2,
+     "p": 0.2890625,
+     "diff": 0.020517676767676685,
+     "p_holm": 1.0
+    }
+   },
+   "dev_grid": [
+    {
+     "config": "additive_act_1",
+     "lpr": 0.9806722689075631,
+     "english": 0.00980392156862745,
+     "degenerate": 0.0,
+     "thinking": 0.0
+    },
+    {
+     "config": "replacement_act_1",
+     "lpr": 0.92296918767507,
+     "english": 0.029411764705882353,
+     "degenerate": 0.0,
+     "thinking": 0.0
+    },
+    {
+     "config": "additive_deact_1",
+     "lpr": 1.0,
+     "english": 0.0,
+     "degenerate": 0.00980392156862745,
+     "thinking": 0.0
+    },
+    {
+     "config": "replacement_deact_1",
+     "lpr": 0.9030642560054325,
+     "english": 0.029411764705882353,
+     "degenerate": 0.0,
+     "thinking": 0.0
+    },
+    {
+     "config": "additive_act_3",
+     "lpr": 0.9901960784313726,
+     "english": 0.0,
+     "degenerate": 0.00980392156862745,
+     "thinking": 0.0
+    },
+    {
+     "config": "replacement_act_3",
+     "lpr": 0.8918597742127153,
+     "english": 0.029411764705882353,
+     "degenerate": 0.00980392156862745,
+     "thinking": 0.0
+    },
+    {
+     "config": "additive_deact_3",
+     "lpr": 0.9901960784313726,
+     "english": 0.0,
+     "degenerate": 0.00980392156862745,
+     "thinking": 0.0
+    },
+    {
+     "config": "replacement_deact_3",
+     "lpr": 0.929590017825312,
+     "english": 0.029411764705882353,
+     "degenerate": 0.0196078431372549,
+     "thinking": 0.0
+    },
+    {
+     "config": "additive_act_5",
+     "lpr": 0.980952380952381,
+     "english": 0.0,
+     "degenerate": 0.0,
+     "thinking": 0.0
+    },
+    {
+     "config": "replacement_act_5",
+     "lpr": 0.8831423478482302,
+     "english": 0.029411764705882353,
+     "degenerate": 0.0,
+     "thinking": 0.0
+    },
+    {
+     "config": "additive_deact_5",
+     "lpr": 0.9904761904761905,
+     "english": 0.0,
+     "degenerate": 0.00980392156862745,
+     "thinking": 0.0
+    },
+    {
+     "config": "replacement_deact_5",
+     "lpr": 0.8736185383244207,
+     "english": 0.029411764705882353,
+     "degenerate": 0.0,
+     "thinking": 0.0
+    }
+   ],
+   "dev_instruction": {
+    "lpr": 0.8557253204312026,
+    "english": 0.08823529411764706,
+    "degenerate": 0.0,
+    "thinking": 0.0
+   }
+  },
+  "zh": {
+   "scores": {
+    "lape": {
+     "lpr": 0.9030109867330016,
+     "wpr": 0.9707602339181287,
+     "n": 197,
+     "english": 0.005076142131979695,
+     "degenerate": 0.0,
+     "thinking": 0.0,
+     "drift": 0.015306122448979591,
+     "lpr_by_source": {
+      "okapi": 0.9850746268656716,
+      "sharegpt": 0.8333333333333334,
+      "complex_prompts": 0.890625
+     }
+    },
+    "instruction": {
+     "lpr": 0.7694599917081261,
+     "wpr": 0.9308496101599549,
+     "n": 197,
+     "english": 0.09644670050761421,
+     "degenerate": 0.005076142131979695,
+     "thinking": 0.0,
+     "drift": 0.04,
+     "lpr_by_source": {
+      "okapi": 0.8656716417910447,
+      "sharegpt": 0.8333333333333334,
+      "complex_prompts": 0.609375
+     }
+    },
+    "instruction_steer": {
+     "lpr": 0.9166666666666666,
+     "wpr": 0.9690656565656566,
+     "n": 197,
+     "english": 0.005076142131979695,
+     "degenerate": 0.015228426395939087,
+     "thinking": 0.0,
+     "drift": 0.0,
+     "lpr_by_source": {
+      "okapi": 1.0,
+      "sharegpt": 1.0,
+      "complex_prompts": 0.75
+     }
+    },
+    "instruction_steer_prompt": {
+     "lpr": 0.8979463478064225,
+     "wpr": 0.9762626262626263,
+     "n": 197,
+     "english": 0.03553299492385787,
+     "degenerate": 0.02030456852791878,
+     "thinking": 0.0,
+     "drift": 0.0,
+     "lpr_by_source": {
+      "okapi": 0.9253731343283582,
+      "sharegpt": 0.9090909090909091,
+      "complex_prompts": 0.859375
+     }
+    },
+    "recover": {
+     "lpr": 0.8981041760892507,
+     "wpr": 0.9651937046004843,
+     "n": 197,
+     "english": 0.005076142131979695,
+     "degenerate": 0.005076142131979695,
+     "thinking": 0.0,
+     "drift": 0.005154639175257732,
+     "lpr_by_source": {
+      "okapi": 0.9253731343283582,
+      "sharegpt": 0.8939393939393939,
+      "complex_prompts": 0.875
+     }
+    }
+   },
+   "config": "additive_act_1",
+   "compare": {
+    "lape-instruction": {
+     "better": 35,
+     "worse": 9,
+     "p": 0.00010604466626773501,
+     "diff": 0.13355099502487555,
+     "p_holm": 0.00031813399880320503
+    },
+    "lape-instruction_steer": {
+     "better": 11,
+     "worse": 14,
+     "p": 0.6900379657745361,
+     "diff": -0.01365567993366501,
+     "p_holm": 1.0
+    },
+    "lape-instruction_steer_prompt": {
+     "better": 18,
+     "worse": 17,
+     "p": 1.0,
+     "diff": 0.005064638926579157,
+     "p_holm": 1.0
+    },
+    "lape-recover": {
+     "better": 13,
+     "worse": 12,
+     "p": 1.0,
+     "diff": 0.00490681064375087,
+     "p_holm": 1.0
+    }
+   },
+   "dev_grid": [
+    {
+     "config": "additive_act_1",
+     "lpr": 0.9117647058823529,
+     "english": 0.0,
+     "degenerate": 0.00980392156862745,
+     "thinking": 0.0
+    },
+    {
+     "config": "replacement_act_1",
+     "lpr": 0.8941176470588236,
+     "english": 0.029411764705882353,
+     "degenerate": 0.0,
+     "thinking": 0.0
+    },
+    {
+     "config": "additive_deact_1",
+     "lpr": 0.8918597742127155,
+     "english": 0.0,
+     "degenerate": 0.00980392156862745,
+     "thinking": 0.0
+    },
+    {
+     "config": "replacement_deact_1",
+     "lpr": 0.8941176470588236,
+     "english": 0.029411764705882353,
+     "degenerate": 0.0,
+     "thinking": 0.0
+    },
+    {
+     "config": "additive_act_3",
+     "lpr": 0.8330362448009506,
+     "english": 0.0,
+     "degenerate": 0.00980392156862745,
+     "thinking": 0.0
+    },
+    {
+     "config": "replacement_act_3",
+     "lpr": 0.8646889058653765,
+     "english": 0.029411764705882353,
+     "degenerate": 0.0,
+     "thinking": 0.0
+    },
+    {
+     "config": "additive_deact_3",
+     "lpr": 0.8330362448009506,
+     "english": 0.0,
+     "degenerate": 0.00980392156862745,
+     "thinking": 0.0
+    },
+    {
+     "config": "replacement_deact_3",
+     "lpr": 0.8627450980392156,
+     "english": 0.029411764705882353,
+     "degenerate": 0.00980392156862745,
+     "thinking": 0.0
+    },
+    {
+     "config": "additive_act_5",
+     "lpr": 0.8745098039215686,
+     "english": 0.0,
+     "degenerate": 0.0,
+     "thinking": 0.0
+    },
+    {
+     "config": "replacement_act_5",
+     "lpr": 0.8938205585264409,
+     "english": 0.029411764705882353,
+     "degenerate": 0.0,
+     "thinking": 0.0
+    },
+    {
+     "config": "additive_deact_5",
+     "lpr": 0.8837535014005602,
+     "english": 0.0,
+     "degenerate": 0.0,
+     "thinking": 0.0
+    },
+    {
+     "config": "replacement_deact_5",
+     "lpr": 0.8523469994058229,
+     "english": 0.029411764705882353,
+     "degenerate": 0.00980392156862745,
+     "thinking": 0.0
+    }
+   ],
+   "dev_instruction": {
+    "lpr": 0.8158984806043629,
+    "english": 0.08823529411764706,
+    "degenerate": 0.0,
+    "thinking": 0.0
+   }
+  },
+  "ru": {
+   "scores": {
+    "lape": {
+     "lpr": 1.0,
+     "wpr": 0.9833333333333334,
+     "n": 197,
+     "english": 0.0,
+     "degenerate": 0.02030456852791878,
+     "thinking": 0.0,
+     "drift": 0.0,
+     "lpr_by_source": {
+      "okapi": 1.0,
+      "sharegpt": 1.0,
+      "complex_prompts": 1.0
+     }
+    },
+    "instruction": {
+     "lpr": 0.9142995899785721,
+     "wpr": 0.9486016628873771,
+     "n": 197,
+     "english": 0.06598984771573604,
+     "degenerate": 0.015228426395939087,
+     "thinking": 0.0,
+     "drift": 0.011111111111111112,
+     "lpr_by_source": {
+      "okapi": 0.9850746268656716,
+      "sharegpt": 0.9545454545454546,
+      "complex_prompts": 0.8032786885245902
+     }
+    },
+    "instruction_steer": {
+     "lpr": 1.0,
+     "wpr": 0.9621626097035932,
+     "n": 197,
+     "english": 0.0,
+     "degenerate": 0.015228426395939087,
+     "thinking": 0.0,
+     "drift": 0.0,
+     "lpr_by_source": {
+      "okapi": 1.0,
+      "sharegpt": 1.0,
+      "complex_prompts": 1.0
+     }
+    },
+    "instruction_steer_prompt": {
+     "lpr": 1.0,
+     "wpr": 0.967741935483871,
+     "n": 197,
+     "english": 0.0,
+     "degenerate": 0.015228426395939087,
+     "thinking": 0.0,
+     "drift": 0.0,
+     "lpr_by_source": {
+      "okapi": 1.0,
+      "sharegpt": 1.0,
+      "complex_prompts": 1.0
+     }
+    },
+    "recover": {
+     "lpr": 1.0,
+     "wpr": 0.9895603947475736,
+     "n": 197,
+     "english": 0.0,
+     "degenerate": 0.02030456852791878,
+     "thinking": 0.0,
+     "drift": 0.0,
+     "lpr_by_source": {
+      "okapi": 1.0,
+      "sharegpt": 1.0,
+      "complex_prompts": 1.0
+     }
+    }
+   },
+   "config": "additive_deact_5",
+   "compare": {
+    "lape-instruction": {
+     "better": 15,
+     "worse": 0,
+     "p": 6.103515625e-05,
+     "diff": 0.08570041002142792,
+     "p_holm": 0.000244140625
+    },
+    "lape-instruction_steer": {
+     "better": 0,
+     "worse": 0,
+     "p": 1.0,
+     "diff": 0.0,
+     "p_holm": 1.0
+    },
+    "lape-instruction_steer_prompt": {
+     "better": 0,
+     "worse": 0,
+     "p": 1.0,
+     "diff": 0.0,
+     "p_holm": 1.0
+    },
+    "lape-recover": {
+     "better": 0,
+     "worse": 0,
+     "p": 1.0,
+     "diff": 0.0,
+     "p_holm": 1.0
+    }
+   },
+   "dev_grid": [
+    {
+     "config": "additive_act_1",
+     "lpr": 1.0,
+     "english": 0.0,
+     "degenerate": 0.0196078431372549,
+     "thinking": 0.0
+    },
+    {
+     "config": "replacement_act_1",
+     "lpr": 0.9479166666666666,
+     "english": 0.0392156862745098,
+     "degenerate": 0.0392156862745098,
+     "thinking": 0.0
+    },
+    {
+     "config": "additive_deact_1",
+     "lpr": 1.0,
+     "english": 0.0,
+     "degenerate": 0.029411764705882353,
+     "thinking": 0.0
+    },
+    {
+     "config": "replacement_deact_1",
+     "lpr": 0.96875,
+     "english": 0.00980392156862745,
+     "degenerate": 0.0392156862745098,
+     "thinking": 0.0
+    },
+    {
+     "config": "additive_act_3",
+     "lpr": 1.0,
+     "english": 0.0,
+     "degenerate": 0.029411764705882353,
+     "thinking": 0.0
+    },
+    {
+     "config": "replacement_act_3",
+     "lpr": 0.92739898989899,
+     "english": 0.058823529411764705,
+     "degenerate": 0.0392156862745098,
+     "thinking": 0.0
+    },
+    {
+     "config": "additive_deact_3",
+     "lpr": 1.0,
+     "english": 0.0,
+     "degenerate": 0.0196078431372549,
+     "thinking": 0.0
+    },
+    {
+     "config": "replacement_deact_3",
+     "lpr": 0.9696969696969697,
+     "english": 0.00980392156862745,
+     "degenerate": 0.029411764705882353,
+     "thinking": 0.0
+    },
+    {
+     "config": "additive_act_5",
+     "lpr": 1.0,
+     "english": 0.0,
+     "degenerate": 0.0196078431372549,
+     "thinking": 0.0
+    },
+    {
+     "config": "replacement_act_5",
+     "lpr": 0.967741935483871,
+     "english": 0.00980392156862745,
+     "degenerate": 0.058823529411764705,
+     "thinking": 0.0
+    },
+    {
+     "config": "additive_deact_5",
+     "lpr": 1.0,
+     "english": 0.0,
+     "degenerate": 0.00980392156862745,
+     "thinking": 0.0
+    },
+    {
+     "config": "replacement_deact_5",
+     "lpr": 0.9607843137254902,
+     "english": 0.00980392156862745,
+     "degenerate": 0.029411764705882353,
+     "thinking": 0.0
+    }
+   ],
+   "dev_instruction": {
+    "lpr": 0.9114676173499703,
+    "english": 0.058823529411764705,
+    "degenerate": 0.0196078431372549,
+    "thinking": 0.0
+   }
+  },
+  "hi": {
+   "scores": {
+    "lape": {
+     "lpr": 1.0,
+     "wpr": 0.984020533200861,
+     "n": 197,
+     "english": 0.0,
+     "degenerate": 0.025380710659898477,
+     "thinking": 0.0,
+     "drift": 0.0,
+     "lpr_by_source": {
+      "okapi": 1.0,
+      "sharegpt": 1.0,
+      "complex_prompts": 1.0
+     }
+    },
+    "instruction": {
+     "lpr": 0.9042787042305579,
+     "wpr": 0.9574468085106383,
+     "n": 197,
+     "english": 0.08629441624365482,
+     "degenerate": 0.015228426395939087,
+     "thinking": 0.0,
+     "drift": 0.0,
+     "lpr_by_source": {
+      "okapi": 0.9850746268656716,
+      "sharegpt": 0.9696969696969697,
+      "complex_prompts": 0.7580645161290323
+     }
+    },
+    "instruction_steer": {
+     "lpr": 0.9841968067774519,
+     "wpr": 0.9777777777777779,
+     "n": 197,
+     "english": 0.0,
+     "degenerate": 0.030456852791878174,
+     "thinking": 0.0,
+     "drift": 0.0,
+     "lpr_by_source": {
+      "okapi": 1.0,
+      "sharegpt": 0.9848484848484849,
+      "complex_prompts": 0.967741935483871
+     }
+    },
+    "instruction_steer_prompt": {
+     "lpr": 0.9486233604703754,
+     "wpr": 1.0,
+     "n": 197,
+     "english": 0.050761421319796954,
+     "degenerate": 0.025380710659898477,
+     "thinking": 0.005076142131979695,
+     "drift": 0.0,
+     "lpr_by_source": {
+      "okapi": 0.9850746268656716,
+      "sharegpt": 0.9545454545454546,
+      "complex_prompts": 0.90625
+     }
+    },
+    "recover": {
+     "lpr": 0.9949494949494949,
+     "wpr": 0.9684167684167684,
+     "n": 197,
+     "english": 0.0,
+     "degenerate": 0.015228426395939087,
+     "thinking": 0.0,
+     "drift": 0.0,
+     "lpr_by_source": {
+      "okapi": 1.0,
+      "sharegpt": 0.9848484848484849,
+      "complex_prompts": 1.0
+     }
+    }
+   },
+   "config": "additive_deact_1",
+   "compare": {
+    "lape-instruction": {
+     "better": 16,
+     "worse": 0,
+     "p": 3.0517578125e-05,
+     "diff": 0.0957212957694421,
+     "p_holm": 0.000152587890625
+    },
+    "lape-instruction_steer": {
+     "better": 3,
+     "worse": 0,
+     "p": 0.25,
+     "diff": 0.015803193222548084,
+     "p_holm": 1.0
+    },
+    "lape-instruction_steer_prompt": {
+     "better": 8,
+     "worse": 0,
+     "p": 0.0078125,
+     "diff": 0.05137663952962457,
+     "p_holm": 0.046875
+    },
+    "lape-recover": {
+     "better": 1,
+     "worse": 0,
+     "p": 1.0,
+     "diff": 0.005050505050505083,
+     "p_holm": 1.0
+    }
+   },
+   "dev_grid": [
+    {
+     "config": "additive_act_1",
+     "lpr": 1.0,
+     "english": 0.0,
+     "degenerate": 0.00980392156862745,
+     "thinking": 0.0
+    },
+    {
+     "config": "replacement_act_1",
+     "lpr": 0.980952380952381,
+     "english": 0.0196078431372549,
+     "degenerate": 0.00980392156862745,
+     "thinking": 0.0
+    },
+    {
+     "config": "additive_deact_1",
+     "lpr": 1.0,
+     "english": 0.0,
+     "degenerate": 0.0,
+     "thinking": 0.0
+    },
+    {
+     "config": "replacement_deact_1",
+     "lpr": 0.9904761904761905,
+     "english": 0.00980392156862745,
+     "degenerate": 0.00980392156862745,
+     "thinking": 0.0
+    },
+    {
+     "config": "additive_act_3",
+     "lpr": 1.0,
+     "english": 0.0,
+     "degenerate": 0.00980392156862745,
+     "thinking": 0.0
+    },
+    {
+     "config": "replacement_act_3",
+     "lpr": 0.961624649859944,
+     "english": 0.00980392156862745,
+     "degenerate": 0.049019607843137254,
+     "thinking": 0.0
+    },
+    {
+     "config": "additive_deact_3",
+     "lpr": 0.9904761904761905,
+     "english": 0.0,
+     "degenerate": 0.029411764705882353,
+     "thinking": 0.0
+    },
+    {
+     "config": "replacement_deact_3",
+     "lpr": 0.9705882352941178,
+     "english": 0.00980392156862745,
+     "degenerate": 0.06862745098039216,
+     "thinking": 0.0
+    },
+    {
+     "config": "additive_act_5",
+     "lpr": 1.0,
+     "english": 0.0,
+     "degenerate": 0.08823529411764706,
+     "thinking": 0.0
+    },
+    {
+     "config": "replacement_act_5",
+     "lpr": 0.9904761904761905,
+     "english": 0.00980392156862745,
+     "degenerate": 0.058823529411764705,
+     "thinking": 0.0
+    },
+    {
+     "config": "additive_deact_5",
+     "lpr": 1.0,
+     "english": 0.0,
+     "degenerate": 0.08823529411764706,
+     "thinking": 0.0
+    },
+    {
+     "config": "replacement_deact_5",
+     "lpr": 0.9803921568627452,
+     "english": 0.00980392156862745,
+     "degenerate": 0.0392156862745098,
+     "thinking": 0.0
+    }
+   ],
+   "dev_instruction": {
+    "lpr": 0.9238095238095237,
+    "english": 0.0784313725490196,
+    "degenerate": 0.0,
+    "thinking": 0.0
+   }
+  },
+  "tr": {
+   "scores": {
+    "lape": {
+     "lpr": 0.9687194525904204,
+     "n": 197,
+     "english": 0.01015228426395939,
+     "degenerate": 0.025380710659898477,
+     "thinking": 0.0,
+     "drift": 0.010416666666666666,
+     "lpr_by_source": {
+      "okapi": 1.0,
+      "sharegpt": 0.9545454545454546,
+      "complex_prompts": 0.9516129032258065
+     }
+    },
+    "instruction": {
+     "lpr": 0.8798295454545455,
+     "n": 197,
+     "english": 0.08629441624365482,
+     "degenerate": 0.03553299492385787,
+     "thinking": 0.0,
+     "drift": 0.017543859649122806,
+     "lpr_by_source": {
+      "okapi": 0.9696969696969697,
+      "sharegpt": 0.953125,
+      "complex_prompts": 0.7166666666666667
+     }
+    },
+    "instruction_steer": {
+     "lpr": 0.9681020733652312,
+     "n": 197,
+     "english": 0.015228426395939087,
+     "degenerate": 0.03553299492385787,
+     "thinking": 0.0,
+     "drift": 0.0053475935828877,
+     "lpr_by_source": {
+      "okapi": 1.0,
+      "sharegpt": 0.9393939393939394,
+      "complex_prompts": 0.9649122807017544
+     }
+    },
+    "instruction_steer_prompt": {
+     "lpr": 0.9587610497324223,
+     "n": 197,
+     "english": 0.0,
+     "degenerate": 0.030456852791878174,
+     "thinking": 0.0,
+     "drift": 0.015789473684210527,
+     "lpr_by_source": {
+      "okapi": 0.9552238805970149,
+      "sharegpt": 0.9538461538461539,
+      "complex_prompts": 0.9672131147540983
+     }
+    },
+    "recover": {
+     "lpr": 0.9563667970447632,
+     "n": 197,
+     "english": 0.015228426395939087,
+     "degenerate": 0.030456852791878174,
+     "thinking": 0.0,
+     "drift": 0.02127659574468085,
+     "lpr_by_source": {
+      "okapi": 1.0,
+      "sharegpt": 0.9538461538461539,
+      "complex_prompts": 0.9152542372881356
+     }
+    }
+   },
+   "config": "additive_act_5",
+   "compare": {
+    "lape-instruction": {
+     "better": 18,
+     "worse": 2,
+     "p": 0.0004024505615234375,
+     "diff": 0.08888990713587486,
+     "p_holm": 0.0004024505615234375
+    },
+    "lape-instruction_steer": {
+     "better": 3,
+     "worse": 3,
+     "p": 1.0,
+     "diff": 0.0006173792251891186,
+     "p_holm": 1.0
+    },
+    "lape-instruction_steer_prompt": {
+     "better": 6,
+     "worse": 4,
+     "p": 0.75390625,
+     "diff": 0.009958402857998094,
+     "p_holm": 1.0
+    },
+    "lape-recover": {
+     "better": 5,
+     "worse": 3,
+     "p": 0.7265625,
+     "diff": 0.01235265554565712,
+     "p_holm": 1.0
+    }
+   },
+   "dev_grid": [
+    {
+     "config": "additive_act_1",
+     "lpr": 0.929590017825312,
+     "english": 0.049019607843137254,
+     "degenerate": 0.029411764705882353,
+     "thinking": 0.0
+    },
+    {
+     "config": "replacement_act_1",
+     "lpr": 0.8995840760546643,
+     "english": 0.049019607843137254,
+     "degenerate": 0.029411764705882353,
+     "thinking": 0.0
+    },
+    {
+     "config": "additive_deact_1",
+     "lpr": 0.9387254901960785,
+     "english": 0.0196078431372549,
+     "degenerate": 0.029411764705882353,
+     "thinking": 0.0
+    },
+    {
+     "config": "replacement_deact_1",
+     "lpr": 0.917279411764706,
+     "english": 0.0392156862745098,
+     "degenerate": 0.049019607843137254,
+     "thinking": 0.0
+    },
+    {
+     "config": "additive_act_3",
+     "lpr": 0.9589460784313726,
+     "english": 0.0196078431372549,
+     "degenerate": 0.0392156862745098,
+     "thinking": 0.0
+    },
+    {
+     "config": "replacement_act_3",
+     "lpr": 0.8667372251931075,
+     "english": 0.049019607843137254,
+     "degenerate": 0.029411764705882353,
+     "thinking": 0.0
+    },
+    {
+     "config": "additive_deact_3",
+     "lpr": 0.9579380139152436,
+     "english": 0.00980392156862745,
+     "degenerate": 0.049019607843137254,
+     "thinking": 0.0
+    },
+    {
+     "config": "replacement_deact_3",
+     "lpr": 0.9071784016636958,
+     "english": 0.029411764705882353,
+     "degenerate": 0.0392156862745098,
+     "thinking": 0.0
+    },
+    {
+     "config": "additive_act_5",
+     "lpr": 0.9598930481283423,
+     "english": 0.00980392156862745,
+     "degenerate": 0.0196078431372549,
+     "thinking": 0.0
+    },
+    {
+     "config": "replacement_act_5",
+     "lpr": 0.8793820558526441,
+     "english": 0.049019607843137254,
+     "degenerate": 0.0392156862745098,
+     "thinking": 0.0
+    },
+    {
+     "config": "additive_deact_5",
+     "lpr": 0.9497920380273323,
+     "english": 0.00980392156862745,
+     "degenerate": 0.0392156862745098,
+     "thinking": 0.0
+    },
+    {
+     "config": "replacement_deact_5",
+     "lpr": 0.8891859774212717,
+     "english": 0.049019607843137254,
+     "degenerate": 0.058823529411764705,
+     "thinking": 0.0
+    }
+   ],
+   "dev_instruction": {
+    "lpr": 0.8686868686868686,
+    "english": 0.06862745098039216,
+    "degenerate": 0.0196078431372549,
+    "thinking": 0.0
+   }
+  },
+  "ar": {
+   "scores": {
+    "lape": {
+     "lpr": 1.0,
+     "wpr": 0.9838709677419355,
+     "n": 197,
+     "english": 0.0,
+     "degenerate": 0.01015228426395939,
+     "thinking": 0.0,
+     "drift": 0.0,
+     "lpr_by_source": {
+      "okapi": 1.0,
+      "sharegpt": 1.0,
+      "complex_prompts": 1.0
+     }
+    },
+    "instruction": {
+     "lpr": 0.8881496719724934,
+     "wpr": 0.9670138888888888,
+     "n": 197,
+     "english": 0.08629441624365482,
+     "degenerate": 0.01015228426395939,
+     "thinking": 0.0,
+     "drift": 0.01694915254237288,
+     "lpr_by_source": {
+      "okapi": 0.9850746268656716,
+      "sharegpt": 0.9696969696969697,
+      "complex_prompts": 0.7096774193548387
+     }
+    },
+    "instruction_steer": {
+     "lpr": 0.9947916666666666,
+     "wpr": 0.9841269841269842,
+     "n": 197,
+     "english": 0.0,
+     "degenerate": 0.005076142131979695,
+     "thinking": 0.0,
+     "drift": 0.0,
+     "lpr_by_source": {
+      "okapi": 1.0,
+      "sharegpt": 1.0,
+      "complex_prompts": 0.984375
+     }
+    },
+    "instruction_steer_prompt": {
+     "lpr": 0.9894179894179894,
+     "wpr": 0.9890710382513661,
+     "n": 197,
+     "english": 0.0,
+     "degenerate": 0.01015228426395939,
+     "thinking": 0.0,
+     "drift": 0.01020408163265306,
+     "lpr_by_source": {
+      "okapi": 1.0,
+      "sharegpt": 1.0,
+      "complex_prompts": 0.9682539682539683
+     }
+    },
+    "recover": {
+     "lpr": 1.0,
+     "wpr": 0.9839137645107794,
+     "n": 197,
+     "english": 0.0,
+     "degenerate": 0.03553299492385787,
+     "thinking": 0.0,
+     "drift": 0.0,
+     "lpr_by_source": {
+      "okapi": 1.0,
+      "sharegpt": 1.0,
+      "complex_prompts": 1.0
+     }
+    }
+   },
+   "config": "additive_act_3",
+   "compare": {
+    "lape-instruction": {
+     "better": 21,
+     "worse": 0,
+     "p": 9.5367431640625e-07,
+     "diff": 0.11185032802750661,
+     "p_holm": 5.7220458984375e-06
+    },
+    "lape-instruction_steer": {
+     "better": 0,
+     "worse": 0,
+     "p": 1.0,
+     "diff": 0.00520833333333337,
+     "p_holm": 1.0
+    },
+    "lape-instruction_steer_prompt": {
+     "better": 2,
+     "worse": 0,
+     "p": 0.5,
+     "diff": 0.010582010582010581,
+     "p_holm": 1.0
+    },
+    "lape-recover": {
+     "better": 0,
+     "worse": 0,
+     "p": 1.0,
+     "diff": 0.0,
+     "p_holm": 1.0
+    }
+   },
+   "dev_grid": [
+    {
+     "config": "additive_act_1",
+     "lpr": 0.98989898989899,
+     "english": 0.00980392156862745,
+     "degenerate": 0.0196078431372549,
+     "thinking": 0.0
+    },
+    {
+     "config": "replacement_act_1",
+     "lpr": 0.9166666666666666,
+     "english": 0.058823529411764705,
+     "degenerate": 0.029411764705882353,
+     "thinking": 0.0
+    },
+    {
+     "config": "additive_deact_1",
+     "lpr": 1.0,
+     "english": 0.0,
+     "degenerate": 0.0196078431372549,
+     "thinking": 0.0
+    },
+    {
+     "config": "replacement_deact_1",
+     "lpr": 0.9375,
+     "english": 0.0392156862745098,
+     "degenerate": 0.029411764705882353,
+     "thinking": 0.0
+    },
+    {
+     "config": "additive_act_3",
+     "lpr": 1.0,
+     "english": 0.0,
+     "degenerate": 0.00980392156862745,
+     "thinking": 0.0
+    },
+    {
+     "config": "replacement_act_3",
+     "lpr": 0.9041745730550286,
+     "english": 0.058823529411764705,
+     "degenerate": 0.0392156862745098,
+     "thinking": 0.0
+    },
+    {
+     "config": "additive_deact_3",
+     "lpr": 1.0,
+     "english": 0.0,
+     "degenerate": 0.029411764705882353,
+     "thinking": 0.0
+    },
+    {
+     "config": "replacement_deact_3",
+     "lpr": 0.948529411764706,
+     "english": 0.00980392156862745,
+     "degenerate": 0.029411764705882353,
+     "thinking": 0.0
+    },
+    {
+     "config": "additive_act_5",
+     "lpr": 1.0,
+     "english": 0.0,
+     "degenerate": 0.00980392156862745,
+     "thinking": 0.0
+    },
+    {
+     "config": "replacement_act_5",
+     "lpr": 0.9686907020872866,
+     "english": 0.0,
+     "degenerate": 0.0392156862745098,
+     "thinking": 0.0
+    },
+    {
+     "config": "additive_deact_5",
+     "lpr": 1.0,
+     "english": 0.0,
+     "degenerate": 0.029411764705882353,
+     "thinking": 0.0
+    },
+    {
+     "config": "replacement_deact_5",
+     "lpr": 0.9693627450980392,
+     "english": 0.0,
+     "degenerate": 0.029411764705882353,
+     "thinking": 0.0
+    }
+   ],
+   "dev_instruction": {
+    "lpr": 0.8854166666666666,
+    "english": 0.08823529411764706,
+    "degenerate": 0.029411764705882353,
+    "thinking": 0.0
+   }
+  },
+  "mean_lpr": {
+   "instruction": 0.872927307268775,
+   "lape": 0.9751495176650148,
+   "recover": 0.9680115763304165,
+   "instruction_steer": 0.9730165114024811,
+   "instruction_steer_prompt": 0.9589522323153093
+  }
+ },
+ "test_universal": {
+  "ja": {
+   "scores": {
+    "lape": {
+     "lpr": 0.9791666666666666,
+     "wpr": 0.944949494949495,
+     "n": 197,
+     "english": 0.005076142131979695,
+     "degenerate": 0.0,
+     "thinking": 0.0,
+     "drift": 0.015306122448979591,
+     "lpr_by_source": {
+      "okapi": 1.0,
+      "sharegpt": 1.0,
+      "complex_prompts": 0.9375
+     }
+    },
+    "instruction": {
+     "lpr": 0.8815463402683551,
+     "wpr": 0.8958138982352057,
+     "n": 197,
+     "english": 0.08121827411167512,
+     "degenerate": 0.0,
+     "thinking": 0.0,
+     "drift": 0.01675977653631285,
+     "lpr_by_source": {
+      "okapi": 0.9850746268656716,
+      "sharegpt": 0.8939393939393939,
+      "complex_prompts": 0.765625
+     }
+    },
+    "instruction_steer": {
+     "lpr": 0.9487058080808081,
+     "wpr": 0.9349017623745679,
+     "n": 197,
+     "english": 0.005076142131979695,
+     "degenerate": 0.0,
+     "thinking": 0.0,
+     "drift": 0.005154639175257732,
+     "lpr_by_source": {
+      "okapi": 1.0,
+      "sharegpt": 0.9242424242424242,
+      "complex_prompts": 0.921875
+     }
+    },
+    "instruction_steer_prompt": {
+     "lpr": 0.9478114478114478,
+     "wpr": 0.9033799257679854,
+     "n": 197,
+     "english": 0.02030456852791878,
+     "degenerate": 0.02030456852791878,
+     "thinking": 0.0,
+     "drift": 0.0,
+     "lpr_by_source": {
+      "okapi": 1.0,
+      "sharegpt": 0.9545454545454546,
+      "complex_prompts": 0.8888888888888888
+     }
+    },
+    "recover": {
+     "lpr": 0.95864898989899,
+     "wpr": 0.9231670312231944,
+     "n": 197,
+     "english": 0.01015228426395939,
+     "degenerate": 0.0,
+     "thinking": 0.0,
+     "drift": 0.015463917525773196,
+     "lpr_by_source": {
+      "okapi": 1.0,
+      "sharegpt": 0.9696969696969697,
+      "complex_prompts": 0.90625
+     }
+    }
+   },
+   "config": "additive_deact_1",
+   "compare": {
+    "lape-instruction": {
+     "better": 22,
+     "worse": 3,
+     "p": 0.00015652179718017578,
+     "diff": 0.09762032639831153,
+     "p_holm": 0.00048828125
+    },
+    "lape-instruction_steer": {
+     "better": 8,
+     "worse": 2,
+     "p": 0.109375,
+     "diff": 0.030460858585858563,
+     "p_holm": 0.65625
+    },
+    "lape-instruction_steer_prompt": {
+     "better": 8,
+     "worse": 2,
+     "p": 0.109375,
+     "diff": 0.03135521885521886,
+     "p_holm": 0.65625
+    },
+    "lape-recover": {
+     "better": 6,
+     "worse": 2,
+     "p": 0.2890625,
+     "diff": 0.020517676767676685,
+     "p_holm": 1.0
+    }
+   }
+  },
+  "zh": {
+   "scores": {
+    "lape": {
+     "lpr": 0.8879419191919192,
+     "wpr": 0.9712643678160919,
+     "n": 197,
+     "english": 0.0,
+     "degenerate": 0.0,
+     "thinking": 0.0,
+     "drift": 0.015228426395939087,
+     "lpr_by_source": {
+      "okapi": 1.0,
+      "sharegpt": 0.7575757575757576,
+      "complex_prompts": 0.90625
+     }
+    },
+    "instruction": {
+     "lpr": 0.774510496758631,
+     "wpr": 0.9310660603764052,
+     "n": 197,
+     "english": 0.09644670050761421,
+     "degenerate": 0.005076142131979695,
+     "thinking": 0.0,
+     "drift": 0.04,
+     "lpr_by_source": {
+      "okapi": 0.8656716417910447,
+      "sharegpt": 0.8484848484848485,
+      "complex_prompts": 0.609375
+     }
+    },
+    "instruction_steer": {
+     "lpr": 0.8922715965626414,
+     "wpr": 0.9760683760683762,
+     "n": 197,
+     "english": 0.0,
+     "degenerate": 0.0,
+     "thinking": 0.0,
+     "drift": 0.04081632653061224,
+     "lpr_by_source": {
+      "okapi": 0.9552238805970149,
+      "sharegpt": 0.9090909090909091,
+      "complex_prompts": 0.8125
+     }
+    },
+    "instruction_steer_prompt": {
+     "lpr": 0.8562796811397558,
+     "wpr": 0.9606993060321818,
+     "n": 197,
+     "english": 0.02030456852791878,
+     "degenerate": 0.005076142131979695,
+     "thinking": 0.0,
+     "drift": 0.041666666666666664,
+     "lpr_by_source": {
+      "okapi": 0.9253731343283582,
+      "sharegpt": 0.9090909090909091,
+      "complex_prompts": 0.734375
+     }
+    },
+    "recover": {
+     "lpr": 0.8981041760892507,
+     "wpr": 0.9651937046004843,
+     "n": 197,
+     "english": 0.005076142131979695,
+     "degenerate": 0.005076142131979695,
+     "thinking": 0.0,
+     "drift": 0.005154639175257732,
+     "lpr_by_source": {
+      "okapi": 0.9253731343283582,
+      "sharegpt": 0.8939393939393939,
+      "complex_prompts": 0.875
+     }
+    }
+   },
+   "config": "additive_deact_1",
+   "compare": {
+    "lape-instruction": {
+     "better": 34,
+     "worse": 12,
+     "p": 0.0016414913408482334,
+     "diff": 0.11343142243328819,
+     "p_holm": 0.003282982681696467
+    },
+    "lape-instruction_steer": {
+     "better": 13,
+     "worse": 14,
+     "p": 1.0,
+     "diff": -0.004329677370722207,
+     "p_holm": 1.0
+    },
+    "lape-instruction_steer_prompt": {
+     "better": 24,
+     "worse": 18,
+     "p": 0.44079906734259566,
+     "diff": 0.031662238052163394,
+     "p_holm": 1.0
+    },
+    "lape-recover": {
+     "better": 14,
+     "worse": 16,
+     "p": 0.855535551905632,
+     "diff": -0.010162256897331523,
+     "p_holm": 1.0
+    }
+   }
+  },
+  "ru": {
+   "scores": {
+    "lape": {
+     "lpr": 0.9949494949494949,
+     "wpr": 0.9609734897870492,
+     "n": 197,
+     "english": 0.0,
+     "degenerate": 0.03553299492385787,
+     "thinking": 0.0,
+     "drift": 0.0,
+     "lpr_by_source": {
+      "okapi": 1.0,
+      "sharegpt": 0.9848484848484849,
+      "complex_prompts": 1.0
+     }
+    },
+    "instruction": {
+     "lpr": 0.9142995899785721,
+     "wpr": 0.9538926681783825,
+     "n": 197,
+     "english": 0.06598984771573604,
+     "degenerate": 0.015228426395939087,
+     "thinking": 0.0,
+     "drift": 0.011111111111111112,
+     "lpr_by_source": {
+      "okapi": 0.9850746268656716,
+      "sharegpt": 0.9545454545454546,
+      "complex_prompts": 0.8032786885245902
+     }
+    },
+    "instruction_steer": {
+     "lpr": 0.9949494949494949,
+     "wpr": 0.9514922236233713,
+     "n": 197,
+     "english": 0.0,
+     "degenerate": 0.015228426395939087,
+     "thinking": 0.0,
+     "drift": 0.005154639175257732,
+     "lpr_by_source": {
+      "okapi": 1.0,
+      "sharegpt": 0.9848484848484849,
+      "complex_prompts": 1.0
+     }
+    },
+    "instruction_steer_prompt": {
+     "lpr": 0.9949494949494949,
+     "wpr": 0.9784783522488439,
+     "n": 197,
+     "english": 0.0,
+     "degenerate": 0.02030456852791878,
+     "thinking": 0.0,
+     "drift": 0.0,
+     "lpr_by_source": {
+      "okapi": 1.0,
+      "sharegpt": 0.9848484848484849,
+      "complex_prompts": 1.0
+     }
+    },
+    "recover": {
+     "lpr": 0.973505547276039,
+     "wpr": 0.9616197032080974,
+     "n": 197,
+     "english": 0.01015228426395939,
+     "degenerate": 0.015228426395939087,
+     "thinking": 0.0,
+     "drift": 0.010416666666666666,
+     "lpr_by_source": {
+      "okapi": 1.0,
+      "sharegpt": 0.9696969696969697,
+      "complex_prompts": 0.9508196721311475
+     }
+    }
+   },
+   "config": "additive_deact_1",
+   "compare": {
+    "lape-instruction": {
+     "better": 14,
+     "worse": 0,
+     "p": 0.0001220703125,
+     "diff": 0.08064990497092284,
+     "p_holm": 0.00048828125
+    },
+    "lape-instruction_steer": {
+     "better": 1,
+     "worse": 1,
+     "p": 1.0,
+     "diff": 0.0,
+     "p_holm": 1.0
+    },
+    "lape-instruction_steer_prompt": {
+     "better": 1,
+     "worse": 1,
+     "p": 1.0,
+     "diff": 0.0,
+     "p_holm": 1.0
+    },
+    "lape-recover": {
+     "better": 5,
+     "worse": 1,
+     "p": 0.21875,
+     "diff": 0.02144394767345592,
+     "p_holm": 1.0
+    }
+   }
+  },
+  "hi": {
+   "scores": {
+    "lape": {
+     "lpr": 1.0,
+     "wpr": 0.984020533200861,
+     "n": 197,
+     "english": 0.0,
+     "degenerate": 0.025380710659898477,
+     "thinking": 0.0,
+     "drift": 0.0,
+     "lpr_by_source": {
+      "okapi": 1.0,
+      "sharegpt": 1.0,
+      "complex_prompts": 1.0
+     }
+    },
+    "instruction": {
+     "lpr": 0.9042787042305579,
+     "wpr": 0.9574468085106383,
+     "n": 197,
+     "english": 0.08629441624365482,
+     "degenerate": 0.02030456852791878,
+     "thinking": 0.0,
+     "drift": 0.0,
+     "lpr_by_source": {
+      "okapi": 0.9850746268656716,
+      "sharegpt": 0.9696969696969697,
+      "complex_prompts": 0.7580645161290323
+     }
+    },
+    "instruction_steer": {
+     "lpr": 0.989247311827957,
+     "wpr": 0.9777777777777779,
+     "n": 197,
+     "english": 0.0,
+     "degenerate": 0.030456852791878174,
+     "thinking": 0.0,
+     "drift": 0.0,
+     "lpr_by_source": {
+      "okapi": 1.0,
+      "sharegpt": 1.0,
+      "complex_prompts": 0.967741935483871
+     }
+    },
+    "instruction_steer_prompt": {
+     "lpr": 0.9899743705713856,
+     "wpr": 0.9842897842897843,
+     "n": 197,
+     "english": 0.0,
+     "degenerate": 0.04060913705583756,
+     "thinking": 0.0,
+     "drift": 0.0,
+     "lpr_by_source": {
+      "okapi": 0.9850746268656716,
+      "sharegpt": 0.9848484848484849,
+      "complex_prompts": 1.0
+     }
+    },
+    "recover": {
+     "lpr": 0.9730915714522271,
+     "wpr": 0.9532163742690059,
+     "n": 197,
+     "english": 0.02030456852791878,
+     "degenerate": 0.025380710659898477,
+     "thinking": 0.0,
+     "drift": 0.0,
+     "lpr_by_source": {
+      "okapi": 1.0,
+      "sharegpt": 0.9848484848484849,
+      "complex_prompts": 0.9344262295081968
+     }
+    }
+   },
+   "config": "additive_deact_1",
+   "compare": {
+    "lape-instruction": {
+     "better": 16,
+     "worse": 0,
+     "p": 3.0517578125e-05,
+     "diff": 0.0957212957694421,
+     "p_holm": 0.000152587890625
+    },
+    "lape-instruction_steer": {
+     "better": 2,
+     "worse": 0,
+     "p": 0.5,
+     "diff": 0.010752688172043001,
+     "p_holm": 1.0
+    },
+    "lape-instruction_steer_prompt": {
+     "better": 2,
+     "worse": 0,
+     "p": 0.5,
+     "diff": 0.010025629428614402,
+     "p_holm": 1.0
+    },
+    "lape-recover": {
+     "better": 5,
+     "worse": 0,
+     "p": 0.0625,
+     "diff": 0.026908428547772867,
+     "p_holm": 0.375
+    }
+   }
+  },
+  "tr": {
+   "scores": {
+    "lape": {
+     "lpr": 0.9565998972778633,
+     "n": 197,
+     "english": 0.02030456852791878,
+     "degenerate": 0.03553299492385787,
+     "thinking": 0.0,
+     "drift": 0.016042780748663103,
+     "lpr_by_source": {
+      "okapi": 1.0,
+      "sharegpt": 0.9545454545454546,
+      "complex_prompts": 0.9152542372881356
+     }
+    },
+    "instruction": {
+     "lpr": 0.8798295454545455,
+     "n": 197,
+     "english": 0.08629441624365482,
+     "degenerate": 0.03553299492385787,
+     "thinking": 0.0,
+     "drift": 0.017543859649122806,
+     "lpr_by_source": {
+      "okapi": 0.9696969696969697,
+      "sharegpt": 0.953125,
+      "complex_prompts": 0.7166666666666667
+     }
+    },
+    "instruction_steer": {
+     "lpr": 0.9681020733652312,
+     "n": 197,
+     "english": 0.015228426395939087,
+     "degenerate": 0.03553299492385787,
+     "thinking": 0.0,
+     "drift": 0.0053475935828877,
+     "lpr_by_source": {
+      "okapi": 1.0,
+      "sharegpt": 0.9393939393939394,
+      "complex_prompts": 0.9649122807017544
+     }
+    },
+    "instruction_steer_prompt": {
+     "lpr": 0.9504273504273505,
+     "n": 197,
+     "english": 0.030456852791878174,
+     "degenerate": 0.030456852791878174,
+     "thinking": 0.0,
+     "drift": 0.010869565217391304,
+     "lpr_by_source": {
+      "okapi": 1.0,
+      "sharegpt": 0.9846153846153847,
+      "complex_prompts": 0.8666666666666667
+     }
+    },
+    "recover": {
+     "lpr": 0.9563667970447632,
+     "n": 197,
+     "english": 0.015228426395939087,
+     "degenerate": 0.030456852791878174,
+     "thinking": 0.0,
+     "drift": 0.02127659574468085,
+     "lpr_by_source": {
+      "okapi": 1.0,
+      "sharegpt": 0.9538461538461539,
+      "complex_prompts": 0.9152542372881356
+     }
+    }
+   },
+   "config": "additive_deact_1",
+   "compare": {
+    "lape-instruction": {
+     "better": 15,
+     "worse": 2,
+     "p": 0.002349853515625,
+     "diff": 0.07677035182331782,
+     "p_holm": 0.003282982681696467
+    },
+    "lape-instruction_steer": {
+     "better": 2,
+     "worse": 4,
+     "p": 0.6875,
+     "diff": -0.011502176087367921,
+     "p_holm": 1.0
+    },
+    "lape-instruction_steer_prompt": {
+     "better": 6,
+     "worse": 5,
+     "p": 1.0,
+     "diff": 0.006172546850512828,
+     "p_holm": 1.0
+    },
+    "lape-recover": {
+     "better": 4,
+     "worse": 4,
+     "p": 1.0,
+     "diff": 0.00023310023310008088,
+     "p_holm": 1.0
+    }
+   }
+  },
+  "ar": {
+   "scores": {
+    "lape": {
+     "lpr": 1.0,
+     "wpr": 0.9735449735449735,
+     "n": 197,
+     "english": 0.0,
+     "degenerate": 0.01015228426395939,
+     "thinking": 0.0,
+     "drift": 0.0,
+     "lpr_by_source": {
+      "okapi": 1.0,
+      "sharegpt": 1.0,
+      "complex_prompts": 1.0
+     }
+    },
+    "instruction": {
+     "lpr": 0.8881496719724934,
+     "wpr": 0.9670138888888888,
+     "n": 197,
+     "english": 0.08629441624365482,
+     "degenerate": 0.01015228426395939,
+     "thinking": 0.0,
+     "drift": 0.01694915254237288,
+     "lpr_by_source": {
+      "okapi": 0.9850746268656716,
+      "sharegpt": 0.9696969696969697,
+      "complex_prompts": 0.7096774193548387
+     }
+    },
+    "instruction_steer": {
+     "lpr": 0.9949494949494949,
+     "wpr": 0.9731669521246228,
+     "n": 197,
+     "english": 0.0,
+     "degenerate": 0.015228426395939087,
+     "thinking": 0.0,
+     "drift": 0.0,
+     "lpr_by_source": {
+      "okapi": 1.0,
+      "sharegpt": 0.9848484848484849,
+      "complex_prompts": 1.0
+     }
+    },
+    "instruction_steer_prompt": {
+     "lpr": 0.972657610588645,
+     "wpr": 0.9277389277389277,
+     "n": 197,
+     "english": 0.01015228426395939,
+     "degenerate": 0.050761421319796954,
+     "thinking": 0.0,
+     "drift": 0.005376344086021506,
+     "lpr_by_source": {
+      "okapi": 0.9848484848484849,
+      "sharegpt": 0.9848484848484849,
+      "complex_prompts": 0.9482758620689655
+     }
+    },
+    "recover": {
+     "lpr": 0.9895731508634734,
+     "wpr": 0.9347625052543086,
+     "n": 197,
+     "english": 0.0,
+     "degenerate": 0.01015228426395939,
+     "thinking": 0.0,
+     "drift": 0.005128205128205128,
+     "lpr_by_source": {
+      "okapi": 1.0,
+      "sharegpt": 0.9848484848484849,
+      "complex_prompts": 0.9838709677419355
+     }
+    }
+   },
+   "config": "additive_deact_1",
+   "compare": {
+    "lape-instruction": {
+     "better": 21,
+     "worse": 0,
+     "p": 9.5367431640625e-07,
+     "diff": 0.11185032802750661,
+     "p_holm": 5.7220458984375e-06
+    },
+    "lape-instruction_steer": {
+     "better": 1,
+     "worse": 0,
+     "p": 1.0,
+     "diff": 0.005050505050505083,
+     "p_holm": 1.0
+    },
+    "lape-instruction_steer_prompt": {
+     "better": 4,
+     "worse": 0,
+     "p": 0.125,
+     "diff": 0.027342389411355028,
+     "p_holm": 0.65625
+    },
+    "lape-recover": {
+     "better": 2,
+     "worse": 0,
+     "p": 0.5,
+     "diff": 0.010426849136526584,
+     "p_holm": 1.0
+    }
+   }
+  },
+  "mean_lpr": {
+   "instruction": 0.8737690581105259,
+   "lape": 0.9697763296809908,
+   "recover": 0.9582150387707906,
+   "instruction_steer": 0.9647042966226046,
+   "instruction_steer_prompt": 0.9520166592480134
+  }
+ }
+}

@@ -1,0 +1,38 @@
+[
+ {
+  "alpha": 0.05,
+  "mean_success": 0.6163636363636363
+ },
+ {
+  "alpha": 0.1,
+  "mean_success": 0.6327272727272727
+ },
+ {
+  "alpha": 0.2,
+  "mean_success": 0.6599999999999999
+ },
+ {
+  "alpha": 0.5,
+  "mean_success": 0.7163636363636363
+ },
+ {
+  "alpha": 1,
+  "mean_success": 0.770909090909091
+ },
+ {
+  "alpha": 2,
+  "mean_success": 0.6636363636363638
+ },
+ {
+  "alpha": 4,
+  "mean_success": 0.007272727272727273
+ },
+ {
+  "alpha": 8,
+  "mean_success": 0.0
+ },
+ {
+  "alpha": 16,
+  "mean_success": 0.0
+ }
+]
