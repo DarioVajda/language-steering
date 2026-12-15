@@ -18,7 +18,7 @@ import functools
 
 import torch
 
-from lape.identify import LANGS, load_activations, masks_path
+from lape.identify import LANGS, averages_path, load_activations, masks_path
 
 
 class Lape:
@@ -34,7 +34,15 @@ class Lape:
     @classmethod
     def load(cls, model, method, deactivate, ratio):
         """The configuration from the neurons of model (a key of langsteer.models.MODELS; lape.identify)."""
-        return cls(torch.load(masks_path(model, ratio)), load_activations(model)[2], method, deactivate)
+        masks = torch.load(masks_path(model, ratio))
+        if not averages_path(model, ratio).exists():
+            return cls(masks, load_activations(model)[2], method, deactivate)
+        a = torch.load(averages_path(model, ratio))  # only the entries the intervention reads; the rest stay 0
+        avg = torch.zeros(len(masks[0]), a["inter"], len(LANGS))
+        for k, per_layer in enumerate(a["values"]):
+            for l, v in enumerate(per_layer):
+                avg[l, masks[k][l], k] = v
+        return cls(masks, avg, method, deactivate)
 
     @classmethod
     def chosen(cls, model, chosen):

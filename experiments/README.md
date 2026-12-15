@@ -26,7 +26,8 @@ language identifier).
 * **Shipped settings**: the repository keeps what MGSM dev chose and what is costly to recompute, so a rerun goes
   straight to the test runs: per model, in `results/mgsm/<model>/generations/`, the language vectors (`vectors.pt`,
   `recover/vectors.pt`), the chosen settings (`chosen*.json`, `*/chosen.json`, with the dev grids in
-  `*/dev_grid.json`), and in `results/lape/<model>/masks/` the LAPE neurons. A study skips its dev grid while its
+  `*/dev_grid.json`), and in `results/lape/<model>/masks/` the LAPE neurons with the average activations their
+  intervention adds. A study skips its dev grid while its
   choice exists; delete the `chosen*.json` files to tune again, or `masks/` to identify the neurons again. MMLU-ProX
   reuses these settings; LCB tunes its own on its dev split. Rebuilding `mgsm.steering`'s summary needs the dev
   generations, since it reports the dev grid from them.

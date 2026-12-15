@@ -192,6 +192,19 @@ def masks_path(model, ratio):
     return res(model) / "masks" / f"lape-{ratio}.pt"
 
 
+def averages_path(model, ratio):
+    """The average activations that the intervention adds, only those of each language's own neurons (the full
+    tables are in activations/, hundreds of MB): {"inter": intermediate size, "values": [lang][layer]}, aligned with
+    the masks of the same ratio."""
+    return res(model) / "masks" / f"lape-{ratio}-avg.pt"
+
+
+def mask_averages(masks, avg):
+    """avg [layers, inter, langs] at the neurons of masks[lang][layer], for averages_path."""
+    return {"inter": avg.size(1), "values": [[avg[l, m, k].clone() for l, m in enumerate(masks[k])]
+                                             for k in range(len(masks))]}
+
+
 def summary(model, masks):
     """results/<model>/neurons.json: the number of neurons per language and ratio, per layer and in all, and the
     statistics of the recording; masks {ratio: masks}."""
@@ -228,10 +241,11 @@ def stages(model):
         return pipeline.Task(f"record_{L}", R / "activations" / f"activation.{L}.pt", run)
 
     def identify_all():
-        oz, n, _ = load_activations(model)
+        oz, n, avg = load_activations(model)
         masks = {r: identify(oz, n, rate) for r, rate in TOP_RATES.items()}
         summary(model, masks)
-        for r in TOP_RATES:  # the last one last: it marks the task done
+        for r in TOP_RATES:  # the last mask last: it marks the task done
+            pipeline.save_torch(averages_path(model, r), mask_averages(masks[r], avg))
             pipeline.save_torch(masks_path(model, r), masks[r])
 
     return [pipeline.Stage("record", lambda: [record_task(L) for L in LANGS], until=masks_path(model, max(TOP_RATES))),
