@@ -3,6 +3,7 @@
 <p align="center">
   <a href="website/static/language-steering.pdf"><img src="https://img.shields.io/badge/Paper-PDF-b31b1b" alt="Paper (PDF)"></a>
   <a href="https://dariovajda.github.io/language-steering/"><img src="https://img.shields.io/badge/Project-Page-5b2a86" alt="Project Page"></a>
+  <a href="https://huggingface.co/datasets/DarioVajda/language-steering-eval"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-language--steering--eval-yellow" alt="Evaluation data on Hugging Face"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-blue" alt="License: MIT"></a>
 </p>
 
@@ -107,10 +108,13 @@ the steering hook) are in [`src/pols/`](src/pols), and the two baselines in [`sr
 Every table and figure comes from the experiment harness in [`src/langsteer/`](src/langsteer), run by the scripts in
 [`experiments/`](experiments/README.md), whose README maps each table and figure to its command. The generations
 (about 35 GB) are not in the repository, but the summaries every table is computed from are, in
-`experiments/results/`. For example, the MGSM study of one model on a node with 4 GPUs:
+`experiments/results/`, together with the settings chosen on MGSM dev, the language vectors and the LAPE neurons, so
+a rerun skips the tuning. The evaluation data is on
+[Hugging Face](https://huggingface.co/datasets/DarioVajda/language-steering-eval). For example, the MGSM study of one
+model on a node with 4 GPUs:
 
 ```bash
-GPUS=4 bash experiments/mgsm.sh llama-3.1-8b   # vectors, dev grid, selection, test, baselines, tests
+GPUS=4 bash experiments/mgsm.sh llama-3.1-8b   # test runs with the shipped settings, baselines, tests
 ```
 
 The study's history, including the experiments that did not make it into the paper, is in

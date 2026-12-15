@@ -23,6 +23,16 @@ language identifier).
 * **Models** are loaded from the Hugging Face cache; download them first (`hf download <model id>`).
 * **Outputs**: `results/<benchmark>/<model>/`. The per-item generations (`generations/`, about 35 GB in all) are not in
   the repository; the JSON summaries computed from them are, and every table can be rebuilt from those.
+* **Shipped settings**: the repository keeps what MGSM dev chose and what is costly to recompute, so a rerun goes
+  straight to the test runs: per model, in `results/mgsm/<model>/generations/`, the language vectors (`vectors.pt`,
+  `recover/vectors.pt`), the chosen settings (`chosen*.json`, `*/chosen.json`, with the dev grids in
+  `*/dev_grid.json`), and in `results/lape/<model>/masks/` the LAPE neurons. A study skips its dev grid while its
+  choice exists; delete the `chosen*.json` files to tune again, or `masks/` to identify the neurons again. MMLU-ProX
+  reuses these settings; LCB tunes its own on its dev split. Rebuilding `mgsm.steering`'s summary needs the dev
+  generations, since it reports the dev grid from them.
+* **The evaluation data** (the MGSM, MMLU-ProX and LCB items with their dev/test splits, and the language pairs) is on
+  Hugging Face: [`DarioVajda/language-steering-eval`](https://huggingface.co/datasets/DarioVajda/language-steering-eval).
+  The code builds the same items from the original datasets (`python -m langsteer.data`).
 * **The paper's tables and figures** were made from the JSON summaries named below.
 
 The order: `mgsm.sh` (it chooses the layer and α every other benchmark reuses), `lape.sh` (the LAPE neurons, before the
