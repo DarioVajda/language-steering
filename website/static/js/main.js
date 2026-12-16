@@ -111,7 +111,7 @@ function demo(D, P) {
     const x = D.items[item].pairs[p];
     return !x.i[2] && x.p[2] && x.p[3];
   });
-  [state.src, state.tgt] = ["sw", "fr"]; // the default: two Latin-script languages, POLS beats both baselines, and #1 shows the fix
+  [state.src, state.tgt] = ["ru", "de"]; // the default: two widely known languages, POLS beats both baselines, and #1 shows the fix
 
   function chips(container, isTarget) {
     container.innerHTML = "";
