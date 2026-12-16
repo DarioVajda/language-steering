@@ -252,24 +252,26 @@ function methodFigure() {
   const vx = (mx1 + mx2) / 2, vy = (my1 + my2) / 2;
   const v = text(vx, vy - 14, "", "t", "fill:var(--pols);font-size:14px", "middle");
   v.innerHTML = '<tspan font-style="italic" font-weight="700">v</tspan><tspan font-size="10" dy="4">es→en</tspan><tspan dy="-4"> = μ</tspan><tspan font-size="10" dy="4">en</tspan><tspan dy="-4"> − μ</tspan><tspan font-size="10" dy="4">es</tspan>';
-  st(svgEl("circle", { cx: 912, cy: 56, r: 5 }, svg), "fill:var(--instr)");
-  text(924, 60, "Spanish sentences", "t");
-  st(svgEl("circle", { cx: 912, cy: 78, r: 5 }, svg), "fill:var(--pols)");
-  text(924, 82, "English translations", "t");
-  text(905, 108, "mean hidden state at layer ℓ,", "t-muted");
-  text(905, 124, "over parallel FLORES-200 sentences", "t-muted");
+  st(svgEl("circle", { cx: 872, cy: 56, r: 5 }, svg), "fill:var(--instr)");
+  text(884, 61, "Spanish sentences", "t");
+  st(svgEl("circle", { cx: 872, cy: 80, r: 5 }, svg), "fill:var(--pols)");
+  text(884, 85, "English translations", "t");
+  text(865, 112, "mean hidden state at layer ℓ,", "t-muted");
+  text(865, 130, "over parallel FLORES-200 sentences", "t-muted");
   st(svgEl("line", { x1: 0, x2: 1120, y1: 160, y2: 160 }, svg), "stroke:var(--grid)");
 
   // ---- inference: the prompt, the LLM with steering at one layer on the prompt tokens, the two answers
   text(0, 190, "Inference", "t-title");
-  box(0, 205, 230, 435, "src", `<div class="h">${FLAG_ES} Prompt</div><div class="sub">the question in Spanish</div>
+  // the columns: the prompt (width PW), the LLM boxes (from BX, width BW), the answers (from AX to the right edge)
+  const PW = 250, BX = 306, BW = 474, AX = 836;
+  box(0, 205, PW, 435, "src prompt", `<div class="h">${FLAG_ES} Prompt</div><div class="sub">the question in Spanish</div>
     Jimmy tiene $2 más que el doble de dinero que tiene Ethel. Si Ethel tiene $8, ¿cuánto dinero tiene Jimmy?
     <b style="color:var(--text-primary)">Responde en inglés.</b>
     <div class="tr">(Jimmy has $2 more than twice the money Ethel has. If Ethel has $8, how much money does Jimmy have?
     Answer in English.)</div>`);
-  st(svgEl("rect", { x: 280, y: 205, width: 580, height: 355, rx: 10 }, svg), "fill:none;stroke:var(--border);stroke-width:1.2");
-  text(298, 230, "LLM with steering", "t", "font-weight:700;fill:var(--text-primary)");
-  const cx = k => 490 + 48 * k, ry = r => 290 + 23 * r;
+  st(svgEl("rect", { x: BX, y: 205, width: BW, height: 355, rx: 10 }, svg), "fill:none;stroke:var(--border);stroke-width:1.2");
+  text(BX + 18, 230, "LLM with steering", "t", "font-weight:700;fill:var(--text-primary)");
+  const cx = k => BX + 118 + 44 * k, ry = r => 290 + 23 * r;
   text(cx(0) - 26, 262, "layer", "t-muted", "", "end");
   ["1", "⋯", "15", "16", "17", "⋯", "32"].forEach((l, k) =>
     text(cx(k), 262, l, k === 3 ? "t" : "t-muted", k === 3 ? "fill:var(--pols);font-weight:700" : "", "middle"));
@@ -283,35 +285,35 @@ function methodFigure() {
       steered ? "fill:var(--pols);stroke:var(--pols);opacity:0.85" : "fill:var(--surface-2);stroke:var(--border)");
   }
   ["To", "find", "out", "…"].forEach((t, i) => text(cx(6) + 26, ry(7 + i) + 4, "→ " + t, "t"));
-  st(svgEl("line", { x1: 404, x2: 846, y1: ry(7.5), y2: ry(7.5), "stroke-dasharray": "4 4" }, svg), "stroke:var(--text-muted)");
+  st(svgEl("line", { x1: BX + 22, x2: BX + BW - 14, y1: ry(7.5), y2: ry(7.5), "stroke-dasharray": "4 4" }, svg), "stroke:var(--text-muted)");
   const bracket = (x, y1, y2, dir, c) => st(svgEl("path", { d: `M${x + 6 * dir},${y1} h${-6 * dir} v${y2 - y1} h${6 * dir}`, fill: "none" }, svg),
     `stroke:var(${c});stroke-width:1.6`);
-  bracket(396, ry(0) - 9, ry(7) + 9, 1, "--instr");
-  bracket(852, ry(7) - 9, ry(10) + 9, -1, "--pols");
-  st(svgEl("rect", { x: 330, y: 538, width: 22, height: 13, rx: 3 }, svg), "fill:var(--pols);opacity:0.85");
-  const lg = text(360, 549, "", "t");
+  bracket(BX + 14, ry(0) - 9, ry(7) + 9, 1, "--instr");
+  bracket(BX + BW - 8, ry(7) - 9, ry(10) + 9, -1, "--pols");
+  st(svgEl("rect", { x: BX + 18, y: 538, width: 22, height: 13, rx: 3 }, svg), "fill:var(--pols);opacity:0.85");
+  const lg = text(BX + 46, 549, "", "t");
   lg.innerHTML = 'steered (+α<tspan font-style="italic">v</tspan>)';
-  st(svgEl("rect", { x: 470, y: 538, width: 22, height: 13, rx: 3 }, svg), "fill:var(--surface-2);stroke:var(--border)");
-  text(500, 549, "not steered", "t");
-  text(600, 549, "prompt tokens only, one layer", "t-muted");
+  st(svgEl("rect", { x: BX + 150, y: 538, width: 22, height: 13, rx: 3 }, svg), "fill:var(--surface-2);stroke:var(--border)");
+  text(BX + 178, 549, "not steered", "t");
+  text(BX + BW - 16, 549, "prompt tokens only, one layer", "t-muted", "", "end");
   // the vector goes into layer 16
   arrow(`M${vx},${vy + 10} C${vx},${178} ${cx(3)},${172} ${cx(3)},${232}`, "--pols", "5 4");
   // the prompt into the steered LLM, its answer out
-  arrow(`M232,${ry(3.5)} L276,${ry(3.5)}`, "--instr");
-  text(254, ry(3.5) - 8, "prompt", "t-muted", "fill:var(--instr)", "middle");
-  arrow(`M862,${ry(8.5)} C895,${ry(8.5)} 885,300 916,300`, "--pols");
-  text(889, 292, "answer", "t-muted", "fill:var(--pols)", "middle");
-  box(920, 205, 200, 195, "tgt", `<div class="h">${FLAG_UK} POLS</div>
+  arrow(`M${PW + 2},${ry(3.5)} L${BX - 4},${ry(3.5)}`, "--instr");
+  text((PW + BX) / 2, ry(3.5) - 8, "prompt", "t-muted", "fill:var(--instr)", "middle");
+  arrow(`M${BX + BW + 2},${ry(8.5)} C${AX - 20},${ry(8.5)} ${AX - 34},295 ${AX - 4},295`, "--pols");
+  text((BX + BW + AX) / 2, 287, "answer", "t-muted", "fill:var(--pols)", "middle");
+  box(AX, 205, 1120 - AX, 180, "tgt", `<div class="h">${FLAG_UK} POLS</div>
     To find out how much money Jimmy has, we need to follow these steps: … double of that is 2 x $8 = $16. …
     Therefore, Jimmy has $18.<div class="verdict">✓ correct, in English</div>`);
   // without steering
-  st(svgEl("rect", { x: 280, y: 600, width: 580, height: 40, rx: 10 }, svg), "fill:var(--surface-2);stroke:var(--border)");
-  text(570, 625, "standard LLM (no steering)", "t", "", "middle");
-  arrow("M232,620 L276,620", "--instr");
-  text(254, 612, "prompt", "t-muted", "fill:var(--instr)", "middle");
-  arrow("M862,620 L916,620", "--instr");
-  text(889, 612, "answer", "t-muted", "fill:var(--instr)", "middle");
-  box(920, 415, 200, 247, "src", `<div class="h">${FLAG_ES} Instruction only</div>
+  st(svgEl("rect", { x: BX, y: 600, width: BW, height: 40, rx: 10 }, svg), "fill:var(--surface-2);stroke:var(--border)");
+  text(BX + BW / 2, 625, "standard LLM (no steering)", "t", "", "middle");
+  arrow(`M${PW + 2},620 L${BX - 4},620`, "--instr");
+  text((PW + BX) / 2, 612, "prompt", "t-muted", "fill:var(--instr)", "middle");
+  arrow(`M${BX + BW + 2},620 L${AX - 4},620`, "--instr");
+  text((BX + BW + AX) / 2, 612, "answer", "t-muted", "fill:var(--instr)", "middle");
+  box(AX, 397, 1120 - AX, 265, "src", `<div class="h">${FLAG_ES} Instruction only</div>
     Primero, debemos encontrar el doble del dinero que tiene Ethel. El doble de $8 es 2 x $8 = $16. … Entonces,
     Jimmy tiene $16 + $2 = $18.<div class="tr">(First, we need to find double the money Ethel has. Double $8 is
     2 x $8 = $16. … So Jimmy has $16 + $2 = $18.)</div><div class="verdict">✗ correct, but in Spanish</div>`);
