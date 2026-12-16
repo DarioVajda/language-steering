@@ -17,20 +17,42 @@ function svgEl(tag, attrs = {}, parent) {
   return el;
 }
 
+// a row of options; one pill slides to the chosen one (rebuilt rows start the pill where the old one was)
 function segmented(container, options, current, onChange) {
+  const old = $(".seg-pill", container), from = old && old.getAttribute("style");
   container.innerHTML = "";
+  const pill = document.createElement("span");
+  pill.className = "seg-pill";
+  pill.setAttribute("aria-hidden", "true");
+  container.appendChild(pill);
   for (const [value, label, disabled] of options) {
     const b = document.createElement("button");
     b.textContent = label;
     b.setAttribute("aria-pressed", String(value === current));
     if (disabled) b.disabled = true;
     b.onclick = () => {
-      for (const x of container.children) x.setAttribute("aria-pressed", "false");
+      for (const x of container.querySelectorAll("button")) x.setAttribute("aria-pressed", "false");
       b.setAttribute("aria-pressed", "true");
+      movePill(container, true);
       onChange(value);
     };
     container.appendChild(b);
   }
+  if (from) { pill.setAttribute("style", from); movePill(container, true); }
+  else movePill(container, false);
+  if (!container._observed) { // the buttons change size when the web font arrives or the page reflows
+    new ResizeObserver(() => movePill(container, false)).observe(container);
+    container._observed = true;
+  }
+}
+function movePill(container, animate) {
+  const pill = $(".seg-pill", container), b = $('button[aria-pressed="true"]', container);
+  if (!pill) return;
+  if (!b) { pill.style.opacity = 0; return; }
+  pill.classList.toggle("instant", !animate || reduceMotion);
+  if (!animate) void pill.offsetWidth;
+  Object.assign(pill.style, { opacity: 1, width: b.offsetWidth + "px", height: b.offsetHeight + "px",
+    transform: `translate(${b.offsetLeft}px, ${b.offsetTop}px)` });
 }
 
 // ---------- tooltip ----------
@@ -189,12 +211,15 @@ function demo(D, P) {
     $("#pcSub").innerHTML = `An answer succeeds if it is correct <em>and</em> written in ${D.names[T]}. ` +
       `This is the paper's measure, for this language pair only; the example above is one of its 200 questions.` +
       (tuning ? ` This is one of the 11 pairs on which the baselines' strength was tuned, so they are not evaluated on it.` : "");
-    $("#pcBars").innerHTML = METHODS.map(([k, name, c]) => {
-      const v = x[k];
-      return `<div class="pc-row"><span class="pc-name"><i style="background:var(${c})"></i>${name.replace("T", D.names[T])}</span>` +
-        `<span class="pc-bar"><span style="width:${v == null ? 0 : 100 * v}%;background:var(${c})"></span></span>` +
-        `<b>${v == null ? "tuned here" : pct(v)}</b></div>`;
-    }).join("");
+    if (!$("#pcBars").children.length) // built once, so the bars slide to their new lengths (a CSS transition)
+      $("#pcBars").innerHTML = METHODS.map(([, , c]) => `<div class="pc-row"><span class="pc-name"><i style="background:var(${c})"></i>` +
+        `<span></span></span><span class="pc-bar"><span style="width:0;background:var(${c})"></span></span><b></b></div>`).join("");
+    METHODS.forEach(([k, name], r) => {
+      const row = $("#pcBars").children[r], v = x[k];
+      $(".pc-name span", row).textContent = name.replace("T", D.names[T]);
+      $(".pc-bar span", row).style.width = `${v == null ? 0 : 100 * v}%`;
+      $("b", row).textContent = v == null ? "tuned here" : pct(v);
+    });
   }
   render();
 }
@@ -376,46 +401,60 @@ function pairMap(D, P) {
   segmented($("#pairMethod"), METHODS.map(([k, n]) => [k, name(k)]), state.method, m => { state.method = m; draw(); });
   segmented($("#pairMode"), [["abs", "Success"], ["gain", "Gain over the instruction"]], state.mode, m => { state.mode = m; draw(); });
   const x0 = 130, y0 = 40, c = 38;
-  function draw() {
-    svg.innerHTML = "";
-    const data = P.models[state.model], gain = state.mode === "gain" && state.method !== "i";
-    svgEl("text", { x: x0 + c * langs.length / 2, y: 14, "text-anchor": "middle", class: "lbl" }, svg).textContent = "Answer wanted in (T)";
-    svgEl("text", { x: 14, y: y0 + c * langs.length / 2, "text-anchor": "middle", class: "lbl",
-      transform: `rotate(-90 14 ${y0 + c * langs.length / 2})` }, svg).textContent = "Question in (S)";
-    langs.forEach((L, j) => {
-      svgEl("text", { x: x0 + j * c + c / 2, y: y0 - 8, "text-anchor": "middle", class: "lbl" }, svg).textContent = L;
-      svgEl("text", { x: x0 - 10, y: y0 + j * c + c / 2 + 4, "text-anchor": "end", class: "lbl" }, svg).textContent = `${D.names[L]} ${L}`;
-    });
-    langs.forEach((S, i) => langs.forEach((T, j) => {
-      const x = x0 + j * c, y = y0 + i * c, key = `${S}-${T}`;
-      if (S === T) { svgEl("rect", { x: x + 1, y: y + 1, width: c - 2, height: c - 2, rx: 4, fill: "none", stroke: css("--grid") }, svg); return; }
-      const d = data[key], raw = d[state.method], tuning = P.tuning.includes(key);
-      const v = raw == null ? null : gain ? raw - d.i : raw;
-      const r = svgEl("rect", { x: x + 1, y: y + 1, width: c - 2, height: c - 2, rx: 4,
-        fill: v == null ? "url(#hatch)" : gain ? divColor(v / 0.6) : seqColor(v) }, svg);
-      if (v != null) {
-        const t = svgEl("text", { x: x + c / 2, y: y + c / 2 + 4, "text-anchor": "middle", "font-size": 10.5, "pointer-events": "none",
-          fill: cellText(v, gain) }, svg);
-        t.textContent = gain ? (v > 0 ? "+" : "") + Math.round(100 * v) : Math.round(100 * v);
-      }
-      if (tuning) svgEl("circle", { cx: x + c - 6, cy: y + 6, r: 2.5, fill: css("--text-secondary"), "pointer-events": "none" }, svg);
-      r.addEventListener("pointermove", e => showTip(e, `<b>${D.names[S]} → ${D.names[T]}</b>` +
+  // the grid is built once; a redraw changes the colors (a CSS transition) and counts the numbers to their new values
+  const defs = svgEl("defs", {}, svg), pat = svgEl("pattern", { id: "hatch", width: 6, height: 6, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" }, defs);
+  const hatchBg = svgEl("rect", { width: 6, height: 6 }, pat), hatchLine = svgEl("line", { x1: 0, y1: 0, x2: 0, y2: 6, "stroke-width": 2 }, pat);
+  svgEl("text", { x: x0 + c * langs.length / 2, y: 14, "text-anchor": "middle", class: "lbl" }, svg).textContent = "Answer wanted in (T)";
+  svgEl("text", { x: 14, y: y0 + c * langs.length / 2, "text-anchor": "middle", class: "lbl",
+    transform: `rotate(-90 14 ${y0 + c * langs.length / 2})` }, svg).textContent = "Question in (S)";
+  langs.forEach((L, j) => {
+    svgEl("text", { x: x0 + j * c + c / 2, y: y0 - 8, "text-anchor": "middle", class: "lbl" }, svg).textContent = L;
+    svgEl("text", { x: x0 - 10, y: y0 + j * c + c / 2 + 4, "text-anchor": "end", class: "lbl" }, svg).textContent = `${D.names[L]} ${L}`;
+  });
+  const cells = [], diag = [], dots = [];
+  langs.forEach((S, i) => langs.forEach((T, j) => {
+    const x = x0 + j * c, y = y0 + i * c, key = `${S}-${T}`;
+    if (S === T) { diag.push(svgEl("rect", { x: x + 1, y: y + 1, width: c - 2, height: c - 2, rx: 4, fill: "none" }, svg)); return; }
+    const rect = svgEl("rect", { x: x + 1, y: y + 1, width: c - 2, height: c - 2, rx: 4, class: "cell" }, svg);
+    const label = svgEl("text", { x: x + c / 2, y: y + c / 2 + 4, "text-anchor": "middle", "font-size": 10.5, "pointer-events": "none", class: "cell" }, svg);
+    if (P.tuning.includes(key)) dots.push(svgEl("circle", { cx: x + c - 6, cy: y + 6, r: 2.5, "pointer-events": "none" }, svg));
+    rect.addEventListener("pointermove", e => {
+      const d = P.models[state.model][key];
+      showTip(e, `<b>${D.names[S]} → ${D.names[T]}</b>` +
         METHODS.map(([k, n, col]) => tipRow(css(col), name(k), d[k] == null ? "tuned here" : pct(d[k]))).join("") +
-        (tuning ? "<div>One of the 11 tuning pairs.</div>" : "")));
-      r.addEventListener("pointerleave", hideTip);
-    }));
-    const defs = svgEl("defs", {}, svg), pat = svgEl("pattern", { id: "hatch", width: 6, height: 6, patternUnits: "userSpaceOnUse", patternTransform: "rotate(45)" }, defs);
-    svgEl("rect", { width: 6, height: 6, fill: css("--surface-2") }, pat);
-    svgEl("line", { x1: 0, y1: 0, x2: 0, y2: 6, stroke: css("--border"), "stroke-width": 2 }, pat);
-    // the color scale
-    const lx = x0 + c * langs.length + 40, ly = y0, lh = c * langs.length;
-    for (let k = 0; k < 50; k++) {
-      const v = 1 - k / 49;
-      svgEl("rect", { x: lx, y: ly + k * lh / 50, width: 14, height: lh / 50 + 0.5, fill: gain ? divColor(2 * v - 1) : seqColor(v) }, svg);
+        (P.tuning.includes(key) ? "<div>One of the 11 tuning pairs.</div>" : ""));
+    });
+    rect.addEventListener("pointerleave", hideTip);
+    cells.push({ key, rect, label, shown: null });
+  }));
+  // the color scale
+  const lx = x0 + c * langs.length + 40, ly = y0, lh = c * langs.length;
+  const scale = Array.from({ length: 50 }, (_, k) => svgEl("rect", { x: lx, y: ly + k * lh / 50, width: 14, height: lh / 50 + 0.5, class: "cell" }, svg));
+  const scaleTicks = [0, 0.5, 1].map(f => svgEl("text", { x: lx + 20, y: ly + f * lh + 4, class: "lbl" }, svg));
+  const scaleTitle = svgEl("text", { x: lx, y: ly - 8, class: "lbl" }, svg);
+  function draw(animate = true) {
+    const data = P.models[state.model], gain = state.mode === "gain" && state.method !== "i";
+    svg.classList.toggle("instant", !animate || reduceMotion);
+    hatchBg.setAttribute("fill", css("--surface-2"));
+    hatchLine.setAttribute("stroke", css("--border"));
+    diag.forEach(r => r.setAttribute("stroke", css("--grid")));
+    dots.forEach(d => d.setAttribute("fill", css("--text-secondary")));
+    const fmt = v => (gain ? (v > 0.0005 ? "+" : "") : "") + Math.round(100 * v);
+    const counts = [];
+    for (const cell of cells) {
+      const d = data[cell.key], raw = d[state.method];
+      const v = raw == null ? null : gain ? raw - d.i : raw;
+      cell.rect.style.fill = v == null ? "url(#hatch)" : gain ? divColor(v / 0.6) : seqColor(v);
+      if (v == null) { cell.label.textContent = ""; cell.shown = null; continue; }
+      cell.label.style.fill = cellText(v, gain);
+      if (cell.shown == null || cell.gain !== gain || !animate || reduceMotion) cell.label.textContent = fmt(v);
+      else counts.push([cell, cell.shown, v]);
+      cell.shown = v; cell.gain = gain;
     }
-    const ticks = gain ? [["+60", 0], ["0", 0.5], ["−60", 1]] : [["100%", 0], ["50%", 0.5], ["0%", 1]];
-    for (const [s, f] of ticks) svgEl("text", { x: lx + 20, y: ly + f * lh + 4, class: "lbl" }, svg).textContent = s;
-    svgEl("text", { x: lx, y: ly - 8, class: "lbl" }, svg).textContent = gain ? "points" : "success";
+    if (counts.length) tween(svg, e => counts.forEach(([cell, a, b]) => (cell.label.textContent = fmt(lerp(a, b, e)))));
+    scale.forEach((r, k) => { const v = 1 - k / 49; r.style.fill = gain ? divColor(2 * v - 1) : seqColor(v); });
+    (gain ? ["+60", "0", "−60"] : ["100%", "50%", "0%"]).forEach((s, k) => (scaleTicks[k].textContent = s));
+    scaleTitle.textContent = gain ? "points" : "success";
     // the held-out means
     const held = Object.keys(data).filter(p => !P.tuning.includes(p));
     const mean = k => held.reduce((a, p) => a + data[p][k], 0) / held.length;
@@ -429,14 +468,51 @@ function pairMap(D, P) {
   draw();
 }
 
+// ---------- transitions ----------
+const TWEEN_MS = 450;
+const ease = t => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
+const lerp = (a, b, t) => a + (b - a) * t;
+function tween(owner, onFrame, onEnd) { // runs onFrame(eased t) for TWEEN_MS; a new tween on the same owner cancels this one
+  cancelAnimationFrame(owner._raf);
+  const t0 = performance.now();
+  const tick = now => {
+    const t = Math.min(1, (now - t0) / TWEEN_MS);
+    onFrame(ease(t));
+    if (t < 1) owner._raf = requestAnimationFrame(tick);
+    else if (onEnd) onEnd();
+  };
+  owner._raf = requestAnimationFrame(tick);
+}
+function resample(rows, n) { // rows of numbers at n evenly spaced positions along the original, so curves of different lengths can morph
+  if (rows.length === n) return rows;
+  return Array.from({ length: n }, (_, i) => {
+    const f = n === 1 ? 0 : i * (rows.length - 1) / (n - 1), k = Math.min(Math.floor(f), rows.length - 2), u = f - k;
+    return rows.length === 1 ? rows[0] : rows[k].map((v, j) => lerp(v, rows[k + 1][j], u));
+  });
+}
+function fadeIn(el) {
+  if (reduceMotion) return;
+  el.style.opacity = 0;
+  el.style.transition = `opacity ${TWEEN_MS}ms ease`;
+  requestAnimationFrame(() => requestAnimationFrame(() => (el.style.opacity = 1)));
+}
+
 // ---------- line charts ----------
-function lineChart(svg, { w, h, m = { l: 48, r: 16, t: 28, b: 40 }, xs, xlog, ydom, yticks, xlabel, ylabel, title, series, marks = [], xticks, yfmt = v => v, hover }) {
-  svg.innerHTML = "";
+// Each series and mark has a key; on a redraw, a key present before and after morphs from its old shape, a new one
+// fades in and a gone one fades out, while the axes crossfade. animate: false (the layer slider) draws at once.
+function lineChart(svg, { w, h, m = { l: 48, r: 16, t: 28, b: 40 }, xs, xlog, ydom, yticks, xlabel, ylabel, title, series, marks = [], xticks, yfmt = v => v, hover, animate = true }) {
+  const prev = svg._shown;
+  const anim = animate && !reduceMotion && prev;
+  for (const el of [...svg.children]) {
+    if (anim && el === svg._axes) { el.style.transition = `opacity ${TWEEN_MS}ms ease`; el.style.opacity = 0; setTimeout(() => el.remove(), TWEEN_MS); }
+    else el.remove();
+  }
   const X = xlog ? v => m.l + (Math.log(v) - Math.log(xs[0])) / (Math.log(xs[1]) - Math.log(xs[0])) * (w - m.l - m.r)
                  : v => m.l + (v - xs[0]) / (xs[1] - xs[0]) * (w - m.l - m.r);
   const Y = v => h - m.b - (v - ydom[0]) / (ydom[1] - ydom[0]) * (h - m.t - m.b);
-  if (title) svgEl("text", { x: m.l, y: 14, class: "title" }, svg).textContent = title;
-  const grid = svgEl("g", { class: "grid" }, svg), axis = svgEl("g", { class: "axis" }, svg);
+  const axes = svg._axes = svgEl("g", {}, svg);
+  if (title) svgEl("text", { x: m.l, y: 14, class: "title" }, axes).textContent = title;
+  const grid = svgEl("g", { class: "grid" }, axes), axis = svgEl("g", { class: "axis" }, axes);
   for (const v of yticks || Array.from({ length: 6 }, (_, k) => ydom[0] + (ydom[1] - ydom[0]) * k / 5)) {
     svgEl("line", { x1: m.l, x2: w - m.r, y1: Y(v), y2: Y(v) }, grid);
     svgEl("text", { x: m.l - 8, y: Y(v) + 4, "text-anchor": "end" }, axis).textContent = yfmt(v);
@@ -445,22 +521,52 @@ function lineChart(svg, { w, h, m = { l: 48, r: 16, t: 28, b: 40 }, xs, xlog, yd
   for (const v of xticks) svgEl("text", { x: X(v), y: h - m.b + 16, "text-anchor": "middle" }, axis).textContent = v;
   svgEl("text", { x: (m.l + w - m.r) / 2, y: h - 6, "text-anchor": "middle" }, axis).textContent = xlabel;
   if (ylabel) svgEl("text", { x: 12, y: (m.t + h - m.b) / 2, "text-anchor": "middle", transform: `rotate(-90 12 ${(m.t + h - m.b) / 2})` }, axis).textContent = ylabel;
-  for (const s of series) {
-    if (s.band) {
-      const d = s.band.map(([x, lo]) => `${X(x)},${Y(lo)}`).join(" L") + " L" + s.band.slice().reverse().map(([x, , hi]) => `${X(x)},${Y(hi)}`).join(" L");
-      svgEl("path", { d: "M" + d + "Z", fill: s.color, opacity: 0.13 }, svg);
-    }
-    const d = s.points.map(([x, y], k) => `${k ? "L" : "M"}${X(x)},${Y(y)}`).join("");
-    svgEl("path", { d, fill: "none", stroke: s.color, "stroke-width": 2, "stroke-dasharray": s.dash || "", "stroke-linejoin": "round" }, svg);
-    if (s.dots) for (const [x, y] of s.points) svgEl("circle", { cx: X(x), cy: Y(y), r: 4, fill: s.color, stroke: css("--surface-1"), "stroke-width": 2 }, svg);
-    if (s.label) {
-      const [x, y] = s.points[s.points.length - 1];
-      svgEl("text", { x: X(x) + 6, y: Y(y) + 4, class: "lbl" }, svg).textContent = s.label;
+  if (anim) fadeIn(axes);
+  // everything that moves, in pixels: the series (line, band, dots, label, head) and the vertical marks
+  const next = [
+    ...series.map((s, i) => ({ key: "s:" + (s.key ?? i), s, pts: s.points.map(([x, y]) => [X(x), Y(y)]),
+      band: s.band && s.band.map(([x, lo, hi]) => [X(x), Y(lo), Y(hi)]) })),
+    ...marks.map((mk, i) => ({ key: "m:" + (mk.key ?? i), mk, x: X(mk.x) }))];
+  const data = svgEl("g", {}, svg);
+  function paint(items) { // items: [item, its geometry now, opacity]
+    data.innerHTML = "";
+    for (const [it, g, op] of items) {
+      const el = svgEl("g", { opacity: op }, data);
+      if (it.mk) {
+        svgEl("line", { x1: g.x, x2: g.x, y1: m.t, y2: h - m.b, stroke: it.mk.color, "stroke-dasharray": "3 3", opacity: 0.8 }, el);
+        svgEl("text", { x: g.x + 4, y: m.t + 10, class: "lbl" }, el).textContent = it.mk.text;
+        continue;
+      }
+      const s = it.s, pts = g.pts;
+      if (g.band) {
+        const d = g.band.map(([x, lo]) => `${x},${lo}`).join(" L") + " L" + g.band.slice().reverse().map(([x, , hi]) => `${x},${hi}`).join(" L");
+        svgEl("path", { d: "M" + d + "Z", fill: s.color, opacity: 0.13 }, el);
+      }
+      svgEl("path", { d: pts.map(([x, y], k) => `${k ? "L" : "M"}${x},${y}`).join(""), fill: "none", stroke: s.color, "stroke-width": 2,
+        "stroke-dasharray": s.dash || "", "stroke-linejoin": "round" }, el);
+      if (s.dots) for (const [x, y] of pts) svgEl("circle", { cx: x, cy: y, r: 4, fill: s.color, stroke: css("--surface-1"), "stroke-width": 2 }, el);
+      const [ex, ey] = pts[pts.length - 1];
+      if (s.head) svgEl("circle", { cx: ex, cy: ey, r: 5, fill: s.color, stroke: css("--surface-1"), "stroke-width": 2 }, el);
+      if (s.label) svgEl("text", { x: ex + (s.head ? 10 : 6), y: ey + 4, class: "lbl" }, el).textContent = s.label;
     }
   }
-  for (const mk of marks) {
-    svgEl("line", { x1: X(mk.x), x2: X(mk.x), y1: m.t, y2: h - m.b, stroke: mk.color, "stroke-dasharray": "3 3", opacity: 0.8 }, svg);
-    svgEl("text", { x: X(mk.x) + 4, y: m.t + 10, class: "lbl" }, svg).textContent = mk.text;
+  const final = next.map(it => [it, it, 1]);
+  if (!anim) { paint(final); svg._shown = next; }
+  else {
+    const before = new Map(prev.map(it => [it.key, it])), keys = new Set(next.map(it => it.key));
+    const gone = prev.filter(it => !keys.has(it.key));
+    tween(svg, e => {
+      const shown = next.map(it => {
+        const o = before.get(it.key);
+        if (!o || !!o.mk !== !!it.mk) return [it, it, e];
+        if (it.mk) return [it, { x: lerp(o.x, it.x, e) }, 1];
+        const mix = (a, b) => resample(a, b.length).map((r, i) => r.map((v, j) => lerp(v, b[i][j], e)));
+        return [it, { pts: mix(o.pts, it.pts), band: it.band && (o.band ? mix(o.band, it.band) : it.band) }, 1];
+      });
+      paint([...gone.map(it => [it, it, 1 - e]), ...shown]);
+      // a redraw before the end starts from what is on screen now
+      svg._shown = shown.map(([it, g]) => ({ ...it, ...g }));
+    }, () => { paint(final); svg._shown = next; });
   }
   if (hover) { // a crosshair snapping to the nearest x
     const cross = svgEl("line", { y1: m.t, y2: h - m.b, stroke: css("--text-muted"), opacity: 0 }, svg);
@@ -482,7 +588,7 @@ function strength(TR) {
   const state = { model: Object.keys(TR)[0], metric: "success" };
   segmented($('[data-models="strength"]'), Object.keys(TR).map(m => [m, m]), state.model, m => { state.model = m; draw(); });
   segmented($("#metricSel"), [["success", "Success"], ["in_lang", "In T"], ["accuracy", "Accuracy"]], state.metric, m => { state.metric = m; draw(); });
-  function draw() {
+  function draw(animate = true) {
     const d = TR[state.model], k = state.metric, base = d.instruction[k];
     const all = [...d.recover, ...d.pols].map(r => r[k]).concat(base);
     const ydom = [Math.max(0, Math.floor(Math.min(...all) * 10) / 10 - 0.05), Math.min(1, Math.ceil(Math.max(...all) * 10) / 10)];
@@ -493,9 +599,9 @@ function strength(TR) {
       const xs = rows.map(r => r.alpha);
       lineChart(svg, { w: 520, h: 330, xs: [xs[0], xs[xs.length - 1]], xlog: true, ydom, xticks: xs, xlabel: "steering strength α (log scale)",
         ylabel: name, title, yfmt: v => Math.round(100 * v) + "%",
-        series: [{ points: xs.map(x => [x, base]), color: css("--instr"), dash: "5 4" },
-                 { points: rows.map(r => [r.alpha, r[k]]), color, dots: true }],
-        marks: [{ x: chosen, color: css("--text-muted"), text: "chosen" }],
+        series: [{ key: "instruction", points: xs.map(x => [x, base]), color: css("--instr"), dash: "5 4" },
+                 { key: "method", points: rows.map(r => [r.alpha, r[k]]), color, dots: true }],
+        marks: [{ key: "chosen", x: chosen, color: css("--text-muted"), text: "chosen" }], animate,
         hover: { xs, html: a => { const r = rows.find(r => r.alpha === a); return `<b>${label}, α = ${a}</b>` +
           tipRow(color, "success", pct(r.success)) + tipRow(color, "in T", pct(r.in_lang)) + tipRow(color, "accuracy", pct(r.accuracy)) +
           tipRow(css("--instr"), `instruction ${name}`, pct(base)); } } });
@@ -522,13 +628,13 @@ function lens(LE) {
     const d = LE[state.model][state.group];
     if (!d[state.method]) state.method = "pols";
     segmented($("#lensMethod"), Object.entries(METHOD_NAMES).map(([k, n]) => [k, n, !d[k]]), state.method, m => { state.method = m; draw(); });
-    $("#lensMethod").firstChild.title = d.native ? "" : "Scored for Llama-3.1-8B only";
+    $("#lensMethod button").title = d.native ? "" : "Scored for Llama-3.1-8B only";
   }
   segmented($('[data-models="lens"]'), Object.keys(LE).map(m => [m, m]), state.model, m => { state.model = m; state.layer = null; methods(); draw(); });
   segmented($("#lensGroup"), [["failing", "Where the instruction fails"], ["held_out", "All held-out pairs"]], state.group,
     g => { state.group = g; draw(); });
   let timer = null;
-  function draw() {
+  function draw(animate = true) {
     const d = LE[state.model][state.group][state.method], n = d.T.length, nPairs = LE[state.model].n_pairs[state.group];
     // the native question is asked in T, so S plays no role there
     const langs = LANGS3.filter(([k]) => !(state.method === "native" && k === "S"));
@@ -542,23 +648,16 @@ function lens(LE) {
     const ydom = [yticks[yticks.length - 1], 0];
     const every = n > 40 ? 16 : 8;
     const ticks = [1, ...Array.from({ length: Math.floor(n / every) }, (_, k) => (k + 1) * every)];
-    const series = langs.map(([k, c, , dash]) => ({ color: css(c), dash,
+    const series = langs.map(([k, c, label, dash]) => ({ key: k, color: css(c), dash, label, head: true, // a moving head with a direct label
       points: d[k].slice(0, L).map((v, i) => [i + 1, lg(v[0])]),
       band: d[k].slice(0, L).map((v, i) => [i + 1, lg(v[1]), lg(v[2])]) }));
-    const { X, Y } = lineChart($("#lensChart"), { w: 1000, h: 380, m: { l: 64, r: 110, t: 20, b: 40 }, xs: [1, n], ydom, yticks,
-      yfmt: v => pow10(Math.round(v)), xticks: ticks, xlabel: "layer", ylabel: "probability (log scale)", series,
+    // the steered layer (its output), as in the paper
+    const sl = { "Llama-3.1-8B": 16, "Qwen3-8B": 28, "Qwen3-32B": 40, "Gemma-3-12B": 24 }[state.model];
+    const marks = state.method === "pols" ? [{ key: "steered", x: sl, color: css("--text-muted"), text: "steered layer" }] : [];
+    lineChart($("#lensChart"), { w: 1000, h: 380, m: { l: 64, r: 110, t: 20, b: 40 }, xs: [1, n], ydom, yticks,
+      yfmt: v => pow10(Math.round(v)), xticks: ticks, xlabel: "layer", ylabel: "probability (log scale)", series, marks, animate,
       hover: { xs: Array.from({ length: L }, (_, i) => i + 1), html: i => `<b>${METHOD_NAMES[state.method]}, layer ${i}</b>` +
         langs.map(([k, c, name]) => tipRow(css(c), `first token in ${name}`, Math.exp(d[k][i - 1][0]).toPrecision(2))).join("") } });
-    if (state.method === "pols") { // the steered layer (its output), as in the paper
-      const sl = { "Llama-3.1-8B": 16, "Qwen3-8B": 28, "Qwen3-32B": 40, "Gemma-3-12B": 24 }[state.model];
-      svgEl("line", { x1: X(sl), x2: X(sl), y1: Y(0), y2: Y(ydom[0]), stroke: css("--text-muted"), "stroke-dasharray": "3 3" }, $("#lensChart"));
-      svgEl("text", { x: X(sl) + 5, y: Y(0) + 12, class: "lbl" }, $("#lensChart")).textContent = "steered layer";
-    }
-    series.forEach((s, i) => { // moving heads with direct labels
-      const [x, y] = s.points[s.points.length - 1];
-      svgEl("circle", { cx: X(x), cy: Y(y), r: 5, fill: s.color, stroke: css("--surface-1"), "stroke-width": 2 }, $("#lensChart"));
-      svgEl("text", { x: X(x) + 10, y: Y(y) + 4, class: "lbl" }, $("#lensChart")).textContent = langs[i][2];
-    });
     out.textContent = `layer ${L} / ${n}`;
     $("#lensPairs").textContent = `${state.model}: ${nPairs} pairs` +
       (state.group === "failing" ? `, those with instruction success below 10% on test${nPairs < 10 ? " (few, so the curves are noisy)" : ""}.` : ".");
@@ -566,13 +665,13 @@ function lens(LE) {
       Array.from({ length: n }, (_, i) => [i + 1, ...langs.map(([k]) => Math.exp(d[k][i][0]).toPrecision(2))]));
     $("#lensChart").setAttribute("aria-label", `Logit lens for ${state.model}, ${METHOD_NAMES[state.method]}: probability of a first answer token in T, S and English, by layer`);
   }
-  slider.oninput = () => { state.layer = +slider.value; draw(); };
+  slider.oninput = () => { state.layer = +slider.value; draw(false); };
   play.onclick = () => {
     if (timer) { clearInterval(timer); timer = null; play.textContent = "▶"; return; }
     if (state.layer >= nLayers()) state.layer = 1;
     play.textContent = "❚❚";
     timer = setInterval(() => {
-      state.layer += 1; draw();
+      state.layer += 1; draw(false);
       if (state.layer >= nLayers()) { clearInterval(timer); timer = null; play.textContent = "▶"; }
     }, reduceMotion ? 0 : 110);
   };
@@ -588,7 +687,7 @@ methodFigure();
 function setTheme(t, save) {
   document.documentElement.dataset.theme = t;
   if (save) try { localStorage.setItem("theme", t); } catch (e) { /* private mode: the choice lasts for this page */ }
-  redraws.forEach(f => f());
+  redraws.forEach(f => f(false));
 }
 $("#themeToggle").onclick = () => setTheme(isLight() ? "dark" : "light", true);
 matchMedia("(prefers-color-scheme: light)").addEventListener("change", e => {
