@@ -57,9 +57,9 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; font-size: 17.5px; }
 body {
-  margin: 0; background: var(--bg); color: var(--text-primary); font: 16px/1.6 var(--sans);
+  margin: 0; background: var(--bg); color: var(--text-primary); font: 1rem/1.6 var(--sans);
   -webkit-font-smoothing: antialiased;
 }
 a { color: var(--link); text-decoration: none; }
@@ -184,11 +184,11 @@ table.results .gap { width: 14px; padding: 0; }
 .chart-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
 @media (max-width: 800px) { .chart-row { grid-template-columns: 1fr; } }
 svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
-svg.chart .axis text { fill: var(--text-muted); font-size: 11px; }
+svg.chart .axis text { fill: var(--text-muted); font-size: 12px; }
 svg.chart .axis line, svg.chart .axis path { stroke: var(--border); }
 svg.chart .grid line { stroke: var(--grid); }
-svg.chart .title { fill: var(--text-primary); font-size: 13px; font-weight: 600; }
-svg.chart .lbl { font-size: 11.5px; fill: var(--text-secondary); }
+svg.chart .title { fill: var(--text-primary); font-size: 14px; font-weight: 600; }
+svg.chart .lbl { font-size: 12.5px; fill: var(--text-secondary); }
 .legend { display: flex; gap: 18px; flex-wrap: wrap; font-size: 0.85rem; color: var(--text-secondary); margin: 2px 0 10px; }
 .legend i { display: inline-block; width: 18px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
 .legend i.dash { background: repeating-linear-gradient(90deg, var(--native) 0 5px, transparent 5px 8px) !important; }

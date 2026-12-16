@@ -98,7 +98,7 @@ function heroField() {
 // ---------- the demo ----------
 const METHODS = [ // the methods of the pair card and the pair map: key in pairs.json, name, color
   ["i", "Instruction only", "--instr"], ["r", "ReCoVeR", "--recover"], ["l", "LAPE", "--lape"],
-  ["p", "Instruction + POLS", "--pols"], ["n", "Question asked in T (upper bound)", "--native"]];
+  ["p", "POLS", "--pols"], ["n", "Question asked in T (upper bound)", "--native"]];
 
 // the order of the languages on the page: English and Spanish first, then the rest
 const ORDER = langs => ["en", "es", ...langs.filter(L => L !== "en" && L !== "es")];
@@ -111,7 +111,7 @@ function demo(D, P) {
     const x = D.items[item].pairs[p];
     return !x.i[2] && x.p[2] && x.p[3];
   });
-  [state.src, state.tgt] = ["bn", "es"]; // the default: a pair where POLS beats both baselines, and #1 shows the fix
+  [state.src, state.tgt] = ["sw", "fr"]; // the default: two Latin-script languages, POLS beats both baselines, and #1 shows the fix
 
   function chips(container, isTarget) {
     container.innerHTML = "";
@@ -301,7 +301,7 @@ function methodFigure() {
   text(254, ry(3.5) - 8, "prompt", "t-muted", "fill:var(--instr)", "middle");
   arrow(`M862,${ry(8.5)} C895,${ry(8.5)} 885,300 916,300`, "--pols");
   text(889, 292, "answer", "t-muted", "fill:var(--pols)", "middle");
-  box(920, 205, 200, 195, "tgt", `<div class="h">${FLAG_UK} Instruction + POLS</div>
+  box(920, 205, 200, 195, "tgt", `<div class="h">${FLAG_UK} POLS</div>
     To find out how much money Jimmy has, we need to follow these steps: … double of that is 2 x $8 = $16. …
     Therefore, Jimmy has $18.<div class="verdict">✓ correct, in English</div>`);
   // without steering
@@ -511,16 +511,16 @@ function strength(TR) {
 const SUP = { "-": "⁻", 0: "⁰", 1: "¹", 2: "²", 3: "³", 4: "⁴", 5: "⁵", 6: "⁶", 7: "⁷", 8: "⁸", 9: "⁹" };
 const pow10 = k => (k === 0 ? "1" : "10" + String(k).split("").map(ch => SUP[ch]).join(""));
 function lens(LE) {
-  const state = { model: Object.keys(LE)[0], group: "failing", method: "instruction", layer: null };
+  const state = { model: Object.keys(LE)[0], group: "failing", method: "pols", layer: null };
   const slider = $("#layer"), out = $("#layerOut"), play = $("#play");
-  const METHOD_NAMES = { instruction: "Instruction only", pols: "Instruction + POLS", native: "Question asked in T" };
+  const METHOD_NAMES = { native: "Question asked in T", instruction: "Instruction only", pols: "POLS" };
   const LANGS3 = [["T", "--lens-t", "T (requested)", ""], ["S", "--lens-s", "S (question)", ""], ["E", "--native", "English", "5 4"]];
   const nLayers = () => LE[state.model].failing.instruction.T.length;
   function methods() { // fixed labels, so the row never reflows; the native reference exists for Llama only
     const d = LE[state.model][state.group];
-    if (!d[state.method]) state.method = "instruction";
+    if (!d[state.method]) state.method = "pols";
     segmented($("#lensMethod"), Object.entries(METHOD_NAMES).map(([k, n]) => [k, n, !d[k]]), state.method, m => { state.method = m; draw(); });
-    $("#lensMethod").lastChild.title = d.native ? "" : "Scored for Llama-3.1-8B only";
+    $("#lensMethod").firstChild.title = d.native ? "" : "Scored for Llama-3.1-8B only";
   }
   segmented($('[data-models="lens"]'), Object.keys(LE).map(m => [m, m]), state.model, m => { state.model = m; state.layer = null; methods(); draw(); });
   segmented($("#lensGroup"), [["failing", "Where the instruction fails"], ["held_out", "All held-out pairs"]], state.group,
