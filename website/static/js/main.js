@@ -83,7 +83,7 @@ function heroField() {
   const resize = () => {
     W = c.width = c.offsetWidth * devicePixelRatio;
     H = c.height = c.offsetHeight * devicePixelRatio;
-    pts = Array.from({ length: 70 }, () => ({ x: Math.random() * W, y: Math.random() * H, a: Math.random() * 6.28 }));
+    pts = Array.from({ length: 100 }, () => ({ x: Math.random() * W, y: Math.random() * H, a: Math.random() * 6.28 }));
   };
   resize();
   addEventListener("resize", resize);
@@ -100,16 +100,16 @@ function heroField() {
       p.y += Math.sin(p.a) * 0.25 * devicePixelRatio;
       if (p.x < -20) p.x = W + 20; if (p.x > W + 20) p.x = -20;
       if (p.y < -20) p.y = H + 20; if (p.y > H + 20) p.y = -20;
-      const L = 16 * devicePixelRatio;
-      ctx.strokeStyle = `rgba(57,135,229,${0.18 + 0.4 * pull})`;
-      ctx.lineWidth = 1.5 * devicePixelRatio;
+      const L = 19 * devicePixelRatio, head = 6 * devicePixelRatio;
+      ctx.strokeStyle = `rgba(57,135,229,${0.26 + 0.46 * pull})`;
+      ctx.lineWidth = 1.8 * devicePixelRatio;
       ctx.beginPath();
       ctx.moveTo(p.x, p.y);
       const ex = p.x + Math.cos(p.a) * L, ey = p.y + Math.sin(p.a) * L;
       ctx.lineTo(ex, ey);
-      ctx.lineTo(ex - Math.cos(p.a - 0.5) * 5 * devicePixelRatio, ey - Math.sin(p.a - 0.5) * 5 * devicePixelRatio);
+      ctx.lineTo(ex - Math.cos(p.a - 0.5) * head, ey - Math.sin(p.a - 0.5) * head);
       ctx.moveTo(ex, ey);
-      ctx.lineTo(ex - Math.cos(p.a + 0.5) * 5 * devicePixelRatio, ey - Math.sin(p.a + 0.5) * 5 * devicePixelRatio);
+      ctx.lineTo(ex - Math.cos(p.a + 0.5) * head, ey - Math.sin(p.a + 0.5) * head);
       ctx.stroke();
     }
     if (!reduceMotion) requestAnimationFrame(frame);
