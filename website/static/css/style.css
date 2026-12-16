@@ -165,7 +165,9 @@ button:focus-visible, [tabindex]:focus-visible { outline: 2px solid var(--pols);
 .math { font-family: "Latin Modern Math", "STIX Two Math", "Cambria Math", serif; font-style: italic; white-space: nowrap; }
 
 /* results table */
-.table-wrap { overflow-x: auto; border: 1px solid var(--grid); border-radius: var(--radius); }
+.table-wrap { overflow-x: auto; border: 1px solid var(--grid); border-radius: var(--radius);
+  /* as wide as the table needs, up to the window: wider than the text column, centred on it */
+  width: max-content; min-width: 100%; max-width: calc(100vw - 48px); margin-left: 50%; transform: translateX(-50%); }
 table.results { border-collapse: collapse; width: 100%; font-size: 0.88rem; font-variant-numeric: tabular-nums; }
 table.results th, table.results td { padding: 7px 10px; text-align: right; white-space: nowrap; }
 table.results th:first-child, table.results td:first-child { text-align: left; }
